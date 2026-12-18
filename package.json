@@ -1,0 +1,42 @@
+{
+  "name": "marvel-comics-telegram-miniapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marvel Comics Telegram Mini App, Telegram Bot, Backend API, and AI Comic Creator",
+  "workspaces": [
+    "shared",
+    "server",
+    "bot",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client,bot -c red,cyan,yellow \"npm run dev:server\" \"npm run dev:client\" \"npm run dev:bot\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev:bot": "npm --prefix bot run dev",
+    "build:client": "npm --prefix client run build",
+    "start:server": "npm --prefix server run start",
+    "start:bot": "npm --prefix bot run start",
+    "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=prisma/schema.prisma",
+    "prisma:deploy": "prisma migrate deploy --schema=prisma/schema.prisma",
+    "prisma:push": "prisma db push --schema=prisma/schema.prisma",
+    "prisma:seed": "node prisma/seed.js",
+    "postinstall": "prisma generate --schema=prisma/schema.prisma",
+    "test": "npm run test:shared && npm run test:server && npm run test:bot",
+    "test:server": "npm --prefix server test",
+    "test:bot": "npm --prefix bot test",
+    "test:shared": "node --test shared/tests/shared.test.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.10.0",
+    "dotenv": "^17.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "prisma": "^6.10.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

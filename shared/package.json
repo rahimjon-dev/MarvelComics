@@ -1,0 +1,12 @@
+{
+  "name": "@marvel-comics/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./constants": "./constants.js",
+    "./i18n": "./i18n/index.js",
+    "./telegramAuth": "./telegramAuth.js"
+  }
+}

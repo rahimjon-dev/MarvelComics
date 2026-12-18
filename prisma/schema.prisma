@@ -1,0 +1,229 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum OnboardingState {
+  START
+  AWAITING_LANGUAGE
+  AWAITING_NAME
+  COMPLETED
+}
+
+model User {
+  id                  String            @id @default(cuid())
+  telegramId          String            @unique
+  username            String?
+  firstName           String?
+  lastName            String?
+  displayName         String?
+  photoUrl            String?
+  language            String            @default("en")
+  role                UserRole          @default(USER)
+  onboardingState     OnboardingState   @default(START)
+  onboardingCompleted Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  favorites           Favorite[]
+  readingProgress     ReadingProgress[]
+  generatedComics     GeneratedComic[]
+
+  @@index([telegramId])
+  @@index([role])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  accentColor String   @default("#E62429")
+  coverUrl    String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  comics      Comic[]
+
+  @@index([slug])
+  @@index([sortOrder])
+}
+
+model Character {
+  id          String           @id @default(cuid())
+  slug        String           @unique
+  name        String
+  alias       String?
+  description String?
+  imageUrl    String?
+  accentColor String           @default("#E62429")
+  isTrending  Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  comics      ComicCharacter[]
+
+  @@index([slug])
+  @@index([isTrending])
+}
+
+model Comic {
+  id           String           @id @default(cuid())
+  slug         String           @unique
+  title        String
+  description  String
+  coverUrl     String
+  releaseYear  Int
+  issueNumber  Int              @default(1)
+  genre        String
+  series       String
+  author       String?
+  illustrator  String?
+  popularity   Int              @default(0)
+  isFeatured   Boolean          @default(false)
+  pageCount    Int              @default(0)
+  categoryId   String
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  category     Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  pages        ComicPage[]
+  characters   ComicCharacter[]
+  favorites    Favorite[]
+  progress     ReadingProgress[]
+
+  @@index([categoryId])
+  @@index([releaseYear])
+  @@index([popularity])
+  @@index([isFeatured])
+  @@index([series])
+  @@index([createdAt])
+}
+
+model ComicCharacter {
+  comicId     String
+  characterId String
+
+  comic       Comic     @relation(fields: [comicId], references: [id], onDelete: Cascade)
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@id([comicId, characterId])
+  @@index([characterId])
+}
+
+model ComicPage {
+  id         String   @id @default(cuid())
+  comicId    String
+  pageNumber Int
+  imageUrl   String
+  caption    String?
+  createdAt  DateTime @default(now())
+
+  comic      Comic    @relation(fields: [comicId], references: [id], onDelete: Cascade)
+
+  @@unique([comicId, pageNumber])
+  @@index([comicId])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  comicId   String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comic     Comic    @relation(fields: [comicId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, comicId])
+  @@index([userId])
+  @@index([comicId])
+}
+
+model ReadingProgress {
+  id             String   @id @default(cuid())
+  userId         String
+  comicId        String
+  currentPage    Int      @default(1)
+  totalPages     Int      @default(1)
+  percentage     Int      @default(0)
+  bookmarkedPage Int?
+  isCompleted    Boolean  @default(false)
+  lastReadAt     DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comic          Comic    @relation(fields: [comicId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, comicId])
+  @@index([userId, lastReadAt])
+  @@index([comicId])
+}
+
+model GeneratedComic {
+  id                    String               @id @default(cuid())
+  userId                String
+  title                 String
+  prompt                String
+  storyline             String
+  characterDescriptions Json
+  artStyle              String
+  genre                 String
+  language              String               @default("en")
+  pageCount             Int
+  panelsPerPage         Int
+  status                String               @default("READY")
+  coverUrl              String?
+  disclaimer            String
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+
+  user                  User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pages                 GeneratedComicPage[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model GeneratedComicPage {
+  id               String                @id @default(cuid())
+  generatedComicId String
+  pageNumber       Int
+  title            String?
+  layout           String                @default("grid")
+  createdAt        DateTime              @default(now())
+
+  generatedComic   GeneratedComic        @relation(fields: [generatedComicId], references: [id], onDelete: Cascade)
+  panels           GeneratedComicPanel[]
+
+  @@unique([generatedComicId, pageNumber])
+  @@index([generatedComicId])
+}
+
+model GeneratedComicPanel {
+  id                String             @id @default(cuid())
+  pageId            String
+  panelNumber       Int
+  sceneDescription  String
+  dialogue          String?
+  narration         String?
+  charactersInScene Json?
+  imageUrl          String?
+  imagePrompt       String?
+  createdAt         DateTime           @default(now())
+
+  page              GeneratedComicPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, panelNumber])
+  @@index([pageId])
+}
+
