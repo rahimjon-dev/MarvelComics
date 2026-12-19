@@ -10,3 +10,6 @@ server/uploads/*
 *.log
 .DS_Store
 coverage
+
+# local dev runtime (portable Postgres, tunnel binary, logs)
+.local/

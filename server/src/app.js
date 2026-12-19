@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -13,6 +16,8 @@ import { libraryRouter } from './routes/library.js';
 import { aiRouter } from './routes/ai.js';
 import { adminRouter } from './routes/admin.js';
 
+const CLIENT_DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+
 export function createApp() {
   const app = express();
 
@@ -21,6 +26,17 @@ export function createApp() {
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      // The Mini App page is embedded by Telegram (iframe on web.telegram.org)
+      // and loads telegram-web-app.js + Google Fonts.
+      frameguard: false,
+      contentSecurityPolicy: {
+        directives: {
+          'script-src': ["'self'", 'https://telegram.org'],
+          'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+          'connect-src': ["'self'", 'https:'],
+          'frame-ancestors': ["'self'", 'https://web.telegram.org', 'https://*.telegram.org'],
+        },
+      },
     }),
   );
 
@@ -67,6 +83,16 @@ export function createApp() {
   app.use('/api', adminRouter);
 
   app.use('/api', notFoundHandler);
+
+  // Serve the built Mini App (client/dist) from the same origin when it exists,
+  // so a single HTTPS URL can be used as the Telegram Mini App URL.
+  if (fs.existsSync(path.join(CLIENT_DIST, 'index.html'))) {
+    app.use(express.static(CLIENT_DIST, { index: false }));
+    app.get(/^\/(?!api\/|uploads\/).*/, (_req, res) => {
+      res.sendFile(path.join(CLIENT_DIST, 'index.html'));
+    });
+  }
+
   app.use(errorHandler);
 
   return app;
