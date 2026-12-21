@@ -5,7 +5,8 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { env } from './config/env.js';
-import { UPLOAD_ROOT } from './middleware/upload.js';
+import { SEED_ASSETS_ROOT, UPLOAD_ROOT } from './middleware/upload.js';
+import { telegramRouter } from './routes/telegram.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { getAiStatus } from './services/aiService.js';
 import { getMarvelApiStatus } from './services/marvelApiService.js';
@@ -57,12 +58,17 @@ export function createApp() {
   app.use(express.urlencoded({ extended: true }));
 
   // Serve uploaded & seeded comic covers, pages, and generated panels
-  app.use(
-    '/uploads',
-    express.static(UPLOAD_ROOT, {
-      maxAge: env.nodeEnv === 'production' ? '7d' : '0',
-    }),
-  );
+  for (const root of [UPLOAD_ROOT, SEED_ASSETS_ROOT]) {
+    app.use(
+      '/uploads',
+      express.static(root, {
+        maxAge: env.nodeEnv === 'production' ? '7d' : '0',
+      }),
+    );
+  }
+
+  // Telegram bot updates (webhook mode, used on Vercel).
+  app.use('/api', telegramRouter);
 
   app.get('/api/health', (_req, res) => {
     res.json({

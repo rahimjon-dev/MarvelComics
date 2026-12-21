@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#090909"/>
+    </linearGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.8" fill="#FFFFFF" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1200" fill="url(#pbg)"/>
+  <rect width="800" height="1200" fill="url(#dots)"/>
+
+  <!-- Header Strip -->
+  <rect x="28" y="20" width="744" height="44" rx="6" fill="#1C1C1C" stroke="#27272A"/>
+  <text x="46" y="48" font-family="Impact, sans-serif" font-size="20" fill="#E62429" letter-spacing="1.5">DOCTOR STRANGE: SANCTUM FRACTURE</text>
+  <text x="754" y="48" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#A1A1AA">PAGE 3 / 6</text>
+
+  <!-- Panel 1 (Top Wide) -->
+  <g transform="translate(28, 80)">
+    <rect width="744" height="330" rx="8" fill="#18181B" stroke="#FFFFFF" stroke-width="3"/>
+    <polygon points="0,330 280,140 744,0 744,330" fill="#9333EA" fill-opacity="0.22"/>
+    <circle cx="590" cy="170" r="95" fill="#9333EA" fill-opacity="0.35" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+    <rect x="18" y="18" width="330" height="38" rx="4" fill="#FACC15" stroke="#090909" stroke-width="2"/>
+    <text x="30" y="43" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#090909">PAGE 3 — NEW YORK SKYLINE</text>
+    <rect x="24" y="232" width="520" height="74" rx="22" fill="#FFFFFF" stroke="#090909" stroke-width="3"/>
+    <text x="44" y="264" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#090909">Doctor Strange: Stay sharp! Energy spikes detected acros</text>
+    <text x="44" y="288" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#090909">s Midtown!</text>
+    <text x="680" y="110" text-anchor="middle" transform="rotate(-12 680 110)" font-family="Impact, sans-serif" font-size="42" fill="#FACC15" stroke="#090909" stroke-width="4" paint-order="stroke">KRAAK!</text>
+  </g>
+
+  <!-- Panel 2 (Middle Split Left & Right) -->
+  <g transform="translate(28, 430)">
+    <rect width="360" height="350" rx="8" fill="#1C1917" stroke="#FFFFFF" stroke-width="3"/>
+    <polygon points="0,350 180,60 360,350" fill="#9333EA" fill-opacity="0.32"/>
+    <rect x="16" y="16" width="230" height="34" rx="4" fill="#FACC15" stroke="#090909" stroke-width="2"/>
+    <text x="26" y="38" font-family="Arial, sans-serif" font-size="13" font-weight="900" fill="#090909">TACTICAL ENGAGEMENT</text>
+    <text x="180" y="195" text-anchor="middle" transform="rotate(-8 180 195)" font-family="Impact, sans-serif" font-size="46" fill="#E62429" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">THWIP-BOOM!</text>
+    <rect x="18" y="254" width="324" height="76" rx="18" fill="#FFFFFF" stroke="#090909" stroke-width="3"/>
+    <text x="34" y="286" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#090909">We hold the line right here — no innoc</text>
+    <text x="34" y="308" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#090909">ent lives get caught in the crossfire!</text>
+  </g>
+
+  <g transform="translate(412, 430)">
+    <rect width="360" height="350" rx="8" fill="#111827" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="180" cy="150" r="105" fill="#E62429" fill-opacity="0.24" stroke="#9333EA" stroke-width="3"/>
+    <polygon points="180,65 210,140 285,140 225,185 245,255 180,212 115,255 135,185 75,140 150,140" fill="#FFFFFF" fill-opacity="0.16"/>
+    <text x="180" y="160" text-anchor="middle" font-family="Impact, sans-serif" font-size="28" fill="#FFFFFF" letter-spacing="2">DOCTOR STRANGE</text>
+    <rect x="18" y="264" width="324" height="66" rx="16" fill="#090909" fill-opacity="0.9" stroke="#9333EA" stroke-width="2"/>
+    <text x="180" y="303" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">COMIC ACTION SEQUENCE • #3</text>
+  </g>
+
+  <!-- Panel 3 (Bottom Climax) -->
+  <g transform="translate(28, 800)">
+    <rect width="744" height="365" rx="8" fill="#141418" stroke="#FFFFFF" stroke-width="3"/>
+    <polygon points="0,0 744,0 520,365 0,365" fill="#9333EA" fill-opacity="0.18"/>
+    <rect x="18" y="18" width="290" height="38" rx="4" fill="#FACC15" stroke="#090909" stroke-width="2"/>
+    <text x="30" y="43" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="#090909">MOMENTUM SHIFTS</text>
+    <text x="585" y="130" text-anchor="middle" transform="rotate(8 585 130)" font-family="Impact, sans-serif" font-size="52" fill="#FFFFFF" stroke="#9333EA" stroke-width="5" paint-order="stroke">WHOOSH!</text>
+    <rect x="24" y="255" width="696" height="86" rx="22" fill="#FFFFFF" stroke="#090909" stroke-width="3"/>
+    <text x="46" y="292" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#090909">All systems at maximum output. Time to finish this strike!</text>
+    <text x="46" y="318" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#090909"></text>
+  </g>
+</svg>

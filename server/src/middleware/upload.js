@@ -7,7 +7,13 @@ import multer from 'multer';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const UPLOAD_ROOT = path.resolve(__dirname, '../../uploads');
+// On Vercel the deployment filesystem is read-only; only /tmp is writable
+// (and it is not persistent between invocations).
+export const UPLOAD_ROOT = process.env.VERCEL
+  ? '/tmp/uploads'
+  : path.resolve(__dirname, '../../uploads');
+// Seed artwork shipped with the client (also served statically by Vercel/Vite).
+export const SEED_ASSETS_ROOT = path.resolve(__dirname, '../../../client/public/uploads');
 export const COVERS_DIR = path.join(UPLOAD_ROOT, 'covers');
 export const PAGES_DIR = path.join(UPLOAD_ROOT, 'pages');
 export const GENERATED_DIR = path.join(UPLOAD_ROOT, 'generated');

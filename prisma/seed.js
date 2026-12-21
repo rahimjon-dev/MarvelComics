@@ -16,7 +16,8 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const prisma = new PrismaClient();
-const SEED_UPLOAD_DIR = path.resolve(__dirname, '../server/uploads/seed');
+// Seed artwork is a static asset of the client (served at /uploads/seed/* by Vercel/Vite).
+const SEED_UPLOAD_DIR = path.resolve(__dirname, '../client/public/uploads/seed');
 
 const CHARACTERS_DATA = [
   {

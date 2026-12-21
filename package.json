@@ -2,6 +2,7 @@
   "name": "marvel-comics-telegram-miniapp",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Marvel Comics Telegram Mini App, Telegram Bot, Backend API, and AI Comic Creator",
   "workspaces": [
     "shared",
