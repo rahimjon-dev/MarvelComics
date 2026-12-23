@@ -57,6 +57,14 @@ export function initTelegramApp() {
   }
 }
 
+export function closeTelegramApp() {
+  try {
+    tg()?.close();
+  } catch {
+    // Ignore
+  }
+}
+
 export function getTelegramInitData() {
   return tg()?.initData || '';
 }

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { bindTelegramBackButton } from './lib/telegram.js';
+import { bindTelegramBackButton, closeTelegramApp, isTelegramMiniApp } from './lib/telegram.js';
 import { Loader2, ShieldAlert } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext.jsx';
 import { HeaderBar } from './components/HeaderBar.jsx';
@@ -13,6 +13,20 @@ import { ProfilePage } from './pages/ProfilePage.jsx';
 import { ComicDetailPage } from './pages/ComicDetailPage.jsx';
 import { ReaderPage } from './pages/ReaderPage.jsx';
 import { AdminPage } from './pages/AdminPage.jsx';
+
+const BOT_URL = 'https://t.me/MarvelComics0_bot';
+
+/** Maps an auth failure to a user-facing message group (authErrors.* in i18n). */
+function classifyAuthError({ status, code }) {
+  if (code === 'INIT_DATA_MISSING' || (!isTelegramMiniApp() && status === 401)) return 'notInTelegram';
+  if (code === 'INIT_DATA_EXPIRED') return 'expired';
+  if (code === 'NETWORK_ERROR' || status === 0) return 'network';
+  if (code === 'API_UNREACHABLE' || status === 405 || status === 404) return 'apiUnreachable';
+  if (code === 'DATABASE_UNAVAILABLE' || status === 503) return 'serverUnavailable';
+  if (status === 401) return 'invalid';
+  if (status === 403) return 'forbidden';
+  return 'server';
+}
 
 // Bottom-nav tabs: no Telegram BackButton there (Telegram shows "Close").
 const ROOT_TABS = new Set(['/', '/explore', '/library', '/creator', '/profile']);
@@ -56,6 +70,8 @@ function AppShell() {
   }
 
   if (authError) {
+    const kind = classifyAuthError(authError);
+    const inTelegram = isTelegramMiniApp();
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#090909] p-6 text-center">
         <div className="max-w-md space-y-4 rounded-3xl border border-white/10 bg-[#141414] p-6">
@@ -63,19 +79,38 @@ function AppShell() {
             <ShieldAlert className="h-6 w-6" />
           </div>
           <h1 className="font-display text-2xl tracking-wide text-white">
-            Telegram Mini App Required
+            {t(`authErrors.${kind}.title`)}
           </h1>
-          <p className="text-xs leading-relaxed text-[#A1A1AA]">{authError}</p>
-          <p className="text-[11px] text-[#A1A1AA]">
-            Open this app from the Telegram bot using the <strong>Open Marvel Comics</strong> button.
+          <p className="text-xs leading-relaxed text-[#A1A1AA]">{t(`authErrors.${kind}.text`)}</p>
+          <p className="text-[10px] text-[#71717A]">
+            {authError.status ? `HTTP ${authError.status}` : 'Network'}
+            {authError.code ? ` · ${authError.code}` : ''}
           </p>
-          <button
-            type="button"
-            onClick={retryAuth}
-            className="w-full rounded-xl bg-[#E62429] py-2.5 text-xs font-bold text-white"
-          >
-            {t('common.retry')}
-          </button>
+          {kind === 'notInTelegram' && (
+            <a
+              href={BOT_URL}
+              className="block w-full rounded-xl border border-white/15 py-2.5 text-xs font-bold text-white"
+            >
+              {t('authErrors.openBot')}
+            </a>
+          )}
+          {kind === 'expired' && inTelegram ? (
+            <button
+              type="button"
+              onClick={closeTelegramApp}
+              className="w-full rounded-xl bg-[#E62429] py-2.5 text-xs font-bold text-white"
+            >
+              {t('authErrors.closeAndReopen')}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={retryAuth}
+              className="w-full rounded-xl bg-[#E62429] py-2.5 text-xs font-bold text-white"
+            >
+              {t('common.retry')}
+            </button>
+          )}
         </div>
       </div>
     );

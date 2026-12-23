@@ -1,4 +1,16 @@
 export const uz = {
+  authErrors: {
+    notInTelegram: { title: "Telegram’da oching", text: "Bu ilova Telegram Mini App sifatida ishlaydi. @MarvelComics0_bot ni oching va «Open Marvel Comics» yoki Marvel Comics menyu tugmasini bosing." },
+    expired: { title: "Sessiya muddati tugadi", text: "Telegram sessiya ma’lumotlari eskirgan. Ilovani yoping va botdan qayta oching." },
+    invalid: { title: "Kirib bo‘lmadi", text: "Telegram kirish ma’lumotlarini tekshirib bo‘lmadi. Ilovani yoping va botdan qayta oching." },
+    forbidden: { title: "Ruxsat yo‘q", text: "Bu bo‘limni ochish uchun sizda ruxsat yo‘q." },
+    apiUnreachable: { title: "Xizmatga ulanib bo‘lmadi", text: "Ilova serverga ulana olmadi. Birozdan keyin qayta urinib ko‘ring." },
+    serverUnavailable: { title: "Xizmat vaqtincha ishlamayapti", text: "Ma’lumotlar bazasi hozir javob bermayapti. Birozdan keyin qayta urinib ko‘ring." },
+    server: { title: "Nimadir xato ketdi", text: "Serverda xatolik yuz berdi. Qayta urinib ko‘ring." },
+    network: { title: "Internet yo‘q", text: "Internet aloqasini tekshirib, qayta urinib ko‘ring." },
+    openBot: "@MarvelComics0_bot ni ochish",
+    closeAndReopen: "Yopib, qayta ochish",
+  },
   common: {
     appName: 'MARVEL COMICS',
     subtitle: 'Raqamli koinot va AI studiya',

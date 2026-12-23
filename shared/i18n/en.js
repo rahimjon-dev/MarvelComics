@@ -1,4 +1,16 @@
 export const en = {
+  authErrors: {
+    notInTelegram: { title: "Open in Telegram", text: "This app works as a Telegram Mini App. Open @MarvelComics0_bot and tap \"Open Marvel Comics\" or the Marvel Comics menu button." },
+    expired: { title: "Session expired", text: "Your Telegram session data is too old. Close the app and open it again from the bot." },
+    invalid: { title: "Sign-in failed", text: "Telegram sign-in data could not be verified. Close the app and open it again from the bot." },
+    forbidden: { title: "Access denied", text: "You do not have permission to open this section." },
+    apiUnreachable: { title: "Service not reachable", text: "The app could not reach its server. Please try again in a moment." },
+    serverUnavailable: { title: "Service temporarily unavailable", text: "Our database is not responding right now. Please try again in a moment." },
+    server: { title: "Something went wrong", text: "The server ran into an error. Please try again." },
+    network: { title: "No connection", text: "Check your internet connection and try again." },
+    openBot: "Open @MarvelComics0_bot",
+    closeAndReopen: "Close and reopen",
+  },
   common: {
     appName: 'MARVEL COMICS',
     subtitle: 'Digital Universe & AI Studio',

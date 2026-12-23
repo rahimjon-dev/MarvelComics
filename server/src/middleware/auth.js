@@ -3,6 +3,10 @@ import { SUPPORTED_LANGUAGES } from '../../../shared/constants.js';
 import { env } from '../config/env.js';
 import { prisma } from '../lib/prisma.js';
 
+// Raw Telegram.WebApp.initData from the `x-telegram-init-data` header,
+// `Authorization: tma <initData>`, or a JSON body field `initData`.
+// Identity always comes from the verified initData, never from user IDs
+// sent by the client.
 function extractInitData(req) {
   const headerVal = req.headers['x-telegram-init-data'];
   if (typeof headerVal === 'string' && headerVal.trim()) {
@@ -12,7 +16,18 @@ function extractInitData(req) {
   if (typeof authHeader === 'string' && authHeader.toLowerCase().startsWith('tma ')) {
     return authHeader.slice(4).trim();
   }
+  const bodyVal = req.body?.initData;
+  if (typeof bodyVal === 'string' && bodyVal.trim()) {
+    return bodyVal.trim();
+  }
   return '';
+}
+
+function authError(message, status, code) {
+  const err = new Error(message);
+  err.status = status;
+  err.code = code;
+  return err;
 }
 
 function normalizeLanguage(langCode) {
@@ -36,9 +51,13 @@ export async function resolveUserFromRequest(req, deps = {}) {
       config.telegramAuthMaxAgeSeconds,
     );
     if (!verification.valid) {
-      const err = new Error(verification.error || 'Unauthorized Telegram session');
-      err.status = 401;
-      throw err;
+      const code = verification.code || 'INIT_DATA_INVALID';
+      // Log the reason only, never initData or the token.
+      console.warn(`[Auth] Telegram initData rejected: ${code} (${req.method} ${req.originalUrl || req.url})`);
+      if (code === 'SERVER_MISCONFIGURED') {
+        throw authError('Server is missing TELEGRAM_BOT_TOKEN', 500, code);
+      }
+      throw authError(verification.error || 'Unauthorized Telegram session', 401, code);
     }
     tgUser = verification.user;
   } else if (config.devBypassTelegramAuth) {
@@ -51,9 +70,7 @@ export async function resolveUserFromRequest(req, deps = {}) {
       language_code: 'en',
     };
   } else {
-    const err = new Error('Missing Telegram WebApp initData');
-    err.status = 401;
-    throw err;
+    throw authError('Missing Telegram WebApp initData', 401, 'INIT_DATA_MISSING');
   }
 
   const telegramId = String(tgUser.id);
@@ -111,7 +128,13 @@ export function createAuthMiddlewares(deps = {}) {
       req.isDevBypass = isDevBypass;
       next();
     } catch (err) {
-      res.status(err.status || 401).json({ error: err.message || 'Authentication failed' });
+      // Auth failures carry a status/code; anything else (e.g. database
+      // unavailable) goes to the error handler instead of looking like a 401.
+      if (!err.status) return next(err);
+      return res.status(err.status).json({
+        error: err.message || 'Authentication failed',
+        ...(err.code ? { code: err.code } : {}),
+      });
     }
   };
 

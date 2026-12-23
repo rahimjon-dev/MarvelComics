@@ -13,16 +13,16 @@ import crypto from 'node:crypto';
  */
 export function verifyTelegramInitData(initDataRaw, botToken, maxAgeSeconds = 86400) {
   if (!initDataRaw || typeof initDataRaw !== 'string') {
-    return { valid: false, error: 'Missing Telegram initData' };
+    return { valid: false, code: 'INIT_DATA_MISSING', error: 'Missing Telegram initData' };
   }
   if (!botToken || typeof botToken !== 'string') {
-    return { valid: false, error: 'Server missing TELEGRAM_BOT_TOKEN' };
+    return { valid: false, code: 'SERVER_MISCONFIGURED', error: 'Server missing TELEGRAM_BOT_TOKEN' };
   }
 
   const searchParams = new URLSearchParams(initDataRaw);
   const hash = searchParams.get('hash');
   if (!hash) {
-    return { valid: false, error: 'Missing hash in Telegram initData' };
+    return { valid: false, code: 'INIT_DATA_INVALID', error: 'Missing hash in Telegram initData' };
   }
 
   const entries = [];
@@ -54,17 +54,17 @@ export function verifyTelegramInitData(initDataRaw, botToken, maxAgeSeconds = 86
     hashBuffer.length !== computedBuffer.length ||
     !crypto.timingSafeEqual(hashBuffer, computedBuffer)
   ) {
-    return { valid: false, error: 'Invalid Telegram initData signature' };
+    return { valid: false, code: 'INIT_DATA_INVALID', error: 'Invalid Telegram initData signature' };
   }
 
   const authDate = Number(paramsObj.auth_date || 0);
   if (!Number.isFinite(authDate) || authDate <= 0) {
-    return { valid: false, error: 'Invalid auth_date in Telegram initData' };
+    return { valid: false, code: 'INIT_DATA_INVALID', error: 'Invalid auth_date in Telegram initData' };
   }
 
   const nowSeconds = Math.floor(Date.now() / 1000);
   if (maxAgeSeconds > 0 && nowSeconds - authDate > maxAgeSeconds) {
-    return { valid: false, error: 'Telegram initData has expired' };
+    return { valid: false, code: 'INIT_DATA_EXPIRED', error: 'Telegram initData has expired' };
   }
 
   let user = null;
@@ -72,12 +72,12 @@ export function verifyTelegramInitData(initDataRaw, botToken, maxAgeSeconds = 86
     try {
       user = JSON.parse(paramsObj.user);
     } catch {
-      return { valid: false, error: 'Malformed user JSON in Telegram initData' };
+      return { valid: false, code: 'INIT_DATA_INVALID', error: 'Malformed user JSON in Telegram initData' };
     }
   }
 
   if (!user || !user.id) {
-    return { valid: false, error: 'Missing user payload in Telegram initData' };
+    return { valid: false, code: 'INIT_DATA_INVALID', error: 'Missing user payload in Telegram initData' };
   }
 
   return {

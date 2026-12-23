@@ -59,3 +59,22 @@ test('catalog constants contain all 15 categories and 5 AI art styles', () => {
   assert.equal(AI_ART_STYLES.length, 5);
 });
 
+
+test('verifyTelegramInitData returns distinct codes for missing, forged, expired and misconfigured', () => {
+  const botToken = '123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11';
+  const user = JSON.stringify({ id: 42, first_name: 'Wanda' });
+  const now = Math.floor(Date.now() / 1000);
+
+  assert.equal(verifyTelegramInitData('', botToken).code, 'INIT_DATA_MISSING');
+  assert.equal(verifyTelegramInitData('auth_date=1', '').code, 'SERVER_MISCONFIGURED');
+
+  const forged = signTelegramInitData({ auth_date: String(now), user }, 'other:token');
+  assert.equal(verifyTelegramInitData(forged, botToken).code, 'INIT_DATA_INVALID');
+
+  // Signed correctly but with a user id changed afterwards.
+  const tampered = signTelegramInitData({ auth_date: String(now), user }, botToken).replace('42', '43');
+  assert.equal(verifyTelegramInitData(tampered, botToken).code, 'INIT_DATA_INVALID');
+
+  const old = signTelegramInitData({ auth_date: String(now - 2 * 86400), user }, botToken);
+  assert.equal(verifyTelegramInitData(old, botToken, 86400).code, 'INIT_DATA_EXPIRED');
+});

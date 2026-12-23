@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { translate } from '@shared/i18n/index.js';
 import { api } from '../lib/api.js';
-import { initTelegramApp } from '../lib/telegram.js';
+import { getTelegramInitData, getTelegramUserUnsafe, initTelegramApp } from '../lib/telegram.js';
 
 const AppContext = createContext(null);
 
@@ -23,10 +23,16 @@ export function AppProvider({ children }) {
     setAuthLoading(true);
     setAuthError(null);
     try {
-      const data = await api.post('/auth/telegram');
+      // Raw initData is verified on the server (HMAC-SHA256 with the bot token).
+      // It is also sent in the x-telegram-init-data header by api.js.
+      const data = await api.post('/auth/telegram', { initData: getTelegramInitData() });
       setUser(data.user);
     } catch (err) {
-      setAuthError(err.message || 'Failed to authenticate Telegram Mini App');
+      setAuthError({
+        status: err.status ?? 0,
+        code: err.code || null,
+        message: err.message || 'Failed to authenticate Telegram Mini App',
+      });
     } finally {
       setAuthLoading(false);
     }
@@ -37,7 +43,10 @@ export function AppProvider({ children }) {
     authenticate();
   }, [authenticate]);
 
-  const language = user?.language || 'en';
+  // Before login (e.g. on the error screen) use Telegram's UI language for
+  // display only; it is never used for authentication.
+  const tgLang = getTelegramUserUnsafe()?.language_code?.slice(0, 2);
+  const language = user?.language || (['uz', 'ru', 'en'].includes(tgLang) ? tgLang : 'en');
 
   const t = useCallback(
     (key, vars) => translate(language, key, vars),

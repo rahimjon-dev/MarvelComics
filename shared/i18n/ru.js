@@ -1,4 +1,16 @@
 export const ru = {
+  authErrors: {
+    notInTelegram: { title: "Откройте в Telegram", text: "Это приложение работает как Telegram Mini App. Откройте @MarvelComics0_bot и нажмите «Open Marvel Comics» или кнопку меню Marvel Comics." },
+    expired: { title: "Сессия истекла", text: "Данные сессии Telegram устарели. Закройте приложение и откройте его снова из бота." },
+    invalid: { title: "Не удалось войти", text: "Не удалось проверить данные входа Telegram. Закройте приложение и откройте его снова из бота." },
+    forbidden: { title: "Доступ запрещён", text: "У вас нет прав для открытия этого раздела." },
+    apiUnreachable: { title: "Сервис недоступен", text: "Приложение не может связаться с сервером. Попробуйте ещё раз чуть позже." },
+    serverUnavailable: { title: "Сервис временно недоступен", text: "База данных сейчас не отвечает. Попробуйте ещё раз чуть позже." },
+    server: { title: "Что-то пошло не так", text: "На сервере произошла ошибка. Попробуйте ещё раз." },
+    network: { title: "Нет соединения", text: "Проверьте подключение к интернету и попробуйте снова." },
+    openBot: "Открыть @MarvelComics0_bot",
+    closeAndReopen: "Закрыть и открыть снова",
+  },
   common: {
     appName: 'MARVEL COMICS',
     subtitle: 'Цифровая вселенная и ИИ-студия',
