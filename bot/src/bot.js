@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { Telegraf } from 'telegraf';
 import { translate } from '../../shared/i18n/index.js';
 import {
@@ -7,6 +8,14 @@ import {
   handleNameSubmission,
   handleStartCommand,
 } from './onboarding.js';
+
+/**
+ * Secret Telegram sends in the X-Telegram-Bot-Api-Secret-Token header for
+ * webhook updates. Derived from the bot token, so no extra env var is needed.
+ */
+export function webhookSecret(token) {
+  return crypto.createHash('sha256').update(`webhook:${token}`).digest('hex').slice(0, 48);
+}
 
 /**
  * Builds the Telegraf bot with all handlers. Used by the local long-polling
@@ -23,10 +32,11 @@ export function createBot({ token, prisma, miniAppUrl = '', adminTelegramIds = [
         prisma,
         tgUser: ctx.from,
         adminTelegramIds: ADMIN_TELEGRAM_IDS,
+        miniAppUrl: MINI_APP_URL,
       });
       await ctx.reply(res.text, {
         parse_mode: 'Markdown',
-        reply_markup: { inline_keyboard: res.inlineKeyboard },
+        ...(res.inlineKeyboard?.length ? { reply_markup: { inline_keyboard: res.inlineKeyboard } } : {}),
       });
     } catch (err) {
       console.error('[Bot /start error]', err);
@@ -114,7 +124,7 @@ export function createBot({ token, prisma, miniAppUrl = '', adminTelegramIds = [
 
       await ctx.editMessageText(res.text, {
         parse_mode: 'Markdown',
-        reply_markup: { inline_keyboard: res.inlineKeyboard },
+        ...(res.inlineKeyboard?.length ? { reply_markup: { inline_keyboard: res.inlineKeyboard } } : {}),
       });
     } catch (err) {
       console.error('[Bot use_tg_name error]', err);
@@ -141,10 +151,11 @@ export function createBot({ token, prisma, miniAppUrl = '', adminTelegramIds = [
           prisma,
           tgUser: ctx.from,
           adminTelegramIds: ADMIN_TELEGRAM_IDS,
+          miniAppUrl: MINI_APP_URL,
         });
         return ctx.reply(res.text, {
           parse_mode: 'Markdown',
-          reply_markup: { inline_keyboard: res.inlineKeyboard },
+          ...(res.inlineKeyboard?.length ? { reply_markup: { inline_keyboard: res.inlineKeyboard } } : {}),
         });
       }
 
@@ -162,7 +173,7 @@ export function createBot({ token, prisma, miniAppUrl = '', adminTelegramIds = [
 
         return ctx.reply(res.text, {
           parse_mode: 'Markdown',
-          reply_markup: { inline_keyboard: res.inlineKeyboard },
+          ...(res.inlineKeyboard?.length ? { reply_markup: { inline_keyboard: res.inlineKeyboard } } : {}),
         });
       }
 

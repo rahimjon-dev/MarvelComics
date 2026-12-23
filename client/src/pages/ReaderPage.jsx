@@ -15,7 +15,7 @@ import {
 import { useApp } from '../context/AppContext.jsx';
 import { api } from '../lib/api.js';
 import { ErrorState } from '../components/Skeletons.jsx';
-import { bindTelegramBackButton, hapticImpact } from '../lib/telegram.js';
+import { hapticImpact } from '../lib/telegram.js';
 
 export function ReaderPage() {
   const { slug } = useParams();
@@ -37,9 +37,6 @@ export function ReaderPage() {
   const containerRef = useRef(null);
   const touchStartX = useRef(null);
 
-  useEffect(() => {
-    return bindTelegramBackButton(() => navigate(`/comics/${slug}`));
-  }, [navigate, slug]);
 
   const loadComic = useCallback(async () => {
     setLoading(true);
@@ -181,7 +178,7 @@ export function ReaderPage() {
     >
       {/* Top Reader Chrome */}
       {chromeVisible && (
-        <header className="fixed left-0 right-0 top-0 z-40 border-b border-white/10 bg-[#090909]/90 backdrop-blur-xl">
+        <header className="fixed left-0 right-0 top-0 z-40 border-b border-white/10 bg-[#090909]/90 pt-[var(--app-safe-top)] backdrop-blur-xl">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2.5">
             <button
               type="button"
@@ -259,7 +256,7 @@ export function ReaderPage() {
         onClick={() => setChromeVisible((v) => !v)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="flex flex-1 flex-col items-center justify-center px-2 py-16"
+        className="flex flex-1 flex-col items-center justify-center px-2 pb-[calc(4rem+var(--app-safe-bottom))] pt-[calc(4rem+var(--app-safe-top))]"
       >
         {readingMode === 'horizontal' ? (
           <div className="relative flex w-full max-w-4xl items-center justify-center">
@@ -300,7 +297,7 @@ export function ReaderPage() {
 
       {/* Bottom Reader Controls */}
       {chromeVisible && (
-        <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#090909]/92 px-4 py-3 backdrop-blur-xl pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#090909]/92 px-4 py-3 backdrop-blur-xl pb-[calc(0.75rem+var(--app-safe-bottom))]">
           <div className="mx-auto max-w-4xl space-y-2.5">
             {/* Scrubber Slider */}
             <div className="flex items-center gap-3">

@@ -10,7 +10,7 @@ export function HeaderBar() {
   const langMeta = LANGUAGE_LABELS[language] || LANGUAGE_LABELS.en;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090909]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090909]/90 pt-[var(--app-safe-top)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="flex h-8 items-center rounded bg-[#E62429] px-2.5 font-display text-xl tracking-wider text-white shadow-marvel">

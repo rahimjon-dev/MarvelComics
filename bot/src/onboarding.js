@@ -12,43 +12,79 @@ export function buildLanguageKeyboard(prefix = 'lang:') {
 }
 
 export function buildOpenMiniAppKeyboard(miniAppUrl, lang = 'en') {
-  const buttonText = translate(lang, 'bot.openAppButton');
+  const buttonText = `🦸 ${translate(lang, 'bot.openAppButton')}`;
   if (miniAppUrl && miniAppUrl.startsWith('https://')) {
-    return [[{ text: `⚡ ${buttonText}`, web_app: { url: miniAppUrl } }]];
+    // Telegram Web App button: opens the Mini App inside Telegram.
+    return [[{ text: buttonText, web_app: { url: miniAppUrl } }]];
   }
-  // Fallback URL button when HTTPS Mini App URL isn't configured yet
-  return [[{ text: `⚡ ${buttonText}`, callback_data: 'open_app_unconfigured' }]];
+  // Fallback when an HTTPS MINI_APP_URL isn't configured yet
+  return [[{ text: buttonText, callback_data: 'open_app_unconfigured' }]];
 }
 
-export async function handleStartCommand({ prisma, tgUser, adminTelegramIds = [] }) {
+function buildUseTelegramNameKeyboard(tgUser, lang) {
+  const suggestedName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ').trim();
+  return suggestedName
+    ? [[{ text: translate(lang, 'bot.useTelegramName', { name: suggestedName }), callback_data: 'use_tg_name' }]]
+    : [];
+}
+
+function languageLabel(lang) {
+  return `${LANGUAGE_LABELS[lang].flag} ${LANGUAGE_LABELS[lang].nativeName}`;
+}
+
+/**
+ * /start: saves the Telegram user and continues onboarding from where it
+ * stopped: language (if not chosen yet), then name (if not given yet), then
+ * the "Open Marvel Comics" Mini App button.
+ */
+export async function handleStartCommand({ prisma, tgUser, adminTelegramIds = [], miniAppUrl = '' }) {
   const telegramId = String(tgUser.id);
   const isAdmin = adminTelegramIds.includes(telegramId);
+  const profile = {
+    username: tgUser.username || null,
+    firstName: tgUser.first_name || null,
+    lastName: tgUser.last_name || null,
+  };
 
   const user = await prisma.user.upsert({
     where: { telegramId },
-    update: {
-      username: tgUser.username || null,
-      firstName: tgUser.first_name || null,
-      lastName: tgUser.last_name || null,
-      onboardingState: 'AWAITING_LANGUAGE',
-      ...(isAdmin ? { role: 'ADMIN' } : {}),
-    },
+    update: { ...profile, ...(isAdmin ? { role: 'ADMIN' } : {}) },
     create: {
       telegramId,
-      username: tgUser.username || null,
-      firstName: tgUser.first_name || null,
-      lastName: tgUser.last_name || null,
+      ...profile,
       language: 'en',
       role: isAdmin ? 'ADMIN' : 'USER',
       onboardingState: 'AWAITING_LANGUAGE',
       onboardingCompleted: false,
     },
   });
+  const lang = user.language || 'en';
 
-  const welcomeText = translate(user.language || 'en', 'bot.welcome');
+  if (user.onboardingCompleted && user.displayName) {
+    return {
+      mode: 'completed',
+      user,
+      text: translate(lang, 'bot.onboardingComplete', {
+        name: user.displayName,
+        language: languageLabel(lang),
+      }),
+      inlineKeyboard: buildOpenMiniAppKeyboard(miniAppUrl, lang),
+    };
+  }
+
+  if (user.onboardingState === 'AWAITING_NAME') {
+    return {
+      mode: 'awaiting_name',
+      user,
+      text: translate(lang, 'bot.askName'),
+      inlineKeyboard: buildUseTelegramNameKeyboard(tgUser, lang),
+    };
+  }
+
   return {
+    mode: 'awaiting_language',
     user,
-    text: welcomeText,
+    text: translate(lang, 'bot.welcome'),
     inlineKeyboard: buildLanguageKeyboard('lang:'),
   };
 }
@@ -81,24 +117,18 @@ export async function handleLanguageSelection({ prisma, tgUser, lang }) {
   });
 
   if (isSwitchingOnly) {
-    const languageName = `${LANGUAGE_LABELS[lang].flag} ${LANGUAGE_LABELS[lang].nativeName}`;
     return {
       mode: 'updated',
       user,
-      text: translate(lang, 'bot.languageUpdated', { language: languageName }),
+      text: translate(lang, 'bot.languageUpdated', { language: languageLabel(lang) }),
     };
   }
-
-  const suggestedName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ').trim();
-  const inlineKeyboard = suggestedName
-    ? [[{ text: translate(lang, 'bot.useTelegramName', { name: suggestedName }), callback_data: 'use_tg_name' }]]
-    : [];
 
   return {
     mode: 'awaiting_name',
     user,
     text: translate(lang, 'bot.askName'),
-    inlineKeyboard,
+    inlineKeyboard: buildUseTelegramNameKeyboard(tgUser, lang),
   };
 }
 
@@ -134,15 +164,13 @@ export async function handleNameSubmission({ prisma, tgUser, rawName, miniAppUrl
     },
   });
 
-  const languageLabel = `${LANGUAGE_LABELS[lang].flag} ${LANGUAGE_LABELS[lang].nativeName}`;
   return {
     valid: true,
     user,
     text: translate(lang, 'bot.onboardingComplete', {
       name: user.displayName,
-      language: languageLabel,
+      language: languageLabel(lang),
     }),
     inlineKeyboard: buildOpenMiniAppKeyboard(miniAppUrl, lang),
   };
 }
-

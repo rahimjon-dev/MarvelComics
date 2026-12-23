@@ -58,3 +58,25 @@ test('full multilingual onboarding flow (uz -> name -> Open Marvel Comics button
   assert.match(step3.inlineKeyboard[0][0].text, /Open Marvel Comics/);
 });
 
+
+test('/start resumes onboarding instead of restarting it', async () => {
+  const prisma = createMockPrisma();
+  const tgUser = { id: 555002, first_name: 'Lola' };
+  const url = 'https://marvelcomics-dusky.vercel.app/';
+
+  const first = await handleStartCommand({ prisma, tgUser, miniAppUrl: url });
+  assert.equal(first.mode, 'awaiting_language');
+
+  await handleLanguageSelection({ prisma, tgUser, lang: 'ru' });
+  const afterLang = await handleStartCommand({ prisma, tgUser, miniAppUrl: url });
+  assert.equal(afterLang.mode, 'awaiting_name');
+  assert.equal(afterLang.user.language, 'ru');
+
+  await handleNameSubmission({ prisma, tgUser, rawName: 'Lola', miniAppUrl: url });
+  const done = await handleStartCommand({ prisma, tgUser, miniAppUrl: url });
+  assert.equal(done.mode, 'completed');
+  assert.equal(done.user.onboardingState, 'COMPLETED');
+  assert.deepEqual(done.inlineKeyboard, [
+    [{ text: '🦸 Open Marvel Comics', web_app: { url } }],
+  ]);
+});

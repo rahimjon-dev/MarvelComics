@@ -1,15 +1,14 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
-import { createBot } from '../../../bot/src/bot.js';
+import { createBot, webhookSecret as secretFor } from '../../../bot/src/bot.js';
 import { env } from '../config/env.js';
 import { prisma } from '../lib/prisma.js';
 
 export const telegramRouter = Router();
 
-// Secret Telegram sends in X-Telegram-Bot-Api-Secret-Token, derived from the
-// bot token so no extra env var is needed. Use the same value in setWebhook.
+// Secret Telegram sends with each webhook update (see bot/src/bot.js).
 export function webhookSecret(token = env.telegramBotToken) {
-  return crypto.createHash('sha256').update(`webhook:${token}`).digest('hex').slice(0, 48);
+  return secretFor(token);
 }
 
 function safeEqual(a = '', b = '') {

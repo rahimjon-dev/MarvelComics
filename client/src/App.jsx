@@ -1,5 +1,6 @@
-import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { bindTelegramBackButton } from './lib/telegram.js';
 import { Loader2, ShieldAlert } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext.jsx';
 import { HeaderBar } from './components/HeaderBar.jsx';
@@ -13,10 +14,34 @@ import { ComicDetailPage } from './pages/ComicDetailPage.jsx';
 import { ReaderPage } from './pages/ReaderPage.jsx';
 import { AdminPage } from './pages/AdminPage.jsx';
 
+// Bottom-nav tabs: no Telegram BackButton there (Telegram shows "Close").
+const ROOT_TABS = new Set(['/', '/explore', '/library', '/creator', '/profile']);
+
+/** Telegram's native BackButton on every inner page (comic, reader, admin). */
+function useTelegramBackButton() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (ROOT_TABS.has(location.pathname)) return undefined;
+    return bindTelegramBackButton(() => {
+      // Go back in the app's own history; if the Mini App was opened directly
+      // on this page, go to its logical parent instead.
+      if ((window.history.state?.idx ?? 0) > 0) {
+        navigate(-1);
+        return;
+      }
+      const reader = location.pathname.match(/^\/read\/([^/]+)/);
+      navigate(reader ? `/comics/${reader[1]}` : '/', { replace: true });
+    });
+  }, [location.pathname, navigate]);
+}
+
 function AppShell() {
   const { authLoading, authError, retryAuth, t } = useApp();
   const location = useLocation();
   const isReaderRoute = location.pathname.startsWith('/read/');
+  useTelegramBackButton();
 
   if (authLoading) {
     return (

@@ -122,14 +122,72 @@ npm run test:bot
 
 ---
 
-## Production Deployment
+## Telegram Mini App & Deployment (Vercel)
 
-1. **Database**: Provision a managed PostgreSQL instance (Neon, Supabase, RDS, or Railway) and run:
+The site at **https://marvelcomics-dusky.vercel.app/** is both the website and the
+Telegram Mini App. One Vercel project serves:
+
+| Path | What | Source |
+| --- | --- | --- |
+| `/`, `/explore`, `/comics/:slug`, `/read/:slug`, ... | Mini App (static React build) | `client/` |
+| `/uploads/seed/*` | Seed comic artwork | `client/public/uploads/seed` |
+| `/api/*` | Express API (Vercel Function) | `api/index.js` → `server/` |
+| `POST /api/telegram/webhook` | Telegram bot updates | `bot/src/bot.js` |
+
+Build settings come from `vercel.json` (Root Directory `./`, Application Preset **Other**).
+
+### Environment variables (Vercel → Settings → Environment Variables)
+
+| Name | Required | Value |
+| --- | --- | --- |
+| `DATABASE_URL` | yes | PostgreSQL URL (added automatically by the Vercel **Neon** integration; use the pooled URL) |
+| `TELEGRAM_BOT_TOKEN` | yes | Token from @BotFather. Server-side only: used to validate `initData` and to run the bot. Never put it in `VITE_*` variables or commit it. |
+| `MINI_APP_URL` | yes | `https://marvelcomics-dusky.vercel.app/` |
+| `ADMIN_TELEGRAM_IDS` | no | Comma-separated Telegram user IDs that get the Admin panel |
+| `OPENAI_API_KEY` / `GEMINI_API_KEY`, `AI_TEXT_PROVIDER`, `AI_IMAGE_PROVIDER` | no | Enables the AI Comic Creator |
+
+After changing variables, redeploy the latest deployment.
+
+### BotFather setup (once)
+
+1. `/newbot` (already done: **@MarvelComics0_bot**) and keep the token secret.
+2. `/mybots` → the bot → **Bot Settings** → **Configure Mini App** → **Enable Mini App** →
+   URL `https://marvelcomics-dusky.vercel.app/` (optional; lets users open it from the bot profile).
+3. Menu button, commands and webhook are set by the script below, not by hand.
+
+### Deploy
+
+1. Push to `main` → Vercel builds and deploys.
+2. Create the database tables and seed comics (from a machine with the repo):
    ```bash
-   npx prisma migrate deploy --schema=prisma/schema.prisma
-   node prisma/seed.js
+   DATABASE_URL="<neon url>" npx prisma db push --schema=prisma/schema.prisma
+   DATABASE_URL="<neon url>" node prisma/seed.js
    ```
-2. **Backend (`/server`)**: Deploy to Railway, Render, Fly.io, or a VPS behind HTTPS. Ensure `NODE_ENV=production` and `DEV_BYPASS_TELEGRAM_AUTH=false`. Persist `/server/uploads` on a volume or object storage.
-3. **Frontend (`/client`)**: Build static assets with `npm run build:client` (outputs to `client/dist`) and deploy to Vercel, Cloudflare Pages, or Nginx over **HTTPS** with `VITE_API_URL` pointing to your backend `/api` URL.
-4. **Telegram Bot (`/bot`)**: Set `MINI_APP_URL` to your HTTPS frontend URL, register your Mini App domain in `@BotFather`, and run `npm --prefix bot start` as a managed process (PM2 / systemd / Docker).
+3. Point Telegram at the deployed bot and configure the menu button + commands
+   (reads `TELEGRAM_BOT_TOKEN` and `MINI_APP_URL` from `.env`):
+   ```bash
+   node bot/scripts/setup-telegram.js --webhook
+   ```
+   For local development use `npm run dev:bot` instead (it switches the bot back to long polling).
 
+### How the Mini App works inside Telegram
+
+- `client/index.html` loads `telegram-web-app.js`; `client/src/lib/telegram.js` calls
+  `WebApp.ready()`, `expand()`, disables vertical swipes (reader scrolling), paints Telegram's
+  header/background/bottom bar in the app colours and follows `themeChanged`.
+- Telegram **BackButton** is shown on every inner page (comic details, reader, admin) and hidden on
+  the five bottom-nav tabs (`client/src/App.jsx`).
+- Safe areas: `--app-safe-*` CSS variables combine device insets with Telegram's
+  `--tg-safe-area-inset-*` / `--tg-content-safe-area-inset-*` (`client/src/index.css`).
+- Haptic feedback on navigation, favourites, reading and AI generation.
+- Authentication: every API request sends `Telegram.WebApp.initData` in `x-telegram-init-data`;
+  the server validates its HMAC-SHA256 signature with the bot token and its age
+  (`shared/telegramAuth.js`, `server/src/middleware/auth.js`). There are no login or sign-up pages.
+
+### Bot flow
+
+`/start` saves the user's Telegram ID and continues from where they stopped: welcome + language
+(🇺🇿 / 🇷🇺 / 🇬🇧) → name → **🦸 Open Marvel Comics** (`web_app` button with `MINI_APP_URL`).
+Returning users get the button directly. `/app`, `/language`, `/help` are also available, and the
+persistent menu button opens the Mini App. (Telegram removes emoji from the menu button text, so it
+shows "Marvel Comics".)

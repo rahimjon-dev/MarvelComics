@@ -13,7 +13,7 @@ import {
 import { useApp } from '../context/AppContext.jsx';
 import { api } from '../lib/api.js';
 import { ErrorState } from '../components/Skeletons.jsx';
-import { bindTelegramBackButton, hapticImpact, hapticNotification } from '../lib/telegram.js';
+import { hapticImpact, hapticNotification } from '../lib/telegram.js';
 
 export function ComicDetailPage() {
   const { slug } = useParams();
@@ -23,10 +23,6 @@ export function ComicDetailPage() {
   const [comic, setComic] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  useEffect(() => {
-    return bindTelegramBackButton(() => navigate(-1));
-  }, [navigate]);
 
   const loadComic = useCallback(async () => {
     setLoading(true);

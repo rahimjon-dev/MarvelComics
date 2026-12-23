@@ -3,6 +3,27 @@
 @tailwind utilities;
 
 @layer base {
+  /* Safe areas: device insets (notch, home indicator) or Telegram's
+     --tg-safe-area-inset-*, plus Telegram's own controls in fullscreen
+     (--tg-content-safe-area-inset-*). Both are set by telegram-web-app.js. */
+  :root {
+    --app-safe-top: calc(
+      max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px)) +
+        var(--tg-content-safe-area-inset-top, 0px)
+    );
+    --app-safe-bottom: calc(
+      max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)) +
+        var(--tg-content-safe-area-inset-bottom, 0px)
+    );
+    --app-safe-left: max(env(safe-area-inset-left, 0px), var(--tg-safe-area-inset-left, 0px));
+    --app-safe-right: max(env(safe-area-inset-right, 0px), var(--tg-safe-area-inset-right, 0px));
+  }
+
+  body {
+    padding-left: var(--app-safe-left);
+    padding-right: var(--app-safe-right);
+  }
+
   html,
   body {
     background-color: #090909;
