@@ -8,6 +8,7 @@ import {
 } from '../../../shared/constants.js';
 import { env } from '../config/env.js';
 import { prisma } from '../lib/prisma.js';
+import { removeSupabaseImages } from '../lib/supabaseStorage.js';
 import { authenticateTelegram } from '../middleware/auth.js';
 import { generateFullAiComic, getAiStatus } from '../services/aiService.js';
 
@@ -85,11 +86,19 @@ aiRouter.get('/ai/comics/:id', authenticateTelegram, async (req, res, next) => {
 
 aiRouter.delete('/ai/comics/:id', authenticateTelegram, async (req, res, next) => {
   try {
+    const comic = await prisma.generatedComic.findFirst({
+      where: { id: req.params.id, userId: req.user.id },
+      select: { coverUrl: true, pages: { select: { panels: { select: { imageUrl: true } } } } },
+    });
     const deleted = await prisma.generatedComic.deleteMany({
       where: { id: req.params.id, userId: req.user.id },
     });
     if (deleted.count === 0) {
       return res.status(404).json({ error: 'Generated comic not found' });
+    }
+    if (comic) {
+      const urls = [comic.coverUrl, ...comic.pages.flatMap((p) => p.panels.map((x) => x.imageUrl))];
+      await removeSupabaseImages(urls);
     }
     res.json({ deleted: true });
   } catch (err) {

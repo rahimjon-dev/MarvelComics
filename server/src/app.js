@@ -7,7 +7,7 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { SEED_ASSETS_ROOT, UPLOAD_ROOT } from './middleware/upload.js';
 import { telegramRouter } from './routes/telegram.js';
-import { serveStoredFile } from './lib/fileStore.js';
+import { serveStoredFile, storageBackend } from './lib/fileStore.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { getAiStatus } from './services/aiService.js';
 import { getMarvelApiStatus } from './services/marvelApiService.js';
@@ -100,6 +100,7 @@ export function createApp() {
       status: 'ok',
       service: 'marvel-comics-api',
       ai: getAiStatus(),
+      aiImageStorage: storageBackend('generated'),
       marvelApi: getMarvelApiStatus(),
       devBypassEnabled: env.devBypassTelegramAuth,
       timestamp: new Date().toISOString(),

@@ -144,6 +144,7 @@ Build settings come from `vercel.json` (Root Directory `./`, Application Preset 
 | `TELEGRAM_BOT_TOKEN` | yes | Token from @BotFather. Server-side only: used to validate `initData` and to run the bot. Never put it in `VITE_*` variables or commit it. |
 | `MINI_APP_URL` | yes | `https://marvelcomics-dusky.vercel.app/` |
 | `FILE_STORAGE` | no | `database` (default on Vercel: uploads and AI images in the `StoredFile` table, because Vercel's filesystem is not persistent) or `disk` |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | no | Store AI-generated images in Supabase Storage (public bucket `SUPABASE_STORAGE_BUCKET`, default `ai-images`, created automatically). Use the secret key, not the publishable key. `GET /api/health` shows the active backend as `aiImageStorage`. |
 | `ADMIN_TELEGRAM_IDS` | no | Comma-separated Telegram user IDs that get the Admin panel |
 | `OPENAI_API_KEY` / `GEMINI_API_KEY`, `AI_TEXT_PROVIDER`, `AI_IMAGE_PROVIDER` | no | Enables the AI Comic Creator |
 
