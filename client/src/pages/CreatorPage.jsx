@@ -117,38 +117,38 @@ export function CreatorPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 pb-28 pt-4">
+    <div className="mx-auto max-w-2xl space-y-5 px-4 pb-32 pt-1">
       {/* Studio Header */}
-      <div className="relative overflow-hidden rounded-3xl border border-[#E62429]/30 bg-gradient-to-br from-[#1A0B0D] via-[#141414] to-[#090909] p-6">
+      <div className="space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E62429]/20 px-3 py-1 text-[11px] font-bold tracking-wider text-[#E62429]">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-white/80">
               <Sparkles className="h-3.5 w-3.5" />
               <span>AI STUDIO</span>
             </div>
-            <h1 className="mt-2 font-display text-3xl tracking-wide text-white sm:text-4xl">
+            <h1 className="mt-2 text-[28px] font-bold leading-tight tracking-tight text-white">
               {t('creator.title')}
             </h1>
-            <p className="mt-1 text-sm text-[#A1A1AA]">{t('creator.subtitle')}</p>
+            <p className="mt-1 text-[13px] text-[#8E8E93]">{t('creator.subtitle')}</p>
           </div>
-          <Wand2 className="hidden h-10 w-10 text-[#E62429]/70 sm:block" />
+          <Wand2 className="hidden h-9 w-9 text-white/40 sm:block" />
         </div>
 
         {/* Disclaimer */}
-        <div className="mt-4 rounded-xl border border-white/10 bg-black/40 p-3 text-xs text-[#A1A1AA]">
-          <strong className="text-white">{t('creator.disclaimerTitle')}:</strong>{' '}
+        <div className="rounded-2xl bg-amber-400/10 px-4 py-3 text-[12px] leading-relaxed text-amber-100/80">
+          <strong className="font-semibold text-amber-100">{t('creator.disclaimerTitle')}:</strong>{' '}
           {t('creator.disclaimerText')}
         </div>
       </div>
 
       {/* AI Configuration Notice if API keys are missing */}
       {aiStatus && !aiStatus.ready && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-950/25 p-4 text-xs text-amber-200">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+        <div className="flex items-start gap-3 rounded-2xl bg-white/[0.04] p-4 text-[13px] text-[#8E8E93]">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#FF9F0A]" />
           <div className="space-y-1">
-            <p className="font-bold text-amber-100">{t('creator.configMissingTitle')}</p>
+            <p className="font-semibold text-white">{t('creator.configMissingTitle')}</p>
             <p>{t('creator.configMissingDesc')}</p>
-            <p className="font-mono text-[11px] text-amber-300/90">
+            <p className="font-mono text-[11px] text-[#8E8E93]">
               Text Ready: {String(aiStatus.textConfigured)} | Image Ready:{' '}
               {String(aiStatus.imageConfigured)}
             </p>
@@ -158,13 +158,13 @@ export function CreatorPage() {
 
       {/* Generation Progress Screen */}
       {generating && (
-        <div className="flex flex-col items-center justify-center space-y-5 rounded-3xl border border-[#E62429]/40 bg-[#141414] px-6 py-14 text-center">
-          <Loader2 className="h-12 w-12 animate-spin text-[#E62429]" />
+        <div className="flex flex-col items-center justify-center space-y-5 rounded-2xl bg-white/[0.04] px-6 py-14 text-center">
+          <Loader2 className="h-10 w-10 animate-spin text-white" />
           <div className="space-y-2">
-            <h2 className="font-display text-2xl tracking-wide text-white">
+            <h2 className="text-[20px] font-bold tracking-tight text-white">
               {t('creator.generatingTitle')}
             </h2>
-            <p className="text-sm text-[#A1A1AA]">
+            <p className="text-[13px] text-[#8E8E93]">
               {genStep === 1 && t('creator.generatingStep1')}
               {genStep === 2 && t('creator.generatingStep2')}
               {genStep >= 3 && t('creator.generatingStep3')}
@@ -176,22 +176,22 @@ export function CreatorPage() {
       {/* Preview Mode */}
       {!generating && generatedComic && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-950/20 px-4 py-3 text-xs text-emerald-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/[0.04] px-4 py-3 text-[13px] text-white/80">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <CheckCircle2 className="h-4 w-4 text-[#30D158]" />
               <span>{t('creator.saveNotice')}</span>
             </div>
             <div className="flex items-center gap-2">
               <Link
                 to="/library"
-                className="rounded-lg bg-emerald-600 px-3 py-1.5 font-bold text-white"
+                className="rounded-full bg-white px-3.5 py-1.5 font-semibold text-black"
               >
                 {t('creator.viewInLibrary')}
               </Link>
               <button
                 type="button"
                 onClick={() => setGeneratedComic(null)}
-                className="rounded-lg border border-white/15 bg-[#1C1C1C] px-3 py-1.5 font-bold text-white"
+                className="rounded-full bg-white/10 px-3.5 py-1.5 font-semibold text-white"
               >
                 {t('creator.createAnother')}
               </button>
@@ -204,16 +204,16 @@ export function CreatorPage() {
 
       {/* Creator Form */}
       {!generating && !generatedComic && (
-        <form onSubmit={handleSubmit} className="space-y-6 rounded-3xl border border-white/10 bg-[#141414] p-5 sm:p-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {errorMsg && (
-            <div className="rounded-xl border border-red-500/40 bg-red-950/30 p-3.5 text-xs text-red-200">
+            <div className="rounded-2xl bg-[#FF453A]/10 px-4 py-3 text-[13px] text-[#FF8A80]">
               {errorMsg}
             </div>
           )}
 
           {/* Optional Title */}
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+            <label className="mb-2 block px-1 text-[13px] text-[#8E8E93]">
               {t('creator.comicTitleLabel')}
             </label>
             <input
@@ -222,13 +222,13 @@ export function CreatorPage() {
               onChange={(e) => setTitle(e.target.value)}
               placeholder={t('creator.comicTitlePlaceholder')}
               maxLength={120}
-              className="w-full rounded-xl border border-white/10 bg-[#1C1C1C] px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/60 outline-none focus:border-[#E62429]"
+              className="w-full rounded-2xl bg-white/10 px-4 py-3 text-[15px] text-white placeholder-[#8E8E93] outline-none focus:bg-white/[0.14]"
             />
           </div>
 
           {/* Story Prompt */}
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+            <label className="mb-2 block px-1 text-[13px] text-[#8E8E93]">
               {t('creator.promptLabel')} *
             </label>
             <textarea
@@ -238,19 +238,19 @@ export function CreatorPage() {
               placeholder={t('creator.promptPlaceholder')}
               maxLength={1500}
               required
-              className="w-full rounded-xl border border-white/10 bg-[#1C1C1C] p-4 text-sm text-white placeholder-[#A1A1AA]/60 outline-none focus:border-[#E62429]"
+              className="w-full resize-none rounded-2xl bg-white/10 p-4 text-[15px] leading-relaxed text-white placeholder-[#8E8E93] outline-none focus:bg-white/[0.14]"
             />
             <div className="mt-2 space-y-1.5">
-              <span className="text-[11px] font-semibold text-[#A1A1AA]">
+              <span className="px-1 text-[12px] text-[#8E8E93]">
                 {t('creator.inspirationLabel')}:
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
                 {EXAMPLE_PROMPTS.map((ex, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => setPrompt(ex)}
-                    className="rounded-lg border border-white/10 bg-[#1C1C1C] px-2.5 py-1.5 text-left text-[11px] text-[#A1A1AA] transition hover:border-[#E62429]/50 hover:text-white"
+                    className="w-56 shrink-0 rounded-2xl bg-white/[0.06] px-3 py-2.5 text-left text-[12px] leading-snug text-white/70 transition active:bg-white/[0.12]"
                   >
                     {ex.slice(0, 62)}...
                   </button>
@@ -261,7 +261,7 @@ export function CreatorPage() {
 
           {/* Characters Selection */}
           <div>
-            <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+            <label className="mb-2 block px-1 text-[13px] text-[#8E8E93]">
               {t('creator.charactersLabel')}
             </label>
             <div className="flex flex-wrap gap-2">
@@ -272,10 +272,10 @@ export function CreatorPage() {
                     key={hero}
                     type="button"
                     onClick={() => toggleCharacter(hero)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                    className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition active:scale-95 ${
                       active
-                        ? 'bg-[#E62429] text-white shadow-marvel'
-                        : 'border border-white/10 bg-[#1C1C1C] text-[#A1A1AA] hover:text-white'
+                        ? 'bg-white text-black'
+                        : 'bg-white/10 text-white/80'
                     }`}
                   >
                     {hero}
@@ -286,9 +286,9 @@ export function CreatorPage() {
           </div>
 
           {/* Pages, Panels, Language, Genre */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 rounded-2xl bg-white/[0.04] p-4">
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <label className="mb-2 block px-1 text-[13px] text-[#8E8E93]">
                 {t('creator.pagesLabel')} ({pagesCount})
               </label>
               <input
@@ -297,12 +297,12 @@ export function CreatorPage() {
                 max={6}
                 value={pagesCount}
                 onChange={(e) => setPagesCount(Number(e.target.value))}
-                className="w-full accent-[#E62429]"
+                className="w-full accent-white"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <label className="mb-2 block px-1 text-[13px] text-[#8E8E93]">
                 {t('creator.panelsLabel')} ({panelsPerPage})
               </label>
               <input
@@ -311,18 +311,18 @@ export function CreatorPage() {
                 max={4}
                 value={panelsPerPage}
                 onChange={(e) => setPanelsPerPage(Number(e.target.value))}
-                className="w-full accent-[#E62429]"
+                className="w-full accent-white"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <label className="mb-2 block px-1 text-[13px] text-[#8E8E93]">
                 {t('creator.languageLabel')}
               </label>
               <select
                 value={storyLang}
                 onChange={(e) => setStoryLang(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1C1C1C] px-3 py-2.5 text-xs text-white outline-none focus:border-[#E62429]"
+                className="w-full appearance-none rounded-xl bg-[#1F1F1F] px-3 py-2.5 text-[13px] text-white outline-none"
               >
                 {Object.values(LANGUAGE_LABELS).map((l) => (
                   <option key={l.code} value={l.code}>
@@ -333,13 +333,13 @@ export function CreatorPage() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <label className="mb-2 block px-1 text-[13px] text-[#8E8E93]">
                 {t('creator.genreLabel')}
               </label>
               <select
                 value={genre}
                 onChange={(e) => setGenre(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-[#1C1C1C] px-3 py-2.5 text-xs text-white outline-none focus:border-[#E62429]"
+                className="w-full appearance-none rounded-xl bg-[#1F1F1F] px-3 py-2.5 text-[13px] text-white outline-none"
               >
                 {STORY_GENRES.map((g) => (
                   <option key={g} value={g}>
@@ -352,11 +352,11 @@ export function CreatorPage() {
 
           {/* 5 Art Styles */}
           <div>
-            <label className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
-              <Palette className="h-3.5 w-3.5 text-[#E62429]" />
+            <label className="mb-2 flex items-center gap-1.5 px-1 text-[13px] text-[#8E8E93]">
+              <Palette className="h-3.5 w-3.5" />
               <span>{t('creator.artStyleLabel')}</span>
             </label>
-            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {AI_ART_STYLES.map((style) => {
                 const selected = artStyle === style.id;
                 return (
@@ -364,13 +364,13 @@ export function CreatorPage() {
                     key={style.id}
                     type="button"
                     onClick={() => setArtStyle(style.id)}
-                    className={`rounded-2xl border p-3.5 text-left transition ${
+                    className={`rounded-2xl px-3.5 py-3 text-left transition active:scale-[0.98] ${
                       selected
-                        ? 'border-[#E62429] bg-[#E62429]/15 text-white shadow-marvel'
-                        : 'border-white/10 bg-[#1C1C1C] text-[#A1A1AA] hover:border-white/25 hover:text-white'
+                        ? 'bg-white text-black'
+                        : 'bg-white/[0.06] text-white/80'
                     }`}
                   >
-                    <p className="text-xs font-bold">{style.name}</p>
+                    <p className="text-[13px] font-semibold">{style.name}</p>
                   </button>
                 );
               })}
@@ -379,7 +379,7 @@ export function CreatorPage() {
 
           <button
             type="submit"
-            className="animate-marvel-glow flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E62429] py-4 text-sm font-extrabold uppercase tracking-wider text-white transition hover:bg-[#B8161B]"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3.5 text-[15px] font-semibold text-black transition active:scale-[0.98]"
           >
             <Sparkles className="h-4 w-4" />
             <span>{t('creator.generateBtn')}</span>

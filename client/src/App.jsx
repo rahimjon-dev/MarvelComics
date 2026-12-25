@@ -60,11 +60,12 @@ function AppShell() {
   if (authLoading) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#090909] p-6 text-center">
-        <div className="rounded bg-[#E62429] px-4 py-1.5 font-display text-3xl tracking-wider text-white shadow-marvel">
-          MARVEL COMICS
+        <div className="flex items-stretch overflow-hidden rounded-[4px] leading-none">
+          <span className="bg-[#E62429] px-2 py-1.5 font-display text-[26px] tracking-wide text-white">MARVEL</span>
+          <span className="bg-white px-2 py-1.5 font-display text-[26px] tracking-wide text-black">COMICS</span>
         </div>
-        <Loader2 className="h-7 w-7 animate-spin text-[#E62429]" />
-        <p className="text-xs tracking-wide text-[#A1A1AA]">{t('common.loading')}</p>
+        <Loader2 className="h-6 w-6 animate-spin text-white/60" />
+        <p className="text-[13px] text-[#8E8E93]">{t('common.loading')}</p>
       </div>
     );
   }
@@ -74,14 +75,14 @@ function AppShell() {
     const inTelegram = isTelegramMiniApp();
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#090909] p-6 text-center">
-        <div className="max-w-md space-y-4 rounded-3xl border border-white/10 bg-[#141414] p-6">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E62429]/15 text-[#E62429]">
+        <div className="w-full max-w-sm space-y-4 rounded-[28px] bg-white/[0.04] p-6">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white">
             <ShieldAlert className="h-6 w-6" />
           </div>
-          <h1 className="font-display text-2xl tracking-wide text-white">
+          <h1 className="text-[22px] font-bold tracking-tight text-white">
             {t(`authErrors.${kind}.title`)}
           </h1>
-          <p className="text-xs leading-relaxed text-[#A1A1AA]">{t(`authErrors.${kind}.text`)}</p>
+          <p className="text-[14px] leading-relaxed text-[#8E8E93]">{t(`authErrors.${kind}.text`)}</p>
           <p className="text-[10px] text-[#71717A]">
             {authError.status ? `HTTP ${authError.status}` : 'Network'}
             {authError.code ? ` · ${authError.code}` : ''}
@@ -89,7 +90,7 @@ function AppShell() {
           {kind === 'notInTelegram' && (
             <a
               href={BOT_URL}
-              className="block w-full rounded-xl border border-white/15 py-2.5 text-xs font-bold text-white"
+              className="block w-full rounded-full bg-white/10 py-3 text-[15px] font-semibold text-white"
             >
               {t('authErrors.openBot')}
             </a>
@@ -98,7 +99,7 @@ function AppShell() {
             <button
               type="button"
               onClick={closeTelegramApp}
-              className="w-full rounded-xl bg-[#E62429] py-2.5 text-xs font-bold text-white"
+              className="w-full rounded-full bg-white py-3 text-[15px] font-semibold text-black transition active:scale-[0.98]"
             >
               {t('authErrors.closeAndReopen')}
             </button>
@@ -106,7 +107,7 @@ function AppShell() {
             <button
               type="button"
               onClick={retryAuth}
-              className="w-full rounded-xl bg-[#E62429] py-2.5 text-xs font-bold text-white"
+              className="w-full rounded-full bg-white py-3 text-[15px] font-semibold text-black transition active:scale-[0.98]"
             >
               {t('common.retry')}
             </button>

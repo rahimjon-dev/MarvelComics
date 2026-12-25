@@ -154,7 +154,7 @@ export function ReaderPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#090909] text-sm text-[#A1A1AA]">
+      <div className="flex min-h-screen items-center justify-center bg-[#090909] text-[13px] text-[#8E8E93]">
         {t('common.loading')}
       </div>
     );
@@ -162,8 +162,8 @@ export function ReaderPage() {
 
   if (error || !comic) {
     return (
-      <div className="mx-auto max-w-2xl p-6">
-        <ErrorState message={error || t('common.errorGeneric')} onRetry={loadComic} />
+      <div className="mx-auto max-w-2xl px-4 pt-[calc(1.5rem+var(--app-safe-top))]">
+        <ErrorState message={error || t('common.errorGeneric')} onRetry={loadComic} retryLabel={t('common.retry')} />
       </div>
     );
   }
@@ -174,26 +174,26 @@ export function ReaderPage() {
   return (
     <div
       ref={containerRef}
-      className="relative flex min-h-screen flex-col bg-[#050505] text-white select-none"
+      className="relative flex min-h-screen flex-col bg-black text-white select-none"
     >
       {/* Top Reader Chrome */}
       {chromeVisible && (
-        <header className="fixed left-0 right-0 top-0 z-40 border-b border-white/10 bg-[#090909]/90 pt-[var(--app-safe-top)] backdrop-blur-xl">
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2.5">
+        <header className="fixed left-0 right-0 top-0 z-40 bg-gradient-to-b from-black/90 via-black/60 to-transparent pt-[var(--app-safe-top)]">
+          <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 pb-6 pt-2.5">
             <button
               type="button"
               onClick={() => navigate(`/comics/${comic.slug}`)}
-              className="flex items-center gap-1.5 rounded-xl bg-[#1C1C1C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#262626]"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-xl transition active:scale-95"
             >
-              <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">{t('common.back')}</span>
+              <ArrowLeft className="h-[18px] w-[18px]" />
+              <span className="sr-only">{t('common.back')}</span>
             </button>
 
             <div className="min-w-0 flex-1 text-center">
-              <h1 className="truncate text-xs font-bold text-white sm:text-sm">
+              <h1 className="truncate text-[15px] font-semibold text-white">
                 {comic.title}
               </h1>
-              <p className="text-[11px] text-[#A1A1AA]">
+              <p className="text-[12px] text-[#8E8E93]">
                 {t('reader.pageOf', { current: currentPage, total: totalPages })}
               </p>
             </div>
@@ -209,14 +209,14 @@ export function ReaderPage() {
                     ? t('reader.modeVertical')
                     : t('reader.modeHorizontal')
                 }
-                className="flex h-9 items-center gap-1 rounded-xl bg-[#1C1C1C] px-2.5 text-xs font-semibold text-white hover:bg-[#262626]"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-xl transition active:scale-95"
               >
                 {readingMode === 'horizontal' ? (
-                  <Rows className="h-4 w-4 text-[#E62429]" />
+                  <Rows className="h-4 w-4" />
                 ) : (
-                  <Columns className="h-4 w-4 text-[#E62429]" />
+                  <Columns className="h-4 w-4" />
                 )}
-                <span className="hidden md:inline">
+                <span className="sr-only">
                   {readingMode === 'horizontal'
                     ? t('reader.modeHorizontal')
                     : t('reader.modeVertical')}
@@ -226,10 +226,10 @@ export function ReaderPage() {
               <button
                 type="button"
                 onClick={toggleBookmark}
-                className={`flex h-9 w-9 items-center justify-center rounded-xl transition ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full backdrop-blur-xl transition active:scale-95 ${
                   isCurrentBookmarked
-                    ? 'bg-[#E62429] text-white'
-                    : 'bg-[#1C1C1C] text-[#A1A1AA] hover:text-white'
+                    ? 'bg-white text-black'
+                    : 'bg-white/10 text-white'
                 }`}
               >
                 <Bookmark className={`h-4 w-4 ${isCurrentBookmarked ? 'fill-current' : ''}`} />
@@ -238,7 +238,7 @@ export function ReaderPage() {
               <button
                 type="button"
                 onClick={toggleFullscreen}
-                className="hidden h-9 w-9 items-center justify-center rounded-xl bg-[#1C1C1C] text-[#A1A1AA] hover:text-white sm:flex"
+                className="hidden h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-xl sm:flex"
               >
                 {isFullscreen ? (
                   <Minimize2 className="h-4 w-4" />
@@ -256,7 +256,7 @@ export function ReaderPage() {
         onClick={() => setChromeVisible((v) => !v)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="flex flex-1 flex-col items-center justify-center px-2 pb-[calc(4rem+var(--app-safe-bottom))] pt-[calc(4rem+var(--app-safe-top))]"
+        className="flex flex-1 flex-col items-center justify-center px-2 pb-[calc(8rem+var(--app-safe-bottom))] pt-[calc(4.5rem+var(--app-safe-top))]"
       >
         {readingMode === 'horizontal' ? (
           <div className="relative flex w-full max-w-4xl items-center justify-center">
@@ -270,18 +270,18 @@ export function ReaderPage() {
                   src={activePageObj.imageUrl}
                   alt={`Page ${activePageObj.pageNumber}`}
                   style={{ transform: `scale(${zoom / 100})`, transformOrigin: 'top center' }}
-                  className="mx-auto max-h-[82vh] w-auto rounded-lg border border-white/10 shadow-2xl transition-transform duration-200"
+                  className="mx-auto max-h-[82vh] w-auto rounded-lg shadow-2xl transition-transform duration-200"
                 />
               </div>
             )}
           </div>
         ) : (
-          <div className="flex w-full max-w-3xl flex-col items-center gap-4">
+          <div className="flex w-full max-w-3xl flex-col items-center gap-2">
             {comic.pages.map((page) => (
               <div
                 key={page.id}
                 onMouseEnter={() => setCurrentPage(page.pageNumber)}
-                className="w-full overflow-hidden rounded-xl border border-white/10 bg-[#111]"
+                className="w-full overflow-hidden rounded-lg bg-[#111]"
               >
                 <img
                   src={page.imageUrl}
@@ -297,11 +297,11 @@ export function ReaderPage() {
 
       {/* Bottom Reader Controls */}
       {chromeVisible && (
-        <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#090909]/92 px-4 py-3 backdrop-blur-xl pb-[calc(0.75rem+var(--app-safe-bottom))]">
-          <div className="mx-auto max-w-4xl space-y-2.5">
+        <footer className="pointer-events-none fixed bottom-0 left-0 right-0 z-40 px-4 pb-[calc(0.75rem+var(--app-safe-bottom))]">
+          <div className="pointer-events-auto mx-auto max-w-2xl space-y-3 rounded-[24px] border border-white/10 bg-[#1A1A1A]/90 p-3 backdrop-blur-xl">
             {/* Scrubber Slider */}
             <div className="flex items-center gap-3">
-              <span className="w-10 text-right text-[11px] font-bold text-[#A1A1AA]">
+              <span className="w-8 text-right text-[12px] font-medium tabular-nums text-[#8E8E93]">
                 {currentPage}
               </span>
               <input
@@ -310,9 +310,9 @@ export function ReaderPage() {
                 max={Math.max(1, totalPages)}
                 value={currentPage}
                 onChange={(e) => goToPage(Number(e.target.value))}
-                className="h-1.5 flex-1 cursor-pointer accent-[#E62429]"
+                className="h-1 flex-1 cursor-pointer accent-white"
               />
-              <span className="w-10 text-[11px] font-bold text-[#A1A1AA]">{totalPages}</span>
+              <span className="w-8 text-[12px] font-medium tabular-nums text-[#8E8E93]">{totalPages}</span>
             </div>
 
             <div className="flex items-center justify-between gap-2">
@@ -321,18 +321,18 @@ export function ReaderPage() {
                   type="button"
                   onClick={() => setZoom((z) => Math.max(100, z - 25))}
                   disabled={zoom <= 100}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1C1C1C] text-white disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition active:scale-95 disabled:opacity-40"
                 >
                   <ZoomOut className="h-4 w-4" />
                 </button>
-                <span className="w-11 text-center text-xs font-semibold text-[#A1A1AA]">
+                <span className="w-11 text-center text-[12px] font-medium tabular-nums text-[#8E8E93]">
                   {zoom}%
                 </span>
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.min(175, z + 25))}
                   disabled={zoom >= 175}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1C1C1C] text-white disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition active:scale-95 disabled:opacity-40"
                 >
                   <ZoomIn className="h-4 w-4" />
                 </button>
@@ -344,7 +344,7 @@ export function ReaderPage() {
                     type="button"
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage <= 1}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#1C1C1C] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-40"
+                    className="inline-flex h-9 items-center gap-1 rounded-full bg-white/10 px-3.5 text-[13px] font-semibold text-white transition active:scale-95 disabled:opacity-40"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>{t('reader.previousPage')}</span>
@@ -353,7 +353,7 @@ export function ReaderPage() {
                     type="button"
                     onClick={() => goToPage(currentPage + 1)}
                     disabled={currentPage >= totalPages}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#E62429] px-3.5 py-2 text-xs font-bold text-white disabled:opacity-40"
+                    className="inline-flex h-9 items-center gap-1 rounded-full bg-white px-3.5 text-[13px] font-semibold text-black transition active:scale-95 disabled:opacity-40"
                   >
                     <span>{t('reader.nextPage')}</span>
                     <ChevronRight className="h-4 w-4" />

@@ -108,59 +108,58 @@ export function ExplorePage() {
     query || category !== 'all' || character !== 'all' || year !== 'all' || series !== 'all';
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 px-4 pb-28 pt-4">
+    <div className="mx-auto max-w-2xl space-y-4 px-4 pb-32 pt-1">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-white sm:text-4xl">
-            {t('explore.title')}
-          </h1>
-          <p className="text-xs text-[#A1A1AA] sm:text-sm">{t('explore.subtitle')}</p>
+          <h1 className="text-[28px] font-bold leading-tight tracking-tight text-white">{t('explore.title')}</h1>
+          <p className="text-[13px] text-[#8E8E93]">{t('explore.subtitle')}</p>
         </div>
 
         <button
           type="button"
           onClick={() => setFiltersOpen((v) => !v)}
-          className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
-            filtersOpen || hasActiveFilters
-              ? 'border-[#E62429] bg-[#E62429]/15 text-white'
-              : 'border-white/10 bg-[#141414] text-[#A1A1AA] hover:text-white'
+          aria-label={t('explore.filters')}
+          aria-expanded={filtersOpen}
+          className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition ${
+            filtersOpen ? 'bg-white text-black' : 'bg-white/10 text-white hover:bg-white/20'
           }`}
         >
           <SlidersHorizontal className="h-4 w-4" />
-          <span>{t('explore.filters')}</span>
+          {hasActiveFilters && !filtersOpen && (
+            <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#E62429]" />
+          )}
         </button>
       </div>
 
       {/* Search Input */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1A1AA]" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8E93]" />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('common.searchPlaceholder')}
-          className="w-full rounded-2xl border border-white/10 bg-[#141414] py-3 pl-11 pr-10 text-sm text-white placeholder-[#A1A1AA] outline-none focus:border-[#E62429]"
+          className="w-full rounded-full bg-white/10 py-2.5 pl-10 pr-10 text-[15px] text-white placeholder-[#8E8E93] outline-none transition focus:bg-white/[0.14]"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery('')}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#A1A1AA] hover:text-white"
+            aria-label="Clear search"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-0.5 text-white"
           >
-            <X className="h-4 w-4" />
+            <X className="h-3.5 w-3.5" />
           </button>
         )}
       </div>
 
       {/* 15 Category Horizontal Pills */}
-      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         <button
           type="button"
           onClick={() => setCategory('all')}
-          className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
-            category === 'all'
-              ? 'bg-[#E62429] text-white shadow-marvel'
-              : 'border border-white/10 bg-[#141414] text-[#A1A1AA] hover:text-white'
+          className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${
+            category === 'all' ? 'bg-white text-black' : 'bg-white/10 text-white/80 hover:bg-white/15'
           }`}
         >
           {t('explore.allCategories')}
@@ -170,10 +169,8 @@ export function ExplorePage() {
             key={cat.id}
             type="button"
             onClick={() => setCategory(cat.slug)}
-            className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
-              category === cat.slug
-                ? 'bg-[#E62429] text-white shadow-marvel'
-                : 'border border-white/10 bg-[#141414] text-[#A1A1AA] hover:text-white'
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${
+              category === cat.slug ? 'bg-white text-black' : 'bg-white/10 text-white/80 hover:bg-white/15'
             }`}
           >
             {cat.name}
@@ -183,15 +180,15 @@ export function ExplorePage() {
 
       {/* Expandable Filters Panel */}
       {filtersOpen && (
-        <div className="grid gap-3 rounded-2xl border border-white/10 bg-[#141414] p-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl bg-white/[0.04] p-4">
           <div>
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            <label className="mb-1.5 block text-[12px] text-[#8E8E93]">
               {t('explore.character')}
             </label>
             <select
               value={character}
               onChange={(e) => setCharacter(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#1C1C1C] px-3 py-2 text-xs text-white outline-none focus:border-[#E62429]"
+              className="w-full appearance-none rounded-xl bg-[#1F1F1F] px-3 py-2.5 text-[13px] text-white outline-none focus:ring-1 focus:ring-white/30"
             >
               <option value="all">{t('explore.allCharacters')}</option>
               {filterOptions.characters.map((ch) => (
@@ -203,13 +200,13 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            <label className="mb-1.5 block text-[12px] text-[#8E8E93]">
               {t('explore.releaseYear')}
             </label>
             <select
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#1C1C1C] px-3 py-2 text-xs text-white outline-none focus:border-[#E62429]"
+              className="w-full appearance-none rounded-xl bg-[#1F1F1F] px-3 py-2.5 text-[13px] text-white outline-none focus:ring-1 focus:ring-white/30"
             >
               <option value="all">{t('explore.allYears')}</option>
               {filterOptions.years.map((y) => (
@@ -221,13 +218,13 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            <label className="mb-1.5 block text-[12px] text-[#8E8E93]">
               {t('explore.series')}
             </label>
             <select
               value={series}
               onChange={(e) => setSeries(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#1C1C1C] px-3 py-2 text-xs text-white outline-none focus:border-[#E62429]"
+              className="w-full appearance-none rounded-xl bg-[#1F1F1F] px-3 py-2.5 text-[13px] text-white outline-none focus:ring-1 focus:ring-white/30"
             >
               <option value="all">{t('explore.allSeries')}</option>
               {filterOptions.series.map((s) => (
@@ -239,13 +236,13 @@ export function ExplorePage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            <label className="mb-1.5 block text-[12px] text-[#8E8E93]">
               {t('explore.sortBy')}
             </label>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#1C1C1C] px-3 py-2 text-xs text-white outline-none focus:border-[#E62429]"
+              className="w-full appearance-none rounded-xl bg-[#1F1F1F] px-3 py-2.5 text-[13px] text-white outline-none focus:ring-1 focus:ring-white/30"
             >
               <option value="popular">{t('explore.sortPopular')}</option>
               <option value="newest">{t('explore.sortNewest')}</option>
@@ -256,13 +253,13 @@ export function ExplorePage() {
       )}
 
       {/* Results Header */}
-      <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+      <div className="flex items-center justify-between text-[12px] text-[#8E8E93]">
         <span>{t('explore.resultsCount', { count: total })}</span>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1 font-semibold text-[#E62429] hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-white"
           >
             <RotateCcw className="h-3 w-3" />
             <span>{t('explore.clearFilters')}</span>
@@ -274,7 +271,7 @@ export function ExplorePage() {
       {error ? (
         <ErrorState message={error} onRetry={fetchComics} retryLabel={t('common.retry')} />
       ) : loading ? (
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
           {Array.from({ length: 10 }).map((_, idx) => (
             <ComicCardSkeleton key={idx} />
           ))}
@@ -288,14 +285,14 @@ export function ExplorePage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="rounded-xl bg-[#E62429] px-4 py-2 text-xs font-bold text-white"
+              className="rounded-full bg-white px-5 py-2 text-[13px] font-semibold text-black"
             >
               {t('explore.clearFilters')}
             </button>
           }
         />
       ) : (
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
           {comics.map((comic) => (
             <ComicCard
               key={comic.id}

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   BookOpen,
   Check,
+  ChevronRight,
   Heart,
   ShieldAlert,
   Sparkles,
@@ -68,154 +69,156 @@ export function ProfilePage() {
     .toUpperCase();
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 pb-28 pt-4">
-      <h1 className="font-display text-3xl tracking-wide text-white sm:text-4xl">
-        {t('profile.title')}
-      </h1>
+    <div className="mx-auto max-w-2xl space-y-6 px-4 pb-32 pt-1">
+      <h1 className="text-[28px] font-bold tracking-tight text-white">{t('profile.title')}</h1>
 
-      {/* Profile Identity Card */}
-      <div className="flex flex-col items-center gap-4 rounded-3xl border border-white/10 bg-[#141414] p-6 sm:flex-row sm:items-center">
+      {/* Identity */}
+      <div className="flex flex-col items-center text-center">
         {user?.photoUrl ? (
           <img
             src={user.photoUrl}
             alt={user.displayName}
-            className="h-20 w-20 rounded-full border-2 border-[#E62429] object-cover shadow-marvel"
+            className="h-24 w-24 rounded-full object-cover ring-1 ring-white/10"
           />
         ) : (
-          <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#E62429] bg-[#1C1C1C] font-display text-3xl text-white shadow-marvel">
-            {initials || <UserIcon className="h-8 w-8" />}
+          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white/10 text-[32px] font-semibold text-white">
+            {initials || <UserIcon className="h-9 w-9" />}
           </div>
         )}
-
-        <div className="flex-1 text-center sm:text-left">
-          <h2 className="text-xl font-bold text-white">
-            {user?.displayName || user?.firstName}
-          </h2>
-          {user?.username && (
-            <p className="text-xs text-[#A1A1AA]">@{user.username}</p>
-          )}
-          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/30 px-3 py-1 text-[11px] font-medium text-emerald-300">
-            <Check className="h-3 w-3" />
-            <span>
-              {user?.isDevBypass ? t('profile.devModeBadge') : t('profile.telegramConnected')}
-            </span>
-          </div>
+        <h2 className="mt-3 text-[22px] font-bold tracking-tight text-white">
+          {user?.displayName || user?.firstName}
+        </h2>
+        {user?.username && <p className="text-[13px] text-[#8E8E93]">@{user.username}</p>}
+        <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[12px] font-medium text-white/80">
+          <Check className="h-3.5 w-3.5 text-[#30D158]" />
+          <span>
+            {user?.isDevBypass ? t('profile.devModeBadge') : t('profile.telegramConnected')}
+          </span>
         </div>
+      </div>
 
+      {/* Stats */}
+      <div className="grid grid-cols-3 divide-x divide-white/[0.08] rounded-2xl bg-white/[0.04] py-4">
+        {[
+          { icon: Heart, value: stats.favoritesCount, label: t('profile.statsFavorites') },
+          { icon: BookOpen, value: stats.progressCount, label: t('profile.statsRead') },
+          { icon: Sparkles, value: stats.aiComicsCount, label: t('profile.statsAiComics') },
+        ].map(({ icon: Icon, value, label }) => (
+          <div key={label} className="px-2 text-center">
+            <p className="text-[22px] font-bold tabular-nums text-white">{value}</p>
+            <p className="mt-0.5 inline-flex items-center gap-1 text-[12px] text-[#8E8E93]">
+              <Icon className="h-3.5 w-3.5" />
+              {label}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Display name */}
+      <form onSubmit={handleSaveName} className="space-y-2">
+        <label className="block px-1 text-[13px] text-[#8E8E93]">{t('profile.displayName')}</label>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={displayName}
+            onChange={(e) => setDisplayName(e.target.value)}
+            minLength={2}
+            maxLength={50}
+            required
+            className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-2.5 text-[15px] text-white outline-none placeholder:text-[#8E8E93] focus:bg-white/[0.14]"
+          />
+          <button
+            type="submit"
+            disabled={saving}
+            className="shrink-0 rounded-full bg-white px-5 py-2.5 text-[14px] font-semibold text-black transition active:scale-95 disabled:opacity-50"
+          >
+            {t('profile.saveProfile')}
+          </button>
+        </div>
+      </form>
+
+      {/* Language */}
+      <div className="space-y-2">
+        <p className="px-1 text-[13px] text-[#8E8E93]">{t('profile.language')}</p>
+        <div className="overflow-hidden rounded-2xl bg-white/[0.04]">
+          {Object.values(LANGUAGE_LABELS).map((langObj, i) => {
+            const active = language === langObj.code;
+            return (
+              <button
+                key={langObj.code}
+                type="button"
+                onClick={() => handleLanguageChange(langObj.code)}
+                className={`flex w-full items-center gap-3 px-4 py-3 text-left transition active:bg-white/[0.06] ${
+                  i > 0 ? 'border-t border-white/[0.06]' : ''
+                }`}
+              >
+                <span className="text-lg">{langObj.flag}</span>
+                <span className="flex-1 text-[15px] text-white">{langObj.nativeName}</span>
+                {active && <Check className="h-5 w-5 text-white" />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Shortcuts */}
+      <div className="overflow-hidden rounded-2xl bg-white/[0.04]">
+        <Link
+          to="/creator"
+          className="flex items-center gap-3 px-4 py-3 transition active:bg-white/[0.06]"
+        >
+          <Sparkles className="h-5 w-5 text-white/80" />
+          <span className="flex-1 text-[15px] text-white">{t('creator.title')}</span>
+          <ChevronRight className="h-5 w-5 text-[#8E8E93]" />
+        </Link>
         {user?.role === 'ADMIN' && (
           <Link
             to="/admin"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#E62429] px-4 py-2.5 text-xs font-bold text-white shadow-marvel transition hover:bg-[#B8161B]"
+            className="flex items-center gap-3 border-t border-white/[0.06] px-4 py-3 transition active:bg-white/[0.06]"
           >
-            <ShieldAlert className="h-4 w-4" />
-            <span>{t('profile.adminPanel')}</span>
+            <ShieldAlert className="h-5 w-5 text-white/80" />
+            <span className="flex-1 text-[15px] text-white">{t('profile.adminPanel')}</span>
+            <ChevronRight className="h-5 w-5 text-[#8E8E93]" />
           </Link>
         )}
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-2xl border border-white/10 bg-[#1C1C1C] p-4 text-center">
-          <Heart className="mx-auto h-5 w-5 text-[#E62429]" />
-          <p className="mt-2 font-display text-2xl text-white">{stats.favoritesCount}</p>
-          <p className="text-[11px] text-[#A1A1AA]">{t('profile.statsFavorites')}</p>
-        </div>
-        <div className="rounded-2xl border border-white/10 bg-[#1C1C1C] p-4 text-center">
-          <BookOpen className="mx-auto h-5 w-5 text-[#E62429]" />
-          <p className="mt-2 font-display text-2xl text-white">{stats.progressCount}</p>
-          <p className="text-[11px] text-[#A1A1AA]">{t('profile.statsRead')}</p>
-        </div>
-        <div className="rounded-2xl border border-white/10 bg-[#1C1C1C] p-4 text-center">
-          <Sparkles className="mx-auto h-5 w-5 text-[#E62429]" />
-          <p className="mt-2 font-display text-2xl text-white">{stats.aiComicsCount}</p>
-          <p className="text-[11px] text-[#A1A1AA]">{t('profile.statsAiComics')}</p>
-        </div>
-      </div>
-
-      {/* Preferences: Display Name & Language Switcher */}
-      <div className="space-y-5 rounded-3xl border border-white/10 bg-[#141414] p-5 sm:p-6">
-        <form onSubmit={handleSaveName} className="space-y-2">
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
-            {t('profile.displayName')}
-          </label>
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              minLength={2}
-              maxLength={50}
-              required
-              className="flex-1 rounded-xl border border-white/10 bg-[#1C1C1C] px-4 py-2.5 text-sm text-white outline-none focus:border-[#E62429]"
-            />
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-xl bg-[#E62429] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#B8161B] disabled:opacity-50"
-            >
-              {t('profile.saveProfile')}
-            </button>
-          </div>
-        </form>
-
-        <div className="space-y-2">
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
-            {t('profile.language')}
-          </label>
-          <div className="grid grid-cols-3 gap-2.5">
-            {Object.values(LANGUAGE_LABELS).map((langObj) => {
-              const active = language === langObj.code;
-              return (
-                <button
-                  key={langObj.code}
-                  type="button"
-                  onClick={() => handleLanguageChange(langObj.code)}
-                  className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-xs font-bold transition ${
-                    active
-                      ? 'border-[#E62429] bg-[#E62429]/15 text-white shadow-marvel'
-                      : 'border-white/10 bg-[#1C1C1C] text-[#A1A1AA] hover:text-white'
-                  }`}
-                >
-                  <span className="text-base">{langObj.flag}</span>
-                  <span>{langObj.nativeName}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Recent Reading History */}
+      {/* Recent reading */}
       {recentHistory.length > 0 && (
-        <div className="space-y-3">
-          <h2 className="font-display text-2xl tracking-wide text-white">
+        <section className="space-y-3">
+          <h2 className="text-[17px] font-semibold tracking-tight text-white">
             {t('profile.recentHistory')}
           </h2>
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {recentHistory.map((item) => (
               <Link
                 key={item.id}
                 to={`/read/${item.comic.slug}?page=${item.currentPage}`}
-                className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#1C1C1C] p-3 transition hover:border-[#E62429]/60"
+                className="flex items-center gap-3.5 rounded-2xl bg-white/[0.04] p-2.5 transition active:bg-white/[0.08]"
               >
                 <img
                   src={item.comic.coverUrl}
                   alt={item.comic.title}
-                  className="h-16 w-12 rounded-lg object-cover"
+                  className="h-16 w-11 shrink-0 rounded-md object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-white">{item.comic.title}</p>
-                  <p className="text-xs text-[#A1A1AA]">
-                    {t('reader.pageOf', { current: item.currentPage, total: item.totalPages })} •{' '}
+                  <p className="truncate text-[15px] font-semibold text-white">{item.comic.title}</p>
+                  <p className="mt-0.5 text-[12px] text-[#8E8E93]">
+                    {t('reader.pageOf', { current: item.currentPage, total: item.totalPages })} ·{' '}
                     {item.percentage}%
                   </p>
+                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-[#E62429]"
+                      style={{ width: `${item.percentage || 0}%` }}
+                    />
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
-        </div>
+        </section>
       )}
     </div>
   );
 }
-

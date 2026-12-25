@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark, Clock, Heart, Sparkles, Trash2 } from 'lucide-react';
+import { Bookmark, ChevronRight, Clock, Heart, Sparkles, Trash2 } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { api } from '../lib/api.js';
 import { ComicCard } from '../components/ComicCard.jsx';
@@ -71,16 +71,16 @@ export function LibraryPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 pb-28 pt-4">
+    <div className="mx-auto max-w-2xl space-y-5 px-4 pb-32 pt-1">
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-white sm:text-4xl">
+        <h1 className="text-[28px] font-bold tracking-tight text-white">
           {t('library.title')}
         </h1>
-        <p className="text-xs text-[#A1A1AA] sm:text-sm">{t('library.subtitle')}</p>
+        <p className="mt-0.5 text-[13px] text-[#8E8E93]">{t('library.subtitle')}</p>
       </div>
 
       {/* Tabs */}
-      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {tabs.map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
@@ -92,15 +92,15 @@ export function LibraryPage() {
                 setTab(item.id);
                 setActiveAiComic(null);
               }}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold transition active:scale-95 ${
                 active
-                  ? 'bg-[#E62429] text-white shadow-marvel'
-                  : 'border border-white/10 bg-[#141414] text-[#A1A1AA] hover:text-white'
+                  ? 'bg-white text-black'
+                  : 'bg-white/10 text-white/80'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
               <span>{item.label}</span>
-              <span className="rounded-full bg-black/30 px-1.5 py-0.5 text-[10px]">
+              <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${active ? 'bg-black/10' : 'bg-white/10'}`}>
                 {item.count}
               </span>
             </button>
@@ -111,7 +111,7 @@ export function LibraryPage() {
       {error ? (
         <ErrorState message={error} onRetry={loadLibrary} retryLabel={t('common.retry')} />
       ) : loading ? (
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
           {Array.from({ length: 4 }).map((_, i) => (
             <ComicCardSkeleton key={i} />
           ))}
@@ -127,14 +127,14 @@ export function LibraryPage() {
                 action={
                   <Link
                     to="/explore"
-                    className="rounded-xl bg-[#E62429] px-4 py-2.5 text-xs font-bold text-white"
+                    className="inline-flex rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-black"
                   >
                     {t('nav.explore')}
                   </Link>
                 }
               />
             ) : (
-              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3">
                 {library.favorites.map((comic) => (
                   <ComicCard
                     key={comic.id}
@@ -153,35 +153,35 @@ export function LibraryPage() {
                 description={t('library.emptyHistoryDesc')}
               />
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-2">
                 {library.history.map((comic) => (
                   <Link
                     key={comic.id}
                     to={`/read/${comic.slug}?page=${comic.readingProgress?.currentPage || 1}`}
-                    className="flex gap-4 rounded-2xl border border-white/10 bg-[#1C1C1C] p-3 transition hover:border-[#E62429]/60"
+                    className="flex gap-3.5 rounded-2xl bg-white/[0.04] p-2.5 transition active:bg-white/[0.08]"
                   >
                     <img
                       src={comic.coverUrl}
                       alt={comic.title}
-                      className="h-28 w-20 shrink-0 rounded-xl object-cover"
+                      className="h-24 w-16 shrink-0 rounded-lg object-cover"
                     />
-                    <div className="flex flex-1 flex-col justify-between">
+                    <div className="flex min-w-0 flex-1 flex-col justify-between py-1">
                       <div>
-                        <p className="text-[10px] font-bold uppercase text-[#E62429]">
+                        <p className="text-[11px] font-medium text-[#8E8E93]">
                           {comic.category?.name}
                         </p>
-                        <h3 className="mt-0.5 line-clamp-1 text-sm font-bold text-white">
+                        <h3 className="mt-0.5 line-clamp-1 text-[15px] font-semibold text-white">
                           {comic.title}
                         </h3>
-                        <p className="mt-1 text-xs text-[#A1A1AA]">
+                        <p className="mt-1 text-[12px] text-[#8E8E93]">
                           {t('library.progressLabel', {
                             percent: comic.readingProgress?.percentage || 0,
                           })}
                         </p>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                      <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
                         <div
-                          className="h-full bg-[#E62429]"
+                          className="h-full rounded-full bg-[#E62429]"
                           style={{ width: `${comic.readingProgress?.percentage || 0}%` }}
                         />
                       </div>
@@ -199,21 +199,21 @@ export function LibraryPage() {
                 description={t('library.emptyBookmarksDesc')}
               />
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-2">
                 {library.bookmarks.map((comic) => (
                   <Link
                     key={comic.id}
                     to={`/read/${comic.slug}?page=${comic.readingProgress?.bookmarkedPage || 1}`}
-                    className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#1C1C1C] p-3 transition hover:border-[#E62429]/60"
+                    className="flex items-center gap-3.5 rounded-2xl bg-white/[0.04] p-2.5 transition active:bg-white/[0.08]"
                   >
                     <img
                       src={comic.coverUrl}
                       alt={comic.title}
-                      className="h-24 w-16 shrink-0 rounded-xl object-cover"
+                      className="h-20 w-14 shrink-0 rounded-lg object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <h3 className="truncate text-sm font-bold text-white">{comic.title}</h3>
-                      <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[#E62429]/15 px-2.5 py-1 text-xs font-semibold text-[#E62429]">
+                      <h3 className="truncate text-[15px] font-semibold text-white">{comic.title}</h3>
+                      <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-medium text-white/80">
                         <Bookmark className="h-3.5 w-3.5 fill-current" />
                         <span>
                           {t('library.bookmarkedPage', {
@@ -228,7 +228,23 @@ export function LibraryPage() {
             ))}
 
           {tab === 'ai' && (
-            <div className="space-y-6">
+            <div className="space-y-4">
+              {library.aiComics.length > 0 && (
+                <Link
+                  to="/creator"
+                  className="flex items-center gap-3 rounded-2xl bg-white/[0.04] p-3 transition active:bg-white/[0.08]"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10">
+                    <Sparkles className="h-5 w-5 text-white" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold text-white">{t('creator.title')}</span>
+                    <span className="block truncate text-[12px] text-[#8E8E93]">{t('creator.subtitle')}</span>
+                  </span>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#8E8E93]" />
+                </Link>
+              )}
+
               {activeAiComic && (
                 <AiComicViewer
                   comic={activeAiComic}
@@ -244,18 +260,18 @@ export function LibraryPage() {
                   action={
                     <Link
                       to="/creator"
-                      className="rounded-xl bg-[#E62429] px-4 py-2.5 text-xs font-bold text-white"
+                      className="inline-flex rounded-full bg-white px-5 py-2.5 text-[13px] font-semibold text-black"
                     >
                       {t('nav.creator')}
                     </Link>
                   }
                 />
               ) : (
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                   {library.aiComics.map((ai) => (
                     <div
                       key={ai.id}
-                      className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#1C1C1C]"
+                      className="flex flex-col justify-between overflow-hidden rounded-2xl bg-white/[0.04]"
                     >
                       {ai.coverUrl && (
                         <img
@@ -266,22 +282,22 @@ export function LibraryPage() {
                       )}
                       <div className="flex flex-1 flex-col justify-between p-4 space-y-3">
                         <div>
-                          <span className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-950/30 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+                          <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
                             <Sparkles className="h-3 w-3" />
                             {t('creator.fanBadge')} · AI
                           </span>
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-[#E62429]">
+                          <span className="block text-[11px] font-medium text-[#8E8E93]">
                             {ai.genre} • {ai.pageCount} {t('common.pages')}
                           </span>
-                          <h3 className="mt-1 text-base font-bold text-white">{ai.title}</h3>
-                          <p className="mt-1 line-clamp-2 text-xs text-[#A1A1AA]">{ai.storyline}</p>
+                          <h3 className="mt-0.5 text-[17px] font-semibold tracking-tight text-white">{ai.title}</h3>
+                          <p className="mt-1 line-clamp-2 text-[13px] text-[#8E8E93]">{ai.storyline}</p>
                         </div>
 
                         <div className="flex items-center justify-between gap-2 pt-2">
                           <button
                             type="button"
                             onClick={() => setActiveAiComic(ai)}
-                            className="flex-1 rounded-xl bg-[#E62429] py-2 text-xs font-bold text-white hover:bg-[#B8161B]"
+                            className="flex-1 rounded-full bg-white py-2.5 text-[13px] font-semibold text-black transition active:scale-[0.98]"
                           >
                             {t('common.readNow')}
                           </button>
@@ -289,7 +305,7 @@ export function LibraryPage() {
                             type="button"
                             onClick={() => handleDeleteAiComic(ai.id)}
                             aria-label="Delete AI comic"
-                            className="rounded-xl border border-white/10 bg-[#141414] p-2 text-[#A1A1AA] hover:text-red-400"
+                            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/70 hover:text-[#FF453A]"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
