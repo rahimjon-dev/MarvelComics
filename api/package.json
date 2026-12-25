@@ -1,0 +1,9 @@
+{
+  "name": "@marvel-comics/vercel-api",
+  "private": true,
+  "description": "Vercel Function entry. Having its own package.json stops Vercel from running a root workspace install that would replace the Prisma client generated in server/node_modules. Dependencies come from server/ and bot/ (installed by vercel.json installCommand).",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  }
+}
