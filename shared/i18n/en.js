@@ -12,6 +12,9 @@ export const en = {
     closeAndReopen: "Close and reopen",
   },
   common: {
+    about: 'About',
+    showMore: 'More',
+    showLess: 'Less',
     appName: 'MARVEL COMICS',
     subtitle: 'Digital Universe & AI Studio',
     loading: 'Loading...',

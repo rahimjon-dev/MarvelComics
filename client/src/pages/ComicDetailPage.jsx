@@ -1,19 +1,24 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  BookOpen,
-  Calendar,
-  Heart,
-  Layers,
-  PenTool,
-  Play,
-  UserCheck,
-} from 'lucide-react';
+import { ArrowLeft, Check, Play, Plus } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { api } from '../lib/api.js';
 import { ErrorState } from '../components/Skeletons.jsx';
 import { hapticImpact, hapticNotification } from '../lib/telegram.js';
+
+function SectionTitle({ children }) {
+  return <h2 className="text-[17px] font-semibold tracking-tight text-white">{children}</h2>;
+}
+
+function InfoRow({ label, value }) {
+  if (!value) return null;
+  return (
+    <div className="flex items-center justify-between gap-4 px-4 py-3">
+      <span className="text-[13px] text-[#8E8E93]">{label}</span>
+      <span className="truncate text-right text-[13px] font-medium text-white">{value}</span>
+    </div>
+  );
+}
 
 export function ComicDetailPage() {
   const { slug } = useParams();
@@ -23,6 +28,7 @@ export function ComicDetailPage() {
   const [comic, setComic] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [expanded, setExpanded] = useState(false);
 
   const loadComic = useCallback(async () => {
     setLoading(true);
@@ -58,188 +64,164 @@ export function ComicDetailPage() {
     }
   };
 
+  const goBack = () => {
+    if ((window.history.state?.idx ?? 0) > 0) navigate(-1);
+    else navigate('/');
+  };
+
   if (loading) {
     return (
-      <div className="mx-auto max-w-4xl space-y-6 px-4 pb-28 pt-4">
-        <div className="h-72 animate-pulse rounded-3xl bg-[#141414]" />
-        <div className="h-40 animate-pulse rounded-2xl bg-[#141414]" />
+      <div className="mx-auto max-w-2xl space-y-6 px-4 pb-32 pt-1">
+        <div className="aspect-[4/5] max-h-[560px] w-full animate-pulse rounded-[28px] bg-[#141414]" />
+        <div className="h-24 animate-pulse rounded-2xl bg-[#141414]" />
       </div>
     );
   }
 
   if (error || !comic) {
     return (
-      <div className="mx-auto max-w-4xl px-4 pb-28 pt-6">
-        <ErrorState
-          message={error || t('common.errorGeneric')}
-          onRetry={loadComic}
-          retryLabel={t('common.retry')}
-        />
+      <div className="mx-auto max-w-2xl px-4 pb-32 pt-4">
+        <ErrorState message={error || t('common.errorGeneric')} onRetry={loadComic} retryLabel={t('common.retry')} />
       </div>
     );
   }
 
   const startPage = comic.readingProgress?.currentPage || 1;
-  const hasProgress = (comic.readingProgress?.percentage || 0) > 0;
+  const progressPct = comic.readingProgress?.percentage || 0;
+  const hasProgress = progressPct > 0;
+  const metaLine = [comic.category?.name, comic.genre, comic.releaseYear].filter(Boolean).join(' · ');
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 pb-28 pt-4">
-      <button
-        type="button"
-        onClick={() => navigate(-1)}
-        className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#141414] px-3.5 py-2 text-xs font-semibold text-[#A1A1AA] transition hover:text-white"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>{t('common.back')}</span>
-      </button>
+    <div className="mx-auto max-w-2xl space-y-7 px-4 pb-32 pt-1">
+      {/* Hero */}
+      <section className="relative overflow-hidden rounded-[28px] bg-[#141414]">
+        <img src={comic.coverUrl} alt={comic.title} className="aspect-[4/5] max-h-[560px] w-full object-cover object-top" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black from-35% via-black/95 via-50% to-transparent to-75%" />
 
-      {/* Main Header Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#141414] p-5 sm:p-8">
-        <div className="absolute inset-0 opacity-20">
-          <img src={comic.coverUrl} alt="" className="h-full w-full object-cover blur-2xl" />
-        </div>
+        <button
+          type="button"
+          onClick={goBack}
+          aria-label={t('common.back')}
+          className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md transition hover:bg-black/70"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
 
-        <div className="relative grid gap-6 sm:grid-cols-[220px_1fr]">
-          <div className="mx-auto w-48 overflow-hidden rounded-2xl border border-white/15 shadow-2xl sm:w-full">
-            <img
-              src={comic.coverUrl}
-              alt={comic.title}
-              className="aspect-[2/3] w-full object-cover"
-            />
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-5 text-center">
+          <h1 className="line-clamp-3 font-display text-[38px] uppercase leading-[0.92] tracking-wide text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+            {comic.title}
+          </h1>
+          <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-white/90">
+            <span className="rounded-[3px] border border-white/70 px-1 py-px text-[9px] leading-none">
+              {t('home.issueBadge')}
+            </span>
+            <span className="line-clamp-1">
+              {comic.series} #{comic.issueNumber}
+            </span>
+          </div>
+          {metaLine && <p className="mt-1 text-[12px] text-white/60">{metaLine}</p>}
+
+          <div className="mt-4 grid w-full max-w-sm grid-cols-2 gap-2.5">
+            <Link
+              to={`/read/${comic.slug}?page=${startPage}`}
+              onClick={() => hapticImpact('medium')}
+              className="flex items-center justify-center gap-1.5 rounded-full bg-white py-2.5 text-sm font-semibold text-black transition active:scale-[0.97]"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              <span className="truncate">{hasProgress ? t('common.continueReading') : t('common.readNow')}</span>
+            </Link>
+            <button
+              type="button"
+              onClick={toggleFavorite}
+              aria-pressed={Boolean(comic.isFavorite)}
+              className="flex items-center justify-center gap-1.5 rounded-full bg-white/15 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.97]"
+            >
+              {comic.isFavorite ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+              <span>{comic.isFavorite ? t('home.saved') : t('common.save')}</span>
+            </button>
           </div>
 
-          <div className="flex flex-col justify-between space-y-4">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#E62429] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                  {comic.category?.name}
-                </span>
-                <span className="rounded-md border border-white/15 bg-[#1C1C1C] px-2.5 py-1 text-[11px] font-semibold text-white">
-                  {t('common.issue')} #{comic.issueNumber}
-                </span>
-                <span className="rounded-md border border-white/10 bg-[#1C1C1C] px-2.5 py-1 text-[11px] text-[#A1A1AA]">
-                  {comic.genre}
-                </span>
+          {hasProgress && (
+            <div className="mt-3 flex w-full max-w-sm items-center gap-2">
+              <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/15">
+                <div className="h-full rounded-full bg-[#E62429]" style={{ width: `${progressPct}%` }} />
               </div>
-
-              <h1 className="font-display text-3xl leading-tight tracking-wide text-white sm:text-4xl">
-                {comic.title}
-              </h1>
-
-              <p className="text-sm leading-relaxed text-[#A1A1AA]">{comic.description}</p>
-
-              <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs text-[#A1A1AA] sm:grid-cols-3">
-                <div className="flex items-center gap-2 rounded-xl bg-[#1C1C1C]/80 px-3 py-2">
-                  <Calendar className="h-3.5 w-3.5 text-[#E62429]" />
-                  <span>{comic.releaseYear}</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-xl bg-[#1C1C1C]/80 px-3 py-2">
-                  <Layers className="h-3.5 w-3.5 text-[#E62429]" />
-                  <span>{comic.series}</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-xl bg-[#1C1C1C]/80 px-3 py-2">
-                  <BookOpen className="h-3.5 w-3.5 text-[#E62429]" />
-                  <span>
-                    {comic.pageCount} {t('common.pages')}
-                  </span>
-                </div>
-                {comic.author && (
-                  <div className="flex items-center gap-2 rounded-xl bg-[#1C1C1C]/80 px-3 py-2">
-                    <UserCheck className="h-3.5 w-3.5 text-[#E62429]" />
-                    <span className="truncate">{comic.author}</span>
-                  </div>
-                )}
-                {comic.illustrator && (
-                  <div className="flex items-center gap-2 rounded-xl bg-[#1C1C1C]/80 px-3 py-2">
-                    <PenTool className="h-3.5 w-3.5 text-[#E62429]" />
-                    <span className="truncate">{comic.illustrator}</span>
-                  </div>
-                )}
-              </div>
+              <span className="text-[11px] font-medium text-white/70">{progressPct}%</span>
             </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                to={`/read/${comic.slug}?page=${startPage}`}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#E62429] px-5 py-3 text-sm font-bold text-white shadow-marvel transition hover:bg-[#B8161B]"
-              >
-                <Play className="h-4 w-4 fill-current" />
-                <span>
-                  {hasProgress
-                    ? `${t('common.continueReading')} (${comic.readingProgress.percentage}%)`
-                    : t('common.readNow')}
-                </span>
-              </Link>
-
-              <button
-                type="button"
-                onClick={toggleFavorite}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition ${
-                  comic.isFavorite
-                    ? 'border-[#E62429] bg-[#E62429]/15 text-[#E62429]'
-                    : 'border-white/15 bg-[#1C1C1C] text-white hover:border-[#E62429]'
-                }`}
-              >
-                <Heart className={`h-4 w-4 ${comic.isFavorite ? 'fill-current' : ''}`} />
-                <span>
-                  {comic.isFavorite ? t('common.removeFromFavorites') : t('common.addToFavorites')}
-                </span>
-              </button>
-            </div>
-          </div>
+          )}
         </div>
-      </div>
+      </section>
 
-      {/* Featured Characters */}
+      {/* About */}
+      {comic.description && (
+        <section className="space-y-2">
+          <SectionTitle>{t('common.about')}</SectionTitle>
+          <p className={`text-[14px] leading-relaxed text-white/75 ${expanded ? '' : 'line-clamp-3'}`}>
+            {comic.description}
+          </p>
+          {comic.description.length > 140 && (
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              className="text-[13px] font-semibold text-white"
+            >
+              {expanded ? t('common.showLess') : t('common.showMore')}
+            </button>
+          )}
+        </section>
+      )}
+
+      {/* Details */}
+      <section className="divide-y divide-white/[0.06] overflow-hidden rounded-2xl bg-white/[0.04]">
+        <InfoRow label={t('common.series')} value={comic.series} />
+        <InfoRow label={t('common.issue')} value={`#${comic.issueNumber}`} />
+        <InfoRow label={t('common.year')} value={comic.releaseYear} />
+        <InfoRow label={t('common.pages')} value={comic.pageCount} />
+        <InfoRow label={t('common.author')} value={comic.author} />
+        <InfoRow label={t('common.illustrator')} value={comic.illustrator} />
+      </section>
+
+      {/* Characters */}
       {comic.characters?.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="font-display text-2xl tracking-wide text-white">
-            {t('common.characters')}
-          </h2>
-          <div className="flex flex-wrap gap-2.5">
+        <section className="space-y-2.5">
+          <SectionTitle>{t('common.characters')}</SectionTitle>
+          <div className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto scroll-px-4 px-4 pb-1">
             {comic.characters.map((ch) => (
               <Link
                 key={ch.id}
                 to={`/explore?character=${ch.slug}`}
-                className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#1C1C1C] px-3 py-2 transition hover:border-[#E62429]/60"
+                className="group flex w-[76px] shrink-0 snap-start flex-col items-center gap-1.5 text-center"
               >
-                {ch.imageUrl && (
-                  <img
-                    src={ch.imageUrl}
-                    alt={ch.name}
-                    className="h-8 w-8 rounded-full object-cover"
-                  />
-                )}
-                <div>
-                  <p className="text-xs font-bold text-white">{ch.name}</p>
-                  {ch.alias && <p className="text-[10px] text-[#A1A1AA]">{ch.alias}</p>}
+                <div className="h-[68px] w-[68px] overflow-hidden rounded-full bg-[#1C1C1C] ring-1 ring-white/10 transition group-hover:ring-white/40">
+                  {ch.imageUrl && <img src={ch.imageUrl} alt={ch.name} loading="lazy" className="h-full w-full object-cover" />}
                 </div>
+                <p className="line-clamp-1 text-[11px] font-medium text-white/85">{ch.name}</p>
               </Link>
             ))}
           </div>
         </section>
       )}
 
-      {/* Page Previews */}
+      {/* Pages */}
       {comic.pages?.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="font-display text-2xl tracking-wide text-white">
-            {t('common.pages')} ({comic.pages.length})
-          </h2>
-          <div className="no-scrollbar flex gap-3 overflow-x-auto pb-2">
+        <section className="space-y-2.5">
+          <SectionTitle>
+            {t('common.pages')} <span className="font-normal text-[#8E8E93]">{comic.pages.length}</span>
+          </SectionTitle>
+          <div className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto scroll-px-4 px-4 pb-1">
             {comic.pages.map((p) => (
               <Link
                 key={p.id}
                 to={`/read/${comic.slug}?page=${p.pageNumber}`}
-                className="group relative w-28 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#1C1C1C] transition hover:border-[#E62429]"
+                className="group relative w-[108px] shrink-0 snap-start overflow-hidden rounded-lg bg-[#141414] sm:w-[132px]"
               >
                 <img
                   src={p.imageUrl}
-                  alt={`Page ${p.pageNumber}`}
-                  className="aspect-[2/3] w-full object-cover transition group-hover:scale-105"
+                  alt={`${t('common.pages')} ${p.pageNumber}`}
+                  loading="lazy"
+                  className="aspect-[2/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
-                <span className="absolute bottom-1.5 right-1.5 rounded bg-black/80 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="absolute bottom-1.5 right-1.5 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur">
                   {p.pageNumber}
                 </span>
               </Link>
@@ -250,4 +232,3 @@ export function ComicDetailPage() {
     </div>
   );
 }
-

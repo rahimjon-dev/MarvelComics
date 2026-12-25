@@ -12,6 +12,9 @@ export const uz = {
     closeAndReopen: "Yopib, qayta ochish",
   },
   common: {
+    about: 'Komiks haqida',
+    showMore: 'Ko‘proq',
+    showLess: 'Kamroq',
     appName: 'MARVEL COMICS',
     subtitle: 'Raqamli koinot va AI studiya',
     loading: 'Yuklanmoqda...',

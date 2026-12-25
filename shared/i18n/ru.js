@@ -12,6 +12,9 @@ export const ru = {
     closeAndReopen: "Закрыть и открыть снова",
   },
   common: {
+    about: 'О комиксе',
+    showMore: 'Ещё',
+    showLess: 'Свернуть',
     appName: 'MARVEL COMICS',
     subtitle: 'Цифровая вселенная и ИИ-студия',
     loading: 'Загрузка...',
