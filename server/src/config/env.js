@@ -5,7 +5,8 @@ import dotenv from 'dotenv';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+// The .env file lives at the repository root (server/src/config -> ../../../.env).
+dotenv.config({ path: path.resolve(__dirname, '../../../.env'), quiet: true });
 
 const parseAdminIds = (val = '') =>
   val

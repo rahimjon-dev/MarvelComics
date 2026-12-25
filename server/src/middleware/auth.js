@@ -108,20 +108,27 @@ export async function resolveUserFromRequest(req, deps = {}) {
       ? await db.user.update({ where: { id: existing.id }, data: updates })
       : existing;
   } else {
-    user = await db.user.create({
-      data: {
-        telegramId,
-        username: tgUser.username || null,
-        firstName: tgUser.first_name || null,
-        lastName: tgUser.last_name || null,
-        displayName: defaultDisplayName,
-        photoUrl: tgUser.photo_url || null,
-        language: normalizeLanguage(tgUser.language_code),
-        role: shouldBeAdmin ? 'ADMIN' : 'USER',
-        onboardingState: 'COMPLETED',
-        onboardingCompleted: true,
-      },
-    });
+    try {
+      user = await db.user.create({
+        data: {
+          telegramId,
+          username: tgUser.username || null,
+          firstName: tgUser.first_name || null,
+          lastName: tgUser.last_name || null,
+          displayName: defaultDisplayName,
+          photoUrl: tgUser.photo_url || null,
+          language: normalizeLanguage(tgUser.language_code),
+          role: shouldBeAdmin ? 'ADMIN' : 'USER',
+          onboardingState: 'COMPLETED',
+          onboardingCompleted: true,
+        },
+      });
+    } catch (err) {
+      // A parallel first request for the same Telegram user created it a moment ago.
+      if (err?.code !== 'P2002') throw err;
+      user = await db.user.findUnique({ where: { telegramId } });
+      if (!user) throw err;
+    }
   }
 
   return { user, isDevBypass };
