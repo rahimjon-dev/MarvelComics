@@ -17,24 +17,26 @@ export class AiConfigurationError extends Error {
   }
 }
 
-export function getAiStatus(config = env) {
-  const textProvider =
-    config.aiTextProvider === 'gemini' && config.geminiApiKey
-      ? 'gemini'
-      : config.openaiApiKey
-        ? 'openai'
-        : config.geminiApiKey
-          ? 'gemini'
-          : null;
+const GATEWAY_BASE_URL = 'https://ai-gateway.vercel.sh/v1';
 
-  const imageProvider =
-    config.aiImageProvider === 'gemini' && config.geminiApiKey
-      ? 'gemini'
-      : config.openaiApiKey
-        ? 'openai'
-        : config.geminiApiKey
-          ? 'gemini'
-          : null;
+// Vercel AI Gateway is usable with an API key anywhere, or with the Vercel
+// Function's OIDC token when it is chosen explicitly (provider "gateway").
+function gatewayAvailable(config, explicit) {
+  return Boolean(config.aiGatewayApiKey) || (explicit && Boolean(process.env.VERCEL || config.gatewayOidcToken));
+}
+
+function pickProvider(preferred, config) {
+  if (preferred === 'gateway' && gatewayAvailable(config, true)) return 'gateway';
+  if (preferred === 'gemini' && config.geminiApiKey) return 'gemini';
+  if (config.openaiApiKey) return 'openai';
+  if (config.geminiApiKey) return 'gemini';
+  if (gatewayAvailable(config, false)) return 'gateway';
+  return null;
+}
+
+export function getAiStatus(config = env) {
+  const textProvider = pickProvider(config.aiTextProvider, config);
+  const imageProvider = pickProvider(config.aiImageProvider, config);
 
   return {
     textConfigured: Boolean(textProvider),
@@ -45,6 +47,7 @@ export function getAiStatus(config = env) {
     supportedEnvVars: [
       'OPENAI_API_KEY',
       'GEMINI_API_KEY',
+      'AI_GATEWAY_API_KEY',
       'AI_TEXT_PROVIDER',
       'AI_IMAGE_PROVIDER',
     ],
@@ -167,6 +170,75 @@ async function generateStoryWithGemini(storyPrompt, config) {
   return safeParseJson(text);
 }
 
+function gatewayToken(config) {
+  return config.aiGatewayApiKey || config.gatewayOidcToken || process.env.VERCEL_OIDC_TOKEN || '';
+}
+
+async function gatewayFetch(path, body, config, label) {
+  const token = gatewayToken(config);
+  if (!token) {
+    throw new AiConfigurationError('Vercel AI Gateway has no credentials (AI_GATEWAY_API_KEY or Vercel OIDC token).');
+  }
+  const res = await fetch(`${GATEWAY_BASE_URL}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    if (res.status === 403 && /customer_verification_required/.test(errText)) {
+      throw new AiConfigurationError(
+        'Vercel AI Gateway is not activated yet: add a credit card in the Vercel dashboard (AI Gateway) to use its free credits.',
+        { provider: 'gateway', reason: 'customer_verification_required' },
+      );
+    }
+    throw new Error(`AI Gateway ${label} API error (${res.status}): ${errText.slice(0, 300)}`);
+  }
+  return res.json();
+}
+
+async function generateStoryWithGateway(storyPrompt, config) {
+  const data = await gatewayFetch(
+    '/chat/completions',
+    {
+      model: config.aiGatewayTextModel,
+      temperature: 0.8,
+      messages: [
+        { role: 'system', content: 'You output strictly valid JSON comic scripts. Reply with JSON only, no markdown.' },
+        { role: 'user', content: storyPrompt },
+      ],
+    },
+    config,
+    'text',
+  );
+  return safeParseJson(data.choices?.[0]?.message?.content);
+}
+
+async function generateImageWithGateway(prompt, config) {
+  const data = await gatewayFetch(
+    '/images/generations',
+    { model: config.aiGatewayImageModel, prompt, n: 1, size: '1024x1024' },
+    config,
+    'image',
+  );
+  const item = data.data?.[0];
+  if (item?.b64_json) {
+    return saveImageBuffer(Buffer.from(item.b64_json, 'base64'), sniffImageExt(item.b64_json));
+  }
+  if (item?.url) {
+    const imgRes = await fetch(item.url);
+    if (!imgRes.ok) throw new Error('Failed to download generated AI Gateway image');
+    const buf = Buffer.from(await imgRes.arrayBuffer());
+    return saveImageBuffer(buf, sniffImageExt(buf.toString('base64', 0, 12)));
+  }
+  throw new Error('AI Gateway image API returned no image payload');
+}
+
+// JPEG base64 starts with "/9j/", PNG with "iVBOR".
+function sniffImageExt(base64Head) {
+  return String(base64Head).startsWith('/9j/') ? '.jpg' : '.png';
+}
+
 async function saveImageBuffer(buffer, ext = '.png') {
   const filename = `ai-${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`;
   // Disk locally, database on Vercel (see lib/fileStore.js).
@@ -268,9 +340,11 @@ export async function generateFullAiComic(input, config = env) {
 
   const storyPrompt = buildStoryPrompt(input);
   const script =
-    status.textProvider === 'gemini'
-      ? await generateStoryWithGemini(storyPrompt, config)
-      : await generateStoryWithOpenAI(storyPrompt, config);
+    status.textProvider === 'gateway'
+      ? await generateStoryWithGateway(storyPrompt, config)
+      : status.textProvider === 'gemini'
+        ? await generateStoryWithGemini(storyPrompt, config)
+        : await generateStoryWithOpenAI(storyPrompt, config);
 
   const styleObj = AI_ART_STYLES.find((s) => s.id === input.artStyle) || AI_ART_STYLES[0];
   const pages = Array.isArray(script.pages) ? script.pages.slice(0, input.pagesCount) : [];
@@ -280,9 +354,11 @@ export async function generateFullAiComic(input, config = env) {
   // rate limits (HTTP 429) are retried with backoff.
   const generateImage = (prompt) =>
     withRateLimitRetry(() =>
-      status.imageProvider === 'gemini'
-        ? generateImageWithGemini(prompt, config)
-        : generateImageWithOpenAI(prompt, config),
+      status.imageProvider === 'gateway'
+        ? generateImageWithGateway(prompt, config)
+        : status.imageProvider === 'gemini'
+          ? generateImageWithGemini(prompt, config)
+          : generateImageWithOpenAI(prompt, config),
     );
 
   const pagePanels = pages.map((page) =>

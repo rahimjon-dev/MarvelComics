@@ -109,7 +109,8 @@ aiRouter.delete('/ai/comics/:id', authenticateTelegram, async (req, res, next) =
 aiRouter.post('/ai/generate', authenticateTelegram, aiLimiter, async (req, res, next) => {
   try {
     const input = generateComicSchema.parse(req.body);
-    const result = await generateFullAiComic(input);
+    // On Vercel each request carries the function's OIDC token (used for AI Gateway).
+    const result = await generateFullAiComic(input, { ...env, gatewayOidcToken: req.get('x-vercel-oidc-token') || '' });
 
     const saved = await prisma.generatedComic.create({
       data: {

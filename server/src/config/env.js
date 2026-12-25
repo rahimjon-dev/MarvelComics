@@ -38,6 +38,11 @@ export const env = {
   geminiApiKey: process.env.GEMINI_API_KEY || '',
   geminiTextModel: process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash',
   geminiImageModel: process.env.GEMINI_IMAGE_MODEL || 'imagen-3.0-generate-002',
+  // Vercel AI Gateway: AI_GATEWAY_API_KEY, or the Vercel Function's OIDC token
+  // when AI_TEXT_PROVIDER / AI_IMAGE_PROVIDER is "gateway".
+  aiGatewayApiKey: process.env.AI_GATEWAY_API_KEY || '',
+  aiGatewayTextModel: process.env.AI_GATEWAY_TEXT_MODEL || 'google/gemini-2.5-flash',
+  aiGatewayImageModel: process.env.AI_GATEWAY_IMAGE_MODEL || 'bfl/flux-3-image-klein',
 
   marvelPublicKey: process.env.MARVEL_PUBLIC_KEY || '',
   marvelPrivateKey: process.env.MARVEL_PRIVATE_KEY || '',
