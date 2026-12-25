@@ -15,3 +15,6 @@ coverage
 .local/
 # schema copy made by `npm run prisma:generate --prefix server`
 server/prisma/
+
+.vercel
+.env*
