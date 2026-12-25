@@ -39,7 +39,7 @@ export function AiComicViewer({ comic, onClose }) {
 
       {/* Fan Creation Disclaimer */}
       <div className="rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-2.5 text-xs text-amber-200/90">
-        {comic.disclaimer}
+        {comic.disclaimer || t('creator.disclaimerText')}
       </div>
 
       {/* Character Descriptions */}

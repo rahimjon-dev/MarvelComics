@@ -142,6 +142,7 @@ export const uz = {
     configMissingDesc: "Jonli AI hikoya va rasm generatsiyasi uchun serverda OPENAI_API_KEY yoki GEMINI_API_KEY ni sozlang.",
     panelLabel: '{num}-kadr',
     promptRequired: "Iltimos, avval komiks g'oyangizni yozing.",
+    fanBadge: 'Muxlislar ijodi',
   },
   profile: {
     title: 'Qahramon profili',

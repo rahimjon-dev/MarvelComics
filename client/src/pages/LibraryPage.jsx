@@ -266,7 +266,11 @@ export function LibraryPage() {
                       )}
                       <div className="flex flex-1 flex-col justify-between p-4 space-y-3">
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#E62429]">
+                          <span className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-950/30 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+                            <Sparkles className="h-3 w-3" />
+                            {t('creator.fanBadge')} · AI
+                          </span>
+                          <span className="block text-[10px] font-bold uppercase tracking-wider text-[#E62429]">
                             {ai.genre} • {ai.pageCount} {t('common.pages')}
                           </span>
                           <h3 className="mt-1 text-base font-bold text-white">{ai.title}</h3>

@@ -231,6 +231,32 @@ async function generateImageWithGemini(prompt, config) {
   return saveImageBuffer(Buffer.from(b64, 'base64'), '.png');
 }
 
+async function mapWithConcurrency(items, limit, fn) {
+  const results = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(items[i], i);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function withRateLimitRetry(fn, attempts = 4) {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (i >= attempts || !/\((429|5\d\d)\)/.test(String(err.message))) throw err;
+      await sleep(2000 * 2 ** (i - 1));
+    }
+  }
+}
+
 export async function generateFullAiComic(input, config = env) {
   const status = getAiStatus(config);
   if (!status.textConfigured || !status.imageConfigured) {
@@ -249,38 +275,44 @@ export async function generateFullAiComic(input, config = env) {
   const styleObj = AI_ART_STYLES.find((s) => s.id === input.artStyle) || AI_ART_STYLES[0];
   const pages = Array.isArray(script.pages) ? script.pages.slice(0, input.pagesCount) : [];
 
-  const enrichedPages = [];
-  for (let pIdx = 0; pIdx < pages.length; pIdx++) {
-    const page = pages[pIdx];
-    const panels = Array.isArray(page.panels) ? page.panels.slice(0, input.panelsPerPage) : [];
-    const enrichedPanels = [];
+  // Panel images are generated a few at a time (AI_IMAGE_CONCURRENCY,
+  // default 3) so a full comic fits in the serverless time limit; provider
+  // rate limits (HTTP 429) are retried with backoff.
+  const generateImage = (prompt) =>
+    withRateLimitRetry(() =>
+      status.imageProvider === 'gemini'
+        ? generateImageWithGemini(prompt, config)
+        : generateImageWithOpenAI(prompt, config),
+    );
 
-    for (let k = 0; k < panels.length; k++) {
-      const panel = panels[k];
-      const fullImgPrompt = `${panel.imagePrompt || panel.sceneDescription}. Style: ${styleObj.promptSuffix}. Single comic book panel illustration, no speech bubbles, no text overlays.`;
-      const imageUrl =
-        status.imageProvider === 'gemini'
-          ? await generateImageWithGemini(fullImgPrompt, config)
-          : await generateImageWithOpenAI(fullImgPrompt, config);
+  const pagePanels = pages.map((page) =>
+    (Array.isArray(page.panels) ? page.panels.slice(0, input.panelsPerPage) : []).map((panel) => ({
+      panel,
+      prompt: `${panel.imagePrompt || panel.sceneDescription}. Style: ${styleObj.promptSuffix}. Single comic book panel illustration, no speech bubbles, no text overlays.`,
+    })),
+  );
+  const allPanels = pagePanels.flat();
+  const imageUrls = await mapWithConcurrency(
+    allPanels,
+    Math.max(1, Number(process.env.AI_IMAGE_CONCURRENCY) || 3),
+    (item) => generateImage(item.prompt),
+  );
 
-      enrichedPanels.push({
-        panelNumber: k + 1,
-        sceneDescription: String(panel.sceneDescription || ''),
-        dialogue: panel.dialogue ? String(panel.dialogue) : null,
-        narration: panel.narration ? String(panel.narration) : null,
-        charactersInScene: Array.isArray(panel.charactersInScene) ? panel.charactersInScene : [],
-        imageUrl,
-        imagePrompt: fullImgPrompt,
-      });
-    }
-
-    enrichedPages.push({
-      pageNumber: pIdx + 1,
-      title: page.title ? String(page.title) : `Page ${pIdx + 1}`,
-      layout: input.panelsPerPage <= 2 ? 'split' : 'grid',
-      panels: enrichedPanels,
-    });
-  }
+  let cursor = 0;
+  const enrichedPages = pages.map((page, pIdx) => ({
+    pageNumber: pIdx + 1,
+    title: page.title ? String(page.title) : `Page ${pIdx + 1}`,
+    layout: input.panelsPerPage <= 2 ? 'split' : 'grid',
+    panels: pagePanels[pIdx].map(({ panel, prompt }, k) => ({
+      panelNumber: k + 1,
+      sceneDescription: String(panel.sceneDescription || ''),
+      dialogue: panel.dialogue ? String(panel.dialogue) : null,
+      narration: panel.narration ? String(panel.narration) : null,
+      charactersInScene: Array.isArray(panel.charactersInScene) ? panel.charactersInScene : [],
+      imageUrl: imageUrls[cursor++],
+      imagePrompt: prompt,
+    })),
+  }));
 
   const coverUrl = enrichedPages[0]?.panels?.[0]?.imageUrl || null;
   const disclaimer = AI_FAN_CONTENT_DISCLAIMER[input.language] || AI_FAN_CONTENT_DISCLAIMER.en;
