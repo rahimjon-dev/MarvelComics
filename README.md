@@ -143,12 +143,16 @@ Build settings come from `vercel.json` (Root Directory `./`, Application Preset 
 | `DATABASE_URL` | yes | PostgreSQL URL (added automatically by the Vercel **Neon** integration; use the pooled URL) |
 | `TELEGRAM_BOT_TOKEN` | yes | Token from @BotFather. Server-side only: used to validate `initData` and to run the bot. Never put it in `VITE_*` variables or commit it. |
 | `MINI_APP_URL` | yes | `https://marvelcomics-dusky.vercel.app/` |
+| `FILE_STORAGE` | no | `database` (default on Vercel: uploads and AI images in the `StoredFile` table, because Vercel's filesystem is not persistent) or `disk` |
 | `ADMIN_TELEGRAM_IDS` | no | Comma-separated Telegram user IDs that get the Admin panel |
 | `OPENAI_API_KEY` / `GEMINI_API_KEY`, `AI_TEXT_PROVIDER`, `AI_IMAGE_PROVIDER` | no | Enables the AI Comic Creator |
 
 After changing variables, redeploy the latest deployment.
 
 ### BotFather setup (once)
+
+> **Rotate an exposed token:** @BotFather → `/revoke` → choose the bot. Put the new token only in
+> `.env` and in Vercel's `TELEGRAM_BOT_TOKEN`, then run `node bot/scripts/setup-telegram.js --webhook` again.
 
 1. `/newbot` (already done: **@MarvelComics0_bot**) and keep the token secret.
 2. `/mybots` → the bot → **Bot Settings** → **Configure Mini App** → **Enable Mini App** →
@@ -158,11 +162,15 @@ After changing variables, redeploy the latest deployment.
 ### Deploy
 
 1. Push to `main` → Vercel builds and deploys.
-2. Create the database tables and seed comics (from a machine with the repo):
+2. Create the database tables with migrations (never `db push --force-reset` on production) and
+   seed the comics once:
    ```bash
-   DATABASE_URL="<neon url>" npx prisma db push --schema=prisma/schema.prisma
+   DATABASE_URL="<neon url>" npx prisma migrate deploy --schema=prisma/schema.prisma
    DATABASE_URL="<neon url>" node prisma/seed.js
    ```
+   `migrate deploy` only applies new migrations from `prisma/migrations` and keeps existing data.
+   A database created earlier with `db push` is baselined once with
+   `npx prisma migrate resolve --applied 0_init --schema=prisma/schema.prisma`.
 3. Point Telegram at the deployed bot and configure the menu button + commands
    (reads `TELEGRAM_BOT_TOKEN` and `MINI_APP_URL` from `.env`):
    ```bash

@@ -22,10 +22,19 @@ export function AppProvider({ children }) {
   const authenticate = useCallback(async () => {
     setAuthLoading(true);
     setAuthError(null);
+    const initData = getTelegramInitData();
+    // Opened in a normal browser: there is no Telegram identity to verify, so
+    // show the "Open in Telegram" screen without calling the API. (In local
+    // development the request still goes out so DEV_BYPASS_TELEGRAM_AUTH works.)
+    if (!initData && !import.meta.env.DEV) {
+      setAuthError({ status: 401, code: 'INIT_DATA_MISSING', message: 'Not opened inside Telegram' });
+      setAuthLoading(false);
+      return;
+    }
     try {
       // Raw initData is verified on the server (HMAC-SHA256 with the bot token).
       // It is also sent in the x-telegram-init-data header by api.js.
-      const data = await api.post('/auth/telegram', { initData: getTelegramInitData() });
+      const data = await api.post('/auth/telegram', { initData });
       setUser(data.user);
     } catch (err) {
       setAuthError({

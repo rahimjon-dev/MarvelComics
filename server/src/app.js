@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { SEED_ASSETS_ROOT, UPLOAD_ROOT } from './middleware/upload.js';
 import { telegramRouter } from './routes/telegram.js';
+import { serveStoredFile } from './lib/fileStore.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { getAiStatus } from './services/aiService.js';
 import { getMarvelApiStatus } from './services/marvelApiService.js';
@@ -41,23 +42,45 @@ export function createApp() {
     }),
   );
 
+  // CORS: the Mini App calls the API on its own origin (no CORS needed).
+  // Cross-origin calls are allowed only from the configured app URLs and, in
+  // development, localhost. Auth uses the initData header, not cookies.
+  const allowedOrigins = new Set(
+    [env.clientUrl, process.env.MINI_APP_URL, env.publicServerUrl]
+      .filter(Boolean)
+      .map((u) => {
+        try {
+          return new URL(u).origin;
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean),
+  );
   app.use(
     cors({
       origin: (origin, cb) => {
-        // Allow requests from Telegram WebView, configured client URL, or curl/server-to-server
-        if (!origin || origin === env.clientUrl || env.nodeEnv === 'development') {
-          return cb(null, true);
-        }
-        return cb(null, true);
+        const ok =
+          !origin ||
+          allowedOrigins.has(origin) ||
+          (env.nodeEnv === 'development' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin));
+        cb(null, ok);
       },
-      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'X-Telegram-Init-Data'],
+      maxAge: 600,
     }),
   );
 
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true }));
 
-  // Serve uploaded & seeded comic covers, pages, and generated panels
+  // Serve uploaded & seeded comic covers, pages, and generated panels.
+  // Uploaded SVGs could contain scripts: sandbox everything under /uploads.
+  app.use('/uploads', (_req, res, next) => {
+    res.set('Content-Security-Policy', "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox");
+    next();
+  });
   for (const root of [UPLOAD_ROOT, SEED_ASSETS_ROOT]) {
     app.use(
       '/uploads',
@@ -66,6 +89,8 @@ export function createApp() {
       }),
     );
   }
+  // On Vercel, uploads and AI images live in the database (lib/fileStore.js).
+  app.get('/uploads/:folder/:filename', serveStoredFile);
 
   // Telegram bot updates (webhook mode, used on Vercel).
   app.use('/api', telegramRouter);

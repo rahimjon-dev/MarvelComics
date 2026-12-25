@@ -20,6 +20,7 @@ import {
 import { hapticNotification } from '../lib/telegram.js';
 
 function SectionRow({ title, icon: Icon, comics, onToggleFavorite, seeAllTo }) {
+  const { t } = useApp();
   if (!comics || comics.length === 0) return null;
 
   return (
@@ -34,7 +35,7 @@ function SectionRow({ title, icon: Icon, comics, onToggleFavorite, seeAllTo }) {
             to={seeAllTo}
             className="flex items-center gap-0.5 text-xs font-semibold text-[#A1A1AA] transition hover:text-[#E62429]"
           >
-            <span>See All</span>
+            <span>{t('common.seeAll')}</span>
             <ChevronRight className="h-4 w-4" />
           </Link>
         )}

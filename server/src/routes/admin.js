@@ -2,7 +2,8 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma.js';
 import { authenticateTelegram, requireAdmin } from '../middleware/auth.js';
-import { uploadCover, uploadPages } from '../middleware/upload.js';
+import { extensionFor, uploadCover, uploadPages } from '../middleware/upload.js';
+import { saveUploadedFile } from '../lib/fileStore.js';
 import { getMarvelApiStatus, searchMarvelOfficialComics } from '../services/marvelApiService.js';
 
 export const adminRouter = Router();
@@ -50,11 +51,16 @@ const characterSchema = z.object({
 });
 
 // Upload Cover
-adminRouter.post('/admin/upload/cover', uploadCover.single('cover'), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ error: 'No cover image uploaded' });
+adminRouter.post('/admin/upload/cover', uploadCover.single('cover'), async (req, res, next) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: 'No cover image uploaded' });
+    }
+    const url = await saveUploadedFile('covers', req.file, extensionFor(req.file.mimetype));
+    return res.json({ url });
+  } catch (err) {
+    return next(err);
   }
-  res.json({ url: `/uploads/covers/${req.file.filename}` });
 });
 
 // Upload Pages to Comic
@@ -82,7 +88,7 @@ adminRouter.post(
           data: {
             comicId: comic.id,
             pageNumber: nextPageNum++,
-            imageUrl: `/uploads/pages/${file.filename}`,
+            imageUrl: await saveUploadedFile('pages', file, extensionFor(file.mimetype)),
           },
         });
         created.push(page);

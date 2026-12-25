@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import multer from 'multer';
 
@@ -38,19 +37,13 @@ const MIME_TO_EXT = {
   'image/svg+xml': '.svg',
 };
 
-function makeStorage(targetDir) {
-  return multer.diskStorage({
-    destination: (_req, _file, cb) => {
-      fs.mkdirSync(targetDir, { recursive: true });
-      cb(null, targetDir);
-    },
-    filename: (_req, file, cb) => {
-      const ext = MIME_TO_EXT[file.mimetype] || '.png';
-      const randomName = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}${ext}`;
-      cb(null, randomName);
-    },
-  });
+export function extensionFor(mimeType) {
+  return MIME_TO_EXT[mimeType] || '.png';
 }
+
+// Files are kept in memory and saved by lib/fileStore.js (disk locally,
+// database on Vercel). Size limits below bound the memory used.
+const memoryStorage = multer.memoryStorage();
 
 function fileFilter(_req, file, cb) {
   if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
@@ -62,13 +55,13 @@ function fileFilter(_req, file, cb) {
 }
 
 export const uploadCover = multer({
-  storage: makeStorage(COVERS_DIR),
+  storage: memoryStorage,
   fileFilter,
   limits: { fileSize: 5 * 1024 * 1024, files: 1 },
 });
 
 export const uploadPages = multer({
-  storage: makeStorage(PAGES_DIR),
+  storage: memoryStorage,
   fileFilter,
   limits: { fileSize: 10 * 1024 * 1024, files: 30 },
 });

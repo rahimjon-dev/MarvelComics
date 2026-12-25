@@ -227,3 +227,14 @@ model GeneratedComicPanel {
   @@index([pageId])
 }
 
+
+// Uploaded and AI-generated images when the server runs on a read-only /
+// ephemeral filesystem (Vercel). Served at /uploads/<path>.
+model StoredFile {
+  id        String   @id @default(cuid())
+  path      String   @unique // e.g. "covers/1735-abc.png"
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}

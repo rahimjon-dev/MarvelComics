@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { verifyTelegramInitData } from '../../../shared/telegramAuth.js';
 import { SUPPORTED_LANGUAGES } from '../../../shared/constants.js';
 import { env } from '../config/env.js';
@@ -21,6 +22,12 @@ function extractInitData(req) {
     return bodyVal.trim();
   }
   return '';
+}
+
+function safeEqual(a, b) {
+  const ab = Buffer.from(String(a));
+  const bb = Buffer.from(String(b));
+  return ab.length === bb.length && crypto.timingSafeEqual(ab, bb);
 }
 
 function authError(message, status, code) {
@@ -158,7 +165,7 @@ export function createAuthMiddlewares(deps = {}) {
   const requireAdmin = async (req, res, next) => {
     const config = deps.env || env;
     const apiKey = req.headers['x-admin-api-key'];
-    if (config.adminApiKey && typeof apiKey === 'string' && apiKey === config.adminApiKey) {
+    if (config.adminApiKey && typeof apiKey === 'string' && safeEqual(apiKey, config.adminApiKey)) {
       return next();
     }
     try {

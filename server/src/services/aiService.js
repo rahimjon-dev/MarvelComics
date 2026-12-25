@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import crypto from 'node:crypto';
 import {
   AI_ART_STYLES,
@@ -7,7 +5,7 @@ import {
   LANGUAGE_LABELS,
 } from '../../../shared/constants.js';
 import { env } from '../config/env.js';
-import { GENERATED_DIR } from '../middleware/upload.js';
+import { saveFile } from '../lib/fileStore.js';
 
 export class AiConfigurationError extends Error {
   constructor(message, details = {}) {
@@ -170,11 +168,9 @@ async function generateStoryWithGemini(storyPrompt, config) {
 }
 
 async function saveImageBuffer(buffer, ext = '.png') {
-  fs.mkdirSync(GENERATED_DIR, { recursive: true });
   const filename = `ai-${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`;
-  const fullPath = path.join(GENERATED_DIR, filename);
-  await fs.promises.writeFile(fullPath, buffer);
-  return `/uploads/generated/${filename}`;
+  // Disk locally, database on Vercel (see lib/fileStore.js).
+  return saveFile({ folder: 'generated', filename, buffer, mimeType: ext === '.png' ? 'image/png' : 'image/jpeg' });
 }
 
 async function generateImageWithOpenAI(prompt, config) {
