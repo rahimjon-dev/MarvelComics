@@ -23,6 +23,8 @@ export function isSupabaseStorageConfigured() {
 }
 
 function headers(key, extra = {}) {
+  // Storage requires Authorization. For new sb_ keys the Supabase gateway
+  // accepts the key there when it matches `apikey`; legacy keys are JWTs.
   return { apikey: key, Authorization: `Bearer ${key}`, ...extra };
 }
 
