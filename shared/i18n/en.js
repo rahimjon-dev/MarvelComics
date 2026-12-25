@@ -79,6 +79,8 @@ export const en = {
   },
   home: {
     heroBadge: 'Featured issue',
+    issueBadge: 'Issue',
+    saved: 'Saved',
     heroCta: 'Start reading',
     heroCreatorCta: 'Create with AI',
     featuredComics: 'Featured comics',

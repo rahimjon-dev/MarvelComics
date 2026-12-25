@@ -79,6 +79,8 @@ export const ru = {
   },
   home: {
     heroBadge: 'Выпуск недели',
+    issueBadge: 'Выпуск',
+    saved: 'Сохранено',
     heroCta: 'Начать чтение',
     heroCreatorCta: 'Создать с ИИ',
     featuredComics: 'Рекомендуемые выпуски',

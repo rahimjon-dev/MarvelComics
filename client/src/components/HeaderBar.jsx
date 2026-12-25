@@ -1,61 +1,42 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, ShieldAlert } from 'lucide-react';
-import { LANGUAGE_LABELS } from '@shared/constants.js';
 import { useApp } from '../context/AppContext.jsx';
 
+// Minimal top bar: small wordmark on the left, search (and admin) on the right.
 export function HeaderBar() {
-  const { user, language, t } = useApp();
+  const { user } = useApp();
   const navigate = useNavigate();
-  const langMeta = LANGUAGE_LABELS[language] || LANGUAGE_LABELS.en;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090909]/90 pt-[var(--app-safe-top)] backdrop-blur-xl">
+    <header className="sticky top-0 z-30 bg-gradient-to-b from-[#090909] via-[#090909]/90 to-transparent pt-[var(--app-safe-top)]">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-8 items-center rounded bg-[#E62429] px-2.5 font-display text-xl tracking-wider text-white shadow-marvel">
-            MARVEL
-          </div>
-          <div className="hidden sm:block">
-            <span className="font-display text-lg tracking-wider text-white">COMICS</span>
-            <p className="text-[10px] uppercase tracking-widest text-[#A1A1AA]">
-              {t('common.subtitle')}
-            </p>
-          </div>
+        <Link to="/" aria-label="Marvel Comics home" className="flex items-stretch overflow-hidden rounded-[3px] leading-none">
+          <span className="bg-[#E62429] px-1.5 py-1 font-display text-[15px] tracking-wide text-white">MARVEL</span>
+          <span className="bg-white px-1.5 py-1 font-display text-[15px] tracking-wide text-black">COMICS</span>
         </Link>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => navigate('/explore')}
-            aria-label="Search comics"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#141414] text-[#A1A1AA] transition hover:border-[#E62429]/50 hover:text-white"
-          >
-            <Search className="h-4 w-4" />
-          </button>
-
           {user?.role === 'ADMIN' && (
             <button
               type="button"
               onClick={() => navigate('/admin')}
-              className="flex items-center gap-1.5 rounded-full border border-[#E62429]/40 bg-[#E62429]/15 px-3 py-1.5 text-xs font-semibold text-[#E62429] transition hover:bg-[#E62429] hover:text-white"
+              aria-label="Admin"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
             >
-              <ShieldAlert className="h-3.5 w-3.5" />
-              <span className="hidden xs:inline">Admin</span>
+              <ShieldAlert className="h-4 w-4" />
             </button>
           )}
-
           <button
             type="button"
-            onClick={() => navigate('/profile')}
-            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-[#141414] px-2.5 py-1.5 text-xs font-medium text-white transition hover:border-white/25"
+            onClick={() => navigate('/explore')}
+            aria-label="Search comics"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
           >
-            <span>{langMeta.flag}</span>
-            <span className="uppercase text-[#A1A1AA]">{langMeta.code}</span>
+            <Search className="h-4 w-4" />
           </button>
         </div>
       </div>
     </header>
   );
 }
-

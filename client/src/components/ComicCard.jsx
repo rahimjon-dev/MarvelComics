@@ -13,73 +13,71 @@ export function ComicCard({ comic, onToggleFavorite, compact = false }) {
     onToggleFavorite?.(comic);
   };
 
-  return (
-    <Link
-      to={`/comics/${comic.slug}`}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1C1C1C] transition-all duration-300 hover:-translate-y-1 hover:border-[#E62429]/60 hover:shadow-marvel ${
-        compact ? 'w-[148px] shrink-0 sm:w-[168px]' : 'w-full'
-      }`}
-    >
-      {/* Cover Art */}
-      <div className="relative aspect-[2/3] w-full overflow-hidden bg-[#141414]">
+  // Rows on Home: cover only, like a shelf.
+  if (compact) {
+    return (
+      <Link
+        to={`/comics/${comic.slug}`}
+        aria-label={comic.title}
+        title={comic.title}
+        className="group relative block w-[108px] shrink-0 snap-start overflow-hidden rounded-lg bg-[#141414] sm:w-[132px]"
+      >
         <img
           src={comic.coverUrl}
           alt={comic.title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="aspect-[2/3] w-full object-cover transition-transform duration-300 group-active:scale-[0.97] group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-transparent to-black/30 opacity-85" />
+        {progressPct > 0 && (
+          <div className="absolute inset-x-0 bottom-0 h-1 bg-black/60">
+            <div className="h-full bg-[#E62429]" style={{ width: `${progressPct}%` }} />
+          </div>
+        )}
+      </Link>
+    );
+  }
 
-        {/* Issue Badge */}
-        <span className="absolute left-2.5 top-2.5 rounded-md bg-[#090909]/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-white backdrop-blur-md border border-white/10">
-          #{comic.issueNumber}
-        </span>
+  return (
+    <Link to={`/comics/${comic.slug}`} className="group flex w-full flex-col gap-2">
+      <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-[#141414]">
+        <img
+          src={comic.coverUrl}
+          alt={comic.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] group-active:scale-[0.98]"
+        />
 
-        {/* Favorite Button */}
         {onToggleFavorite && (
           <button
             type="button"
             onClick={handleFavClick}
             aria-label="Toggle favorite"
-            className={`absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition ${
-              comic.isFavorite
-                ? 'bg-[#E62429] text-white shadow-marvel'
-                : 'bg-[#090909]/75 text-white/80 hover:bg-[#E62429] hover:text-white'
+            aria-pressed={Boolean(comic.isFavorite)}
+            className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition ${
+              comic.isFavorite ? 'bg-white text-black' : 'bg-black/55 text-white hover:bg-black/75'
             }`}
           >
             <Heart className={`h-4 w-4 ${comic.isFavorite ? 'fill-current' : ''}`} />
           </button>
         )}
 
-        {/* Reading Progress Bar */}
         {progressPct > 0 && (
-          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/15">
-            <div
-              className="h-full bg-[#E62429] transition-all"
-              style={{ width: `${progressPct}%` }}
-            />
+          <div className="absolute inset-x-0 bottom-0 h-1 bg-black/60">
+            <div className="h-full bg-[#E62429]" style={{ width: `${progressPct}%` }} />
           </div>
         )}
       </div>
 
-      {/* Metadata */}
-      <div className="flex flex-1 flex-col justify-between p-3">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#E62429] truncate">
-            {comic.category?.name || comic.series}
-          </p>
-          <h3 className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white group-hover:text-[#E62429] transition-colors">
-            {comic.title}
-          </h3>
-        </div>
-
-        <div className="mt-2 flex items-center justify-between text-[11px] text-[#A1A1AA]">
+      <div className="px-0.5">
+        <h3 className="line-clamp-2 text-[13px] font-semibold leading-snug text-white">{comic.title}</h3>
+        <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-[#8E8E93]">
+          <span>#{comic.issueNumber}</span>
+          <span>·</span>
           <span>{comic.releaseYear}</span>
-          <span className="flex items-center gap-1">
-            <BookOpen className="h-3 w-3" />
-            {comic.pageCount}p
-          </span>
-        </div>
+          <span>·</span>
+          <BookOpen className="h-3 w-3 shrink-0" />
+          <span>{comic.pageCount}</span>
+        </p>
       </div>
     </Link>
   );

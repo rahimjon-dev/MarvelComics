@@ -48,6 +48,8 @@ export const uz = {
   },
   home: {
     heroBadge: 'TANLANGAN KOINOT',
+    issueBadge: 'Son',
+    saved: 'Saqlangan',
     heroCta: "O'qishni boshlash",
     heroCreatorCta: 'AI bilan yaratish',
     featuredComics: 'Tanlangan komikslar',

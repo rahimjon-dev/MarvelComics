@@ -29,7 +29,7 @@ function classifyAuthError({ status, code }) {
 }
 
 // Bottom-nav tabs: no Telegram BackButton there (Telegram shows "Close").
-const ROOT_TABS = new Set(['/', '/explore', '/library', '/creator', '/profile']);
+const ROOT_TABS = new Set(['/', '/explore', '/library', '/profile']);
 
 /** Telegram's native BackButton on every inner page (comic, reader, admin). */
 function useTelegramBackButton() {
@@ -117,7 +117,7 @@ function AppShell() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090909] text-white comic-halftone">
+    <div className="min-h-screen bg-[#090909] text-white">
       {!isReaderRoute && <HeaderBar />}
       <Routes>
         <Route path="/" element={<HomePage />} />
