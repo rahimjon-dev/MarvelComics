@@ -19,7 +19,7 @@ function load(path) {
   return cache.get(path);
 }
 
-function toEntry(lang, [word, pos, a, b, accent]) {
+export function toEntry(lang, [word, pos, a, b, accent]) {
   const [l1, l2] = OTHERS[lang];
   return { lang, word, pos, accent, tr: { ...(a && { [l1]: a }), ...(b && { [l2]: b }) } };
 }
@@ -63,7 +63,16 @@ export async function search(query, learn, limit = 60) {
   return { results: [...exact, ...prefix.map((p) => p.e)].slice(0, limit), similar, exact: exact.length > 0 };
 }
 
-export const topWords = (lang) => load(`top-${lang}`).then((list) => list.map((row) => toEntry(lang, row)));
+export const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+export const levelWords = (lang, level) => load(`levels/${lang}-${level}`).then((list) => list.map((row) => toEntry(lang, row)));
+
+/** The same word for everybody during one day. */
+export async function wordOfDay(lang) {
+  const list = await levelWords(lang, 'a2');
+  const now = new Date();
+  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000);
+  return list[(day * 7919) % list.length];
+}
 export const stats = () => load('stats');
 export const wordKey = (lang, word) => `${lang}:${word.toLowerCase()}`;
 

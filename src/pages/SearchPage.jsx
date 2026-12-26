@@ -1,22 +1,21 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Globe, RefreshCw, Search, X } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Copy, Gamepad2, Globe, GraduationCap, Heart, Layers, Search, Share2, X } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
-import { LANGS } from '../i18n.js';
-import { search, searchLanguages, shuffle, topWords } from '../dict.js';
+import { LANG_NAMES, LANGS } from '../i18n.js';
+import { search, searchLanguages, wordOfDay } from '../dict.js';
 import { translateOnline } from '../translate.js';
 import { AddWord } from './WordsPage.jsx';
-import { Entry, LangSelect } from '../ui.jsx';
+import { Entry, LangSelect, Save, Speak, Translations } from '../ui.jsx';
 
 const STEP = 15;
 
 export function SearchPage() {
-  const { t, user, fail } = useApp();
+  const { t, user, words, fail, setLanguages } = useApp();
   const [params, setParams] = useSearchParams();
   const q = params.get('q') || '';
   const [found, setFound] = useState(null);
   const [shown, setShown] = useState(STEP);
-  const [popular, setPopular] = useState(null);
 
   const setQ = (value) => setParams(value ? { q: value } : {}, { replace: true });
 
@@ -38,16 +37,12 @@ export function SearchPage() {
     };
   }, [q, user.learn, fail]);
 
-  const pickPopular = () =>
-    topWords(user.learn).then((list) => setPopular(shuffle(list.slice(0, 600)).slice(0, 8))).catch(() => fail({ code: 'NETWORK' }));
-  useEffect(() => {
-    pickPopular();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user.learn]);
+  const due = words?.filter((w) => w.due && w.lang === user.learn).length || 0;
 
   return (
     <>
       <h1 className="sr">{t('tabSearch')}</h1>
+      <div className="search-area">
       <div className="search">
         <Search size={22} aria-hidden />
         <input
@@ -68,17 +63,26 @@ export function SearchPage() {
           </button>
         )}
       </div>
+      <div className="radios" role="radiogroup" aria-label={t('learnQuestion')}>
+        {LANGS.map((l) => (
+          <label key={l}>
+            <input type="radio" name="learn" checked={user.learn === l} onChange={() => setLanguages({ learn: l })} />
+            {LANG_NAMES[l]}
+          </label>
+        ))}
+      </div>
+      </div>
 
-      {!q.trim() && popular && (
-        <section>
-          <div className="section-head">
-            <h2>{t('popular')}</h2>
-            <button type="button" className="link" onClick={pickPopular}>
-              <RefreshCw size={16} aria-hidden /> {t('refresh')}
-            </button>
-          </div>
-          <ul className="entries">{popular.map((e) => <Entry key={e.word} entry={e} />)}</ul>
-        </section>
+      {!q.trim() && (
+        <>
+          <WordOfDay key={user.learn} />
+          <nav className="tiles" aria-label={t('home')}>
+            <Tile to="/quiz" icon={Gamepad2} title={t('quiz')} text={t('tileQuiz')} />
+            <Tile to="/learn" icon={Layers} title={t('tabLearn')} text={due ? t('reviewCount', { n: due }) : t('tileLearn')} />
+            <Tile to="/levels" icon={GraduationCap} title={t('levels')} text={t('tileLevels')} />
+            <Tile to="/words" icon={Heart} title={t('favourites')} text={t('tileWords')} />
+          </nav>
+        </>
       )}
 
       {q.trim() && found && (
@@ -103,6 +107,50 @@ export function SearchPage() {
         </section>
       )}
     </>
+  );
+}
+
+function Tile({ to, icon: Icon, title, text }) {
+  return (
+    <Link to={to} className="tile">
+      <span><Icon size={26} aria-hidden /></span>
+      <b>{title}</b>
+      <small>{text}</small>
+    </Link>
+  );
+}
+
+function WordOfDay() {
+  const { t, user, notify } = useApp();
+  const [entry, setEntry] = useState(null);
+  useEffect(() => {
+    let live = true;
+    wordOfDay(user.learn).then((e) => live && setEntry(e)).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [user.learn]);
+
+  if (!entry) return <section className="today" aria-busy="true" />;
+
+  const text = `${entry.word} — ${Object.values(entry.tr).join(' — ')}`;
+  const copy = () => navigator.clipboard.writeText(text).then(() => notify(t('copied'))).catch(() => {});
+  const share = () => navigator.share({ text: `${text}\n${window.location.origin}` }).catch(() => {}); // closing the dialog is not an error
+
+  return (
+    <section className="today">
+      <h2 className="ribbon">{t('wordOfDay')}</h2>
+      <p className="today-word" lang={entry.lang}>
+        {entry.accent || entry.word} <Speak text={entry.word} lang={entry.lang} />
+      </p>
+      <p className="pos">{t(`pos.${entry.pos}`)}</p>
+      <Translations tr={entry.tr} />
+      <div className="today-actions">
+        <button type="button" className="icon-btn" aria-label={t('copy')} onClick={copy}><Copy size={20} aria-hidden /></button>
+        {navigator.share && <button type="button" className="icon-btn" aria-label={t('share')} onClick={share}><Share2 size={20} aria-hidden /></button>}
+        <Save entry={entry} />
+      </div>
+    </section>
   );
 }
 

@@ -1,29 +1,29 @@
-import { useEffect } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { BookOpenText, Bookmark, Layers, UserRound } from 'lucide-react';
+import { Gamepad2, GraduationCap, Heart, House, UserRound } from 'lucide-react';
 import { useApp } from './app-context.jsx';
 import { LearnSwitch, Logo } from './ui.jsx';
 import { AuthPage } from './pages/AuthPage.jsx';
 import { SearchPage } from './pages/SearchPage.jsx';
+import { LevelsPage } from './pages/LevelsPage.jsx';
+import { QuizPage } from './pages/QuizPage.jsx';
 import { LearnPage } from './pages/LearnPage.jsx';
 import { WordsPage } from './pages/WordsPage.jsx';
 import { ProfilePage } from './pages/ProfilePage.jsx';
+import { SourcesPage } from './pages/SourcesPage.jsx';
 
 const TABS = [
-  { to: '/', key: 'tabSearch', icon: BookOpenText, end: true },
-  { to: '/learn', key: 'tabLearn', icon: Layers },
-  { to: '/words', key: 'tabWords', icon: Bookmark },
+  { to: '/', key: 'home', icon: House, end: true },
+  { to: '/levels', key: 'levels', icon: GraduationCap },
+  { to: '/quiz', key: 'quiz', icon: Gamepad2 },
+  { to: '/words', key: 'favourites', icon: Heart },
   { to: '/profile', key: 'tabProfile', icon: UserRound },
 ];
 
 export function App() {
-  const { user, failed, start, t, words } = useApp();
+  const { user, failed, start, t } = useApp();
   const { pathname } = useLocation();
 
-  // The whole app takes the color of the language being learned.
-  useEffect(() => {
-    if (user) document.documentElement.dataset.lang = user.learn;
-  }, [user]);
+  if (pathname === '/sources') return <SourcesPage />;
 
   if (user === undefined) {
     return (
@@ -51,33 +51,33 @@ export function App() {
     );
   }
 
-  const due = words?.filter((w) => w.due && w.lang === user.learn).length || 0;
   return (
     <div className="shell">
       <header className="top">
-        <Logo small />
-        <LearnSwitch />
+        <div className="top-in">
+          <Logo />
+          <nav className="tabs">
+            {TABS.map(({ to, key, icon: Icon, end }) => (
+              <NavLink key={to} to={to} end={end}>
+                <span className="tab-icon"><Icon size={22} aria-hidden /></span>
+                {t(key)}
+              </NavLink>
+            ))}
+          </nav>
+          <LearnSwitch />
+        </div>
       </header>
-      <main className="page" key={pathname}>
+      <main className={pathname === '/' ? 'page home' : 'page'} key={pathname}>
         <Routes>
           <Route path="/" element={<SearchPage />} />
+          <Route path="/levels" element={<LevelsPage key={user.learn} />} />
+          <Route path="/quiz" element={<QuizPage key={user.learn} />} />
           <Route path="/learn" element={<LearnPage key={user.learn} />} />
           <Route path="/words" element={<WordsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <nav className="tabs">
-        {TABS.map(({ to, key, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end}>
-            <span className="tab-icon">
-              <Icon size={22} aria-hidden />
-              {to === '/learn' && due > 0 && <b>{due > 99 ? '99+' : due}</b>}
-            </span>
-            {t(key)}
-          </NavLink>
-        ))}
-      </nav>
     </div>
   );
 }

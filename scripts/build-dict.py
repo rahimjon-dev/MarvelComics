@@ -6,6 +6,7 @@
 <sources-dir> holds clones of:
   Badestrand_russian-dictionary  github.com/Badestrand/russian-dictionary            CC BY-SA 4.0
   guz                            github.com/DavronJamoliddinov/german-uzbek-dictionary CC BY-SA 4.0
+  cefr                           the two csv files of github.com/openlanguageprofiles/olp-en-cefrj
   uz-en.tsv                      Uzbek file of github.com/Vuizur/Wiktionary-Dictionaries CC BY-SA 3.0
 
 Russian-English comes straight from OpenRussian. Uzbek is joined through the
@@ -148,7 +149,7 @@ for rank, (_, pos, r) in enumerate(rows):
         top = max(cand.values(), default=1)
         for u, w in cand.items():
             by_de[u] += w / top / (1 + 0.4 * i)
-    score = {u: by_en[u] + by_de[u] + (2 if u in by_en and u in by_de else 0) for u in {*by_en, *by_de}}
+    score = {u: by_en[u] + by_de[u] + (2 if u in by_en and u in by_de else 0) for u in sorted({*by_en, *by_de})}
     uz = sorted(score, key=lambda u: -score[u])
     best = score[uz[0]] if uz else 0
     uz = unique(u for u in uz if score[u] >= best * 0.45)[:3]
@@ -195,11 +196,11 @@ def merge(by_pos, order, n, ratio, weight=None):
         out += [x for x in top(by_pos.get(p, collections.Counter()), n, ratio) if x not in out]
     return unique(out)[:n]
 
-for g in {*RU_OF_EN, *pairs}:
+for g in sorted({*RU_OF_EN, *pairs}):
     if not good(g) or not re.search('[a-z]', g):
         continue
     r = RU_OF_EN.get(g, {})
-    totals = {p: max(r[p].values()) if p in r else 0 for p in {*r, *pairs.get(g, {})}}
+    totals = {p: max(r[p].values()) if p in r else 0 for p in sorted({*r, *pairs.get(g, {})})}
     order = sorted(totals, key=lambda p: -totals[p])
     best_ru = max((v for c in r.values() for v in c.values()), default=0)
     en_words[g] = {'pos': order[0], 'ru': merge(r, order, 4, 0.25), 'uz': merge(pairs.get(g, {}), order, 3, 0.35, totals),
@@ -211,7 +212,7 @@ for (g, pos), c in en_uz.items():
     for u, w in c.items():
         uz_en[u][g] += w / (1 + en_rank.get(g, 20000) / 8000)
         uz_pos.setdefault(u, collections.Counter())[pos] += w
-for u in {*uz_en, *RU_OF_UZ}:
+for u in sorted({*uz_en, *RU_OF_UZ}):
     if not good(u) or not re.fullmatch("[A-Za-z‘’ -]+", u):
         continue
     r = RU_OF_UZ.get(u, {})
@@ -289,13 +290,70 @@ def apply_core(items, core, keep):
         it[3] = '; '.join(unique(b + old_b)[:max(keep, len(b))])
     return new + items
 
-# Word lists for learning: core words, then frequent words translated into both languages.
-def starter(items, core, n=1500):
-    accents = {it[0]: it[4:] for it in items}
-    head = [[w, p, '; '.join(a), '; '.join(b)] + accents.get(w, []) for w, p, a, b in core]
-    seen = {it[0] for it in head}
-    rest = [it for it in items if it[0] not in seen and it[1] != 'o' and it[2] and it[3] and ' ' not in it[0] and len(it[0]) > 2]
-    return (head + rest)[:n]
+# ---------------------------------------------------------------- CEFR levels
+# English levels come from the CEFR-J (A1-B2) and Octanove (C1-C2) lists. No open
+# list exists for Russian and Uzbek, so their words take the level of the English
+# word they translate. Only words whose three translations confirm each other are
+# used: a quiz must not teach a wrong pair.
+LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+LEVEL_POS = {'noun': 'n', 'verb': 'v', 'adjective': 'a'}
+# A rarer Russian synonym is harder than the English word it translates.
+RU_RANKS, RARE = [1500, 3500, 7000, 13000, 20000], 25000
+# Not for a quiz: rude words, and words the sources mix up with a country's name.
+SKIP = {'turkey', 'china', 'sex', 'sexual', 'sexy', 'rape', 'suicide', 'whore', 'damn', 'hell', 'naked', 'nude', 'erotic', 'porn', 'pornography', 'prostitute', 'breast'}
+
+def read_levels():
+    out = {}
+    for name in ('cefrj-vocabulary-profile-1.5.csv', 'octanove-vocabulary-profile-c1c2-1.0.csv'):
+        for row in csv.DictReader(tsv(f'cefr/{name}')):
+            pos = LEVEL_POS.get(row['pos'])
+            for word in row['headword'].split('/'):
+                word = word.strip().lower()
+                if pos and re.fullmatch('[a-z]{2,}', word) and word not in SKIP:
+                    out.setdefault((word, pos), LEVELS.index(row['CEFR']))
+    return out
+
+def level_lists(rows):
+    level = read_levels()
+    triples = []   # (level, score, pos, en, ru, uz)
+    for pos, ens, rus, uzs in rows:
+        if not uzs[0].startswith('-') and ens[0] not in ('that', 'like', 'god'):
+            triples.append((min(level.get((ens[0], pos), 0), 2), 100, pos, ens[0], rus[0], uzs[0]))
+    fixed = {(p, w) for _, _, p, *words in triples for w in words}
+    for r_word, e in ru.items():
+        if ' ' in r_word or len(r_word) < 3 or not e['uz'] or e['rank'] > RARE:
+            continue
+        for i, t in enumerate(e['en'][:3]):
+            g = en_key(t)
+            if (g, e['pos']) not in level or (e['pos'], g) in fixed or (e['pos'], r_word) in fixed:
+                continue
+            cand = en_uz.get((g, e['pos']), {})
+            best = max(cand.values(), default=0)
+            for j, u in enumerate(e['uz']):
+                if cand.get(u, 0) >= max(best * 0.4, 0.01) and re.fullmatch("[A-Za-z‘’ ]+", u) and u.lower() != g and (e['pos'], u) not in fixed:
+                    score = 1 / (1 + i) / (1 + 0.5 * j) * cand[u] / best / (1 + e['rank'] / 6000)
+                    triples.append((level[g, e['pos']], score, e['pos'], g, r_word, u))
+    triples.sort(key=lambda x: -x[1])
+    out = {}
+    for lang, at, others in (('en', 3, (4, 5)), ('ru', 4, (3, 5)), ('uz', 5, (3, 4))):
+        words = {}
+        for t in triples:
+            it = words.get(t[at])
+            if not it:
+                it = words[t[at]] = {'level': t[0], 'pos': t[2], 'score': t[1], 'tr': ([], [])}
+            if it['pos'] == t[2] and t[1] >= it['score'] * 0.5:
+                for k, o in enumerate(others):
+                    if t[o] not in it['tr'][k] and len(it['tr'][k]) < 2:
+                        it['tr'][k].append(t[o])
+        lists = [[] for _ in LEVELS]
+        for w, it in words.items():
+            item = [w, it['pos'], '; '.join(it['tr'][0]), '; '.join(it['tr'][1])]
+            if lang == 'ru' and ru.get(w, {}).get('accent'):
+                item.append(ru[w]['accent'])
+            hard = sum(ru[w]['rank'] > x for x in RU_RANKS) if lang == 'ru' and w in ru and it['score'] < 100 else 0
+            lists[max(it['level'], hard)].append(item)
+        out[lang] = lists
+    return out
 
 if __name__ == '__main__':
     rows = read_core()
@@ -304,9 +362,12 @@ if __name__ == '__main__':
     en_items = apply_core(en_items, core['en'], 3)
     uz_items = apply_core(uz_items, core['uz'], 3)
     n = {'ru': write('ru', ru_items), 'en': write('en', en_items), 'uz': write('uz', uz_items)}
-    for lang, items in (('ru', ru_items), ('en', en_items), ('uz', uz_items)):
-        with open(os.path.join(OUT, f'top-{lang}.json'), 'w', encoding='utf8') as f:
-            json.dump(starter(items, core[lang]), f, ensure_ascii=False, separators=(',', ':'))
+    for lang, lists in level_lists(rows).items():
+        os.makedirs(os.path.join(OUT, 'levels'), exist_ok=True)
+        for name, items in zip(LEVELS, lists):
+            with open(os.path.join(OUT, 'levels', f'{lang}-{name.lower()}.json'), 'w', encoding='utf8') as f:
+                json.dump(items, f, ensure_ascii=False, separators=(',', ':'))
+        print(lang, [f'{n} {len(i)}' for n, i in zip(LEVELS, lists)])
     with open(os.path.join(OUT, 'stats.json'), 'w') as f:
         json.dump(n, f)
     print(n, 'ru+uz:', sum(bool(i[3]) for i in ru_items), 'en+uz:', sum(bool(i[3]) for i in en_items), 'en+ru:', sum(bool(i[2]) for i in en_items))

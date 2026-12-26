@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANGS } from '../i18n.js';
+import { Friends } from '../Illustration.jsx';
 import { Logo, UiLanguage } from '../ui.jsx';
 
 const HELLO = { en: 'Hello', ru: 'Привет', uz: 'Salom' };
@@ -21,7 +22,6 @@ export function AuthPage({ mode }) {
     // On the login page the choice is optional, so it can be taken back.
     setLearn(!isNew && learn === l ? null : l);
     setError(null);
-    document.documentElement.dataset.lang = l;
   };
 
   const submit = async (e) => {
@@ -43,6 +43,7 @@ export function AuthPage({ mode }) {
       <div className="auth-head">
         <Logo />
         <p>{t('tagline')}</p>
+        <Friends />
       </div>
       <form className="auth-form" onSubmit={submit}>
         <UiLanguage />
@@ -103,6 +104,7 @@ export function AuthPage({ mode }) {
           {isNew ? t('haveAccount') : t('noAccount')}{' '}
           <Link to={isNew ? '/login' : '/register'}>{isNew ? t('login') : t('register')}</Link>
         </p>
+        <Link to="/sources" className="fine">{t('sources')}</Link>
       </form>
     </main>
   );
