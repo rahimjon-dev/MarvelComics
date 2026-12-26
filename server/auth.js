@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { promisify } from 'node:util';
 
 const scrypt = promisify(crypto.scrypt);
+// The app's first name; changing it would sign everyone out.
 const COOKIE = 'sozdon_session';
 const DAYS = 60;
 

@@ -1,4 +1,4 @@
-# So‘zdon
+# Uchtil
 
 Bepul inglizcha–ruscha–o‘zbekcha lug‘at: login, so‘z saqlash va yodlash kartochkalari bilan.
 

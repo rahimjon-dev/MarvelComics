@@ -1,9 +1,9 @@
 {
-  "name": "sozdon",
+  "name": "uchtil",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "So‘zdon: English, Russian and Uzbek dictionary with accounts and flashcards",
+  "description": "Uchtil: English, Russian and Uzbek dictionary with accounts and flashcards",
   "scripts": {
     "dev": "concurrently -k -n api,web \"node --watch server/index.js\" \"vite\"",
     "build": "vite build",

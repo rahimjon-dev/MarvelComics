@@ -14,4 +14,4 @@ app.use(express.static(dist));
 app.get(/.*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
 
 const port = Number(process.env.PORT) || 4000;
-app.listen(port, () => console.log(`So‘zdon: http://localhost:${port}`));
+app.listen(port, () => console.log(`Uchtil: http://localhost:${port}`));

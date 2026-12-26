@@ -6,7 +6,7 @@ import { wordKey } from './dict.js';
 import { canSpeak, speak } from './speech.js';
 
 export function Logo({ small = false }) {
-  return <span className={small ? 'logo small' : 'logo'}>So‘zdon</span>;
+  return <span className={small ? 'logo small' : 'logo'}>Uchtil</span>;
 }
 
 /** Interface language: three short links. */
