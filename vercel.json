@@ -1,40 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install --prefix client --no-workspaces --include=dev --no-audit --no-fund && npm install --prefix server --no-workspaces --ignore-scripts --no-audit --no-fund && npm install --prefix bot --no-workspaces --omit=dev --ignore-scripts --no-audit --no-fund",
-  "buildCommand": "npm run build --prefix client && npm run prisma:generate --prefix server",
-  "outputDirectory": "client/dist",
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 300
-    }
-  },
+  "framework": "vite",
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/uploads/(.*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/((?!assets/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/((?!dict/|assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
-    {
-      "source": "/uploads/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        }
-      ]
-    }
+    { "source": "/dict/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
   ]
 }

@@ -1,5 +1,5 @@
-// Vercel Function entry: the whole Express API (and Telegram webhook).
-// vercel.json rewrites /api/* and /uploads/* here.
-import { createApp } from '../server/src/app.js';
+// Vercel function: every /api/* request goes to the Express app.
+import { createApp } from '../server/app.js';
+import { connect } from '../server/db.js';
 
-export default createApp();
+export default createApp({ db: connect() });

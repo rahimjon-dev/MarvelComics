@@ -1,0 +1,169 @@
+import express from 'express';
+import { z } from 'zod';
+import { checkNothing, checkPassword, endSession, hashPassword, sessionUser, startSession } from './auth.js';
+
+const lang = z.enum(['en', 'ru', 'uz']);
+const username = z.string().trim().regex(/^[A-Za-z0-9_.]{3,24}$/);
+const password = z.string().min(6).max(100);
+const registerInput = z.object({ username, password, learn: lang, ui: lang });
+const loginInput = z.object({ username: z.string().trim().max(100), password: z.string().max(100), learn: lang.optional(), ui: lang.optional() });
+const profileInput = z.object({ learn: lang.optional(), ui: lang.optional() });
+const text = z.string().trim().max(300);
+const wordInput = z.object({
+  lang,
+  word: text.min(1).max(80),
+  tr: z.object({ en: text.optional(), ru: text.optional(), uz: text.optional() }).refine((t) => Object.values(t).some(Boolean)),
+  own: z.boolean().default(false),
+  known: z.boolean().default(false),
+});
+const id = z.string().regex(/^\d{1,18}$/);
+
+const MAX_WORDS = 5000;
+// Days until a card returns, by how many times in a row it was known.
+export const INTERVALS = [0, 1, 3, 7, 16, 35, 90];
+const KNOWN_BOX = 5;
+
+class HttpError extends Error {
+  constructor(status, code) {
+    super(code);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export function createApp({ db }) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+  app.use(express.json({ limit: '20kb' }));
+
+  // Counted in the database: serverless instances do not share memory.
+  async function limit(key, max, minutes) {
+    await db.query("DELETE FROM attempts WHERE at < now() - interval '1 day'");
+    const [{ n }] = await db.query(
+      "SELECT count(*)::int AS n FROM attempts WHERE key = $1 AND at > now() - make_interval(mins => $2)",
+      [key, minutes],
+    );
+    if (n >= max) throw new HttpError(429, 'TOO_MANY');
+  }
+  const count = (key) => db.query('INSERT INTO attempts (key) VALUES ($1)', [key]);
+
+  const auth = async (req, _res, next) => {
+    req.user = await sessionUser(db, req);
+    if (!req.user) throw new HttpError(401, 'LOGIN_REQUIRED');
+    next();
+  };
+  const publicUser = ({ username: name, learn, ui }) => ({ username: name, learn, ui });
+
+  async function updateLanguages(userId, { learn = null, ui = null }) {
+    const [user] = await db.query(
+      'UPDATE users SET learn = coalesce($2, learn), ui = coalesce($3, ui) WHERE id = $1 RETURNING username, learn, ui',
+      [userId, learn, ui],
+    );
+    return publicUser(user);
+  }
+
+  app.get('/api/health', async (_req, res) => {
+    await db.query('SELECT 1');
+    res.json({ ok: true });
+  });
+
+  app.post('/api/register', async (req, res) => {
+    const input = registerInput.parse(req.body);
+    await limit(`register:${req.ip}`, 10, 60);
+    const [user] = await db.query(
+      'INSERT INTO users (username, password, learn, ui) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING RETURNING id, username, learn, ui',
+      [input.username, await hashPassword(input.password), input.learn, input.ui],
+    );
+    if (!user) throw new HttpError(409, 'USERNAME_TAKEN');
+    await count(`register:${req.ip}`);
+    await startSession(db, req, res, user.id);
+    res.status(201).json({ user: publicUser(user) });
+  });
+
+  app.post('/api/login', async (req, res) => {
+    const input = loginInput.parse(req.body);
+    const byName = `login:${input.username.toLowerCase()}:${req.ip}`;
+    await limit(byName, 8, 15);
+    await limit(`login:${req.ip}`, 40, 15);
+    const [user] = await db.query('SELECT id, password FROM users WHERE lower(username) = lower($1)', [input.username]);
+    const ok = user ? await checkPassword(input.password, user.password) : await checkNothing(input.password);
+    if (!ok) {
+      await count(byName);
+      await count(`login:${req.ip}`);
+      throw new HttpError(401, 'WRONG_LOGIN');
+    }
+    await db.query('DELETE FROM attempts WHERE key = $1', [byName]);
+    await startSession(db, req, res, user.id);
+    res.json({ user: await updateLanguages(user.id, input) });
+  });
+
+  app.post('/api/logout', async (req, res) => {
+    await endSession(db, req, res);
+    res.json({ ok: true });
+  });
+
+  app.get('/api/me', async (req, res) => {
+    const user = await sessionUser(db, req);
+    res.json({ user: user && publicUser(user) });
+  });
+
+  app.patch('/api/me', auth, async (req, res) => {
+    res.json({ user: await updateLanguages(req.user.id, profileInput.parse(req.body)) });
+  });
+
+  const WORD = 'id::text, lang, word, tr, own, box, due_at <= now() AS due';
+
+  app.get('/api/words', auth, async (req, res) => {
+    res.json({ words: await db.query(`SELECT ${WORD} FROM words WHERE user_id = $1 ORDER BY words.id DESC`, [req.user.id]) });
+  });
+
+  app.post('/api/words', auth, async (req, res) => {
+    const w = wordInput.parse(req.body);
+    delete w.tr[w.lang];
+    if (!Object.values(w.tr).some(Boolean)) throw new HttpError(400, 'BAD_INPUT');
+    const [{ n }] = await db.query('SELECT count(*)::int AS n FROM words WHERE user_id = $1', [req.user.id]);
+    if (n >= MAX_WORDS) throw new HttpError(400, 'TOO_MANY_WORDS');
+    const box = w.known ? KNOWN_BOX : 0;
+    const [word] = await db.query(
+      `INSERT INTO words (user_id, lang, word, tr, own, box, due_at)
+       VALUES ($1, $2, $3, $4, $5, $6, now() + make_interval(days => $7))
+       ON CONFLICT (user_id, lang, lower(word)) DO NOTHING RETURNING ${WORD}`,
+      [req.user.id, w.lang, w.word, w.tr, w.own, box, INTERVALS[box]],
+    );
+    if (!word) throw new HttpError(409, 'WORD_EXISTS');
+    res.status(201).json({ word });
+  });
+
+  app.delete('/api/words/:id', auth, async (req, res) => {
+    const rows = await db.query('DELETE FROM words WHERE id = $1 AND user_id = $2 RETURNING id', [id.parse(req.params.id), req.user.id]);
+    if (!rows.length) throw new HttpError(404, 'NOT_FOUND');
+    res.json({ ok: true });
+  });
+
+  app.post('/api/words/:id/review', auth, async (req, res) => {
+    const { known } = z.object({ known: z.boolean() }).parse(req.body);
+    const [word] = await db.query(
+      `UPDATE words SET box = v.box, due_at = now() + make_interval(days => ($4::int[])[v.box + 1])
+       FROM (SELECT CASE WHEN $3 THEN least(box + 1, $5) ELSE 0 END AS box FROM words WHERE id = $1 AND user_id = $2) v
+       WHERE id = $1 AND user_id = $2 RETURNING id::text, lang, word, tr, own, words.box, due_at <= now() AS due`,
+      [id.parse(req.params.id), req.user.id, known, INTERVALS, INTERVALS.length - 1],
+    );
+    if (!word) throw new HttpError(404, 'NOT_FOUND');
+    res.json({ word });
+  });
+
+  app.use('/api', () => {
+    throw new HttpError(404, 'NOT_FOUND');
+  });
+
+  // eslint-disable-next-line no-unused-vars
+  app.use((err, _req, res, _next) => {
+    if (err instanceof z.ZodError || err.type === 'entity.parse.failed') return res.status(400).json({ code: 'BAD_INPUT' });
+    if (err instanceof HttpError) return res.status(err.status).json({ code: err.code });
+    console.error('[api]', err.message);
+    res.status(500).json({ code: 'SERVER_ERROR' });
+  });
+
+  return app;
+}

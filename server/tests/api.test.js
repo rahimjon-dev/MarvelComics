@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import { createApp } from '../app.js';
+import { connect } from '../db.js';
+
+const db = connect(process.env.TEST_DATABASE_URL || '', { memory: true });
+const app = createApp({ db });
+let server, base;
+
+before(async () => {
+  server = app.listen(0);
+  base = `http://127.0.0.1:${server.address().port}/api`;
+});
+after(() => server.close());
+
+function client() {
+  let cookie = '';
+  return async (method, path, body) => {
+    const res = await fetch(base + path, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(cookie ? { cookie } : {}) },
+      body: body && JSON.stringify(body),
+    });
+    const set = res.headers.get('set-cookie');
+    if (set) cookie = set.split(';')[0];
+    return { status: res.status, set, ...(await res.json()) };
+  };
+}
+const ali = { username: 'Ali_1', password: 'maxfiy12', learn: 'en', ui: 'uz' };
+
+test('register signs in, stores the chosen languages and hides the password', async () => {
+  const c = client();
+  const r = await c('POST', '/register', ali);
+  assert.equal(r.status, 201);
+  assert.deepEqual(r.user, { username: 'Ali_1', learn: 'en', ui: 'uz' });
+  assert.match(r.set, /HttpOnly; SameSite=Lax/);
+  assert.equal((await c('GET', '/me')).user.username, 'Ali_1');
+  const [row] = await db.query('SELECT password FROM users');
+  assert.ok(!row.password.includes(ali.password));
+  assert.equal((await client()('POST', '/register', { ...ali, username: 'ali_1' })).code, 'USERNAME_TAKEN');
+  assert.equal((await client()('POST', '/register', { ...ali, username: 'b', password: '1' })).code, 'BAD_INPUT');
+});
+
+test('login: any letter case, optional new language, logout', async () => {
+  const c = client();
+  assert.equal((await c('POST', '/login', { username: 'ALI_1', password: ali.password })).user.learn, 'en');
+  assert.equal((await c('POST', '/login', { username: 'ali_1', password: ali.password, learn: 'ru' })).user.learn, 'ru');
+  assert.deepEqual((await c('PATCH', '/me', { ui: 'ru' })).user, { username: 'Ali_1', learn: 'ru', ui: 'ru' });
+  await c('POST', '/logout');
+  assert.equal((await c('GET', '/me')).user, null);
+  assert.equal((await c('GET', '/words')).code, 'LOGIN_REQUIRED');
+});
+
+test('wrong passwords are limited; unknown users get the same answer', async () => {
+  const c = client();
+  assert.equal((await c('POST', '/login', { username: 'nobody', password: 'x' })).code, 'WRONG_LOGIN');
+  for (let i = 0; i < 8; i++) assert.equal((await c('POST', '/login', { username: 'Ali_1', password: 'x' })).code, 'WRONG_LOGIN');
+  assert.equal((await c('POST', '/login', { username: 'Ali_1', password: ali.password })).status, 429);
+});
+
+test('words: save, own words, duplicates, review schedule, other users', async () => {
+  const c = client();
+  await c('POST', '/register', { ...ali, username: 'vali' });
+  const { word } = await c('POST', '/words', { lang: 'en', word: 'apple', tr: { uz: 'olma', ru: 'яблоко', en: 'apple' } });
+  assert.deepEqual([word.tr, word.due, word.box], [{ uz: 'olma', ru: 'яблоко' }, true, 0]);
+  assert.equal((await c('POST', '/words', { lang: 'en', word: 'Apple', tr: { uz: 'olma' } })).code, 'WORD_EXISTS');
+  assert.equal((await c('POST', '/words', { lang: 'uz', word: 'choyxona', tr: { ru: 'чайхана' }, own: true })).word.own, true);
+  assert.equal((await c('POST', '/words', { lang: 'en', word: 'x', tr: { en: 'x' } })).code, 'BAD_INPUT');
+  let r = await c('POST', `/words/${word.id}/review`, { known: true });
+  assert.deepEqual([r.word.box, r.word.due], [1, false]);
+  for (let i = 0; i < 9; i++) r = await c('POST', `/words/${word.id}/review`, { known: true });
+  assert.equal(r.word.box, 6);
+  r = await c('POST', `/words/${word.id}/review`, { known: false });
+  assert.deepEqual([r.word.box, r.word.due], [0, true]);
+
+  const other = client();
+  await other('POST', '/register', { ...ali, username: 'hasan' });
+  assert.deepEqual((await other('GET', '/words')).words, []);
+  assert.equal((await other('DELETE', `/words/${word.id}`)).status, 404);
+  assert.equal((await other('POST', `/words/${word.id}/review`, { known: true })).status, 404);
+  assert.equal((await c('DELETE', `/words/${word.id}`)).ok, true);
+  assert.equal((await c('GET', '/words')).words.length, 1);
+});
