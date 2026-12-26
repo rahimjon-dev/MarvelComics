@@ -1,0 +1,77 @@
+// The dictionary is a set of static files, one per language and first letter
+// (built by scripts/build-dict.py), so searching costs the server nothing.
+// Entry: [word, part of speech, first translation, second translation, accented form?]
+const OTHERS = { ru: ['en', 'uz'], en: ['ru', 'uz'], uz: ['en', 'ru'] };
+const cache = new Map();
+
+export const norm = (s) => s.trim().toLowerCase().replace(/ё/g, 'е').replace(/[‘’ʻʼ'`´-]/g, '').replace(/\s+/g, ' ');
+
+function load(path) {
+  if (!cache.has(path)) {
+    const p = fetch(`/dict/${path}.json`).then((r) => {
+      if (r.ok && r.headers.get('content-type')?.includes('json')) return r.json();
+      if (r.status === 404 || r.ok) return []; // no words start with this letter
+      throw new Error('NETWORK');
+    });
+    p.catch(() => cache.delete(path));
+    cache.set(path, p);
+  }
+  return cache.get(path);
+}
+
+function toEntry(lang, [word, pos, a, b, accent]) {
+  const [l1, l2] = OTHERS[lang];
+  return { lang, word, pos, accent, tr: { ...(a && { [l1]: a }), ...(b && { [l2]: b }) } };
+}
+
+export function searchLanguages(q, learn) {
+  if (/[а-яё]/i.test(q)) return ['ru'];
+  return learn === 'uz' ? ['uz', 'en'] : ['en', 'uz'];
+}
+
+// True if a and b differ by one letter added, removed, replaced or swapped.
+function near(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const rest = (s, n) => s.slice(i + n);
+  return (
+    rest(a, 1) === rest(b, 1) || rest(a, 1) === rest(b, 0) || rest(a, 0) === rest(b, 1) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && rest(a, 2) === rest(b, 2))
+  );
+}
+
+/** Exact match first, then words that start with the query, most frequent first. */
+export async function search(query, learn, limit = 60) {
+  const q = norm(query);
+  if (!q) return { results: [], similar: [], exact: false };
+  const langs = searchLanguages(q, learn);
+  const lists = await Promise.all(langs.map((l) => load(`${l}/${q.charCodeAt(0).toString(16)}`)));
+  const exact = [], prefix = [], similar = [];
+  lists.forEach((list, i) => {
+    let n = 0;
+    for (const row of list) {
+      const w = norm(row[0]);
+      if (w === q) exact.push(toEntry(langs[i], row));
+      else if (n < limit && w.startsWith(q)) {
+        n++;
+        prefix.push({ n, e: toEntry(langs[i], row) });
+      } else if (q.length > 3 && similar.length < 6 && near(w, q)) similar.push(toEntry(langs[i], row));
+    }
+  });
+  prefix.sort((a, b) => a.n - b.n); // interleave the two languages
+  return { results: [...exact, ...prefix.map((p) => p.e)].slice(0, limit), similar, exact: exact.length > 0 };
+}
+
+export const topWords = (lang) => load(`top-${lang}`).then((list) => list.map((row) => toEntry(lang, row)));
+export const stats = () => load('stats');
+export const wordKey = (lang, word) => `${lang}:${word.toLowerCase()}`;
+
+export function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}

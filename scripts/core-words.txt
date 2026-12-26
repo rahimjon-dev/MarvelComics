@@ -1,0 +1,316 @@
+# Hand-written core vocabulary: english = russian = uzbek. Order = learning order.
+[o]
+hello = привет = salom
+thank you = спасибо = rahmat
+yes = да = ha
+no = нет = yo‘q
+please = пожалуйста = iltimos
+goodbye = до свидания = xayr
+[n]
+person = человек = odam; inson
+friend = друг = do‘st
+family = семья = oila
+mother = мать = ona
+father = отец = ota
+brother = брат = aka; uka
+sister = сестра = opa; singil
+child = ребёнок = bola
+son = сын = o‘g‘il
+daughter = дочь = qiz
+man = мужчина = erkak
+woman = женщина = ayol
+house = дом = uy
+room = комната = xona
+door = дверь = eshik
+window = окно = deraza
+table = стол = stol
+chair = стул = stul
+bed = кровать = karavot
+kitchen = кухня = oshxona
+water = вода = suv
+bread = хлеб = non
+food = еда = ovqat; taom
+meat = мясо = go‘sht
+milk = молоко = sut
+tea = чай = choy
+coffee = кофе = qahva
+sugar = сахар = shakar
+salt = соль = tuz
+rice = рис = guruch
+egg = яйцо = tuxum
+apple = яблоко = olma
+fruit = фрукт = meva
+vegetable = овощ = sabzavot
+fish = рыба = baliq
+soup = суп = sho‘rva
+[v]
+be = быть = bo‘lmoq
+have = иметь = ega bo‘lmoq
+do = делать = qilmoq
+go = идти = bormoq
+come = приходить = kelmoq
+say = говорить; сказать = aytmoq
+speak = говорить = gapirmoq
+know = знать = bilmoq
+think = думать = o‘ylamoq
+want = хотеть = xohlamoq
+see = видеть = ko‘rmoq
+look = смотреть = qaramoq
+hear = слышать = eshitmoq
+listen = слушать = tinglamoq
+read = читать = o‘qimoq
+write = писать = yozmoq
+learn = учиться = o‘rganmoq
+understand = понимать = tushunmoq
+ask = спрашивать = so‘ramoq
+answer = отвечать = javob bermoq
+eat = есть; кушать = yemoq
+drink = пить = ichmoq
+sleep = спать = uxlamoq
+work = работать = ishlamoq
+play = играть = o‘ynamoq
+live = жить = yashamoq
+love = любить = sevmoq; yaxshi ko‘rmoq
+help = помогать = yordam bermoq
+give = давать = bermoq
+take = брать = olmoq
+buy = покупать = sotib olmoq
+sell = продавать = sotmoq
+open = открывать = ochmoq
+close = закрывать = yopmoq
+start = начинать = boshlamoq
+finish = заканчивать = tugatmoq
+wait = ждать = kutmoq
+walk = гулять; ходить = piyoda yurmoq; sayr qilmoq
+run = бежать; бегать = yugurmoq
+sit = сидеть = o‘tirmoq
+stand = стоять = turmoq
+find = находить; найти = topmoq
+lose = терять = yo‘qotmoq
+remember = помнить = eslamoq
+forget = забывать = unutmoq
+pay = платить = to‘lamoq
+call = звонить; звать = qo‘ng‘iroq qilmoq; chaqirmoq
+cook = готовить = ovqat pishirmoq
+wash = мыть = yuvmoq
+laugh = смеяться = kulmoq
+cry = плакать = yig‘lamoq
+sing = петь = kuylamoq
+dance = танцевать = raqsga tushmoq
+drive = водить = haydamoq
+travel = путешествовать = sayohat qilmoq
+bring = приносить = olib kelmoq
+send = отправлять = yubormoq
+show = показывать = ko‘rsatmoq
+change = менять = o‘zgartirmoq
+try = пробовать; пытаться = urinib ko‘rmoq
+[a]
+good = хороший = yaxshi
+bad = плохой = yomon
+big = большой = katta
+small = маленький = kichik
+new = новый = yangi
+old = старый = eski; keksa
+young = молодой = yosh
+beautiful = красивый = chiroyli; go‘zal
+hot = горячий; жаркий = issiq
+cold = холодный = sovuq
+warm = тёплый = iliq
+long = длинный = uzun
+short = короткий = qisqa
+high = высокий = baland
+low = низкий = past
+fast = быстрый = tez
+slow = медленный = sekin
+easy = лёгкий = oson
+difficult = трудный = qiyin
+cheap = дешёвый = arzon
+expensive = дорогой = qimmat
+happy = счастливый = baxtli
+sad = грустный = g‘amgin
+tired = усталый = charchagan
+hungry = голодный = och
+clean = чистый = toza
+dirty = грязный = kir; iflos
+strong = сильный = kuchli
+weak = слабый = kuchsiz
+smart = умный = aqlli
+kind = добрый = mehribon
+interesting = интересный = qiziqarli
+important = важный = muhim
+right = правильный; правый = to‘g‘ri; o‘ng
+wrong = неправильный = noto‘g‘ri
+left = левый = chap
+free = свободный; бесплатный = erkin; bepul
+full = полный = to‘la
+empty = пустой = bo‘sh
+red = красный = qizil
+blue = синий = ko‘k
+green = зелёный = yashil
+yellow = жёлтый = sariq
+white = белый = oq
+black = чёрный = qora
+sweet = сладкий = shirin
+sick = больной = kasal
+great = великий; отличный = buyuk; ajoyib
+[n]
+day = день = kun
+night = ночь = tun
+morning = утро = ertalab; tong
+evening = вечер = kechqurun; oqshom
+week = неделя = hafta
+month = месяц = oy
+year = год = yil
+hour = час = soat
+minute = минута = daqiqa
+time = время = vaqt
+spring = весна = bahor
+summer = лето = yoz
+autumn = осень = kuz
+winter = зима = qish
+sun = солнце = quyosh
+moon = луна = oy
+star = звезда = yulduz
+sky = небо = osmon
+rain = дождь = yomg‘ir
+snow = снег = qor
+wind = ветер = shamol
+weather = погода = ob-havo
+sea = море = dengiz
+river = река = daryo
+mountain = гора = tog‘
+tree = дерево = daraxt
+flower = цветок = gul
+earth = земля = yer
+fire = огонь = olov
+air = воздух = havo
+dog = собака = it
+cat = кошка = mushuk
+bird = птица = qush
+horse = лошадь = ot
+cow = корова = sigir
+animal = животное = hayvon
+city = город = shahar
+village = деревня = qishloq
+country = страна = mamlakat
+street = улица = ko‘cha
+road = дорога = yo‘l
+school = школа = maktab
+university = университет = universitet
+teacher = учитель = o‘qituvchi
+student = студент = talaba
+lesson = урок = dars
+book = книга = kitob
+notebook = тетрадь = daftar
+pen = ручка = ruchka
+language = язык = til
+word = слово = so‘z
+question = вопрос = savol
+letter = письмо; буква = xat; harf
+paper = бумага = qog‘oz
+picture = картина = rasm
+shop = магазин = do‘kon
+market = рынок = bozor
+money = деньги = pul
+price = цена = narx
+doctor = врач = shifokor
+hospital = больница = kasalxona
+medicine = лекарство = dori
+car = машина = mashina
+bus = автобус = avtobus
+train = поезд = poyezd
+airplane = самолёт = samolyot
+ticket = билет = chipta
+job = работа = ish
+office = офис = ofis
+phone = телефон = telefon
+computer = компьютер = kompyuter
+name = имя = ism
+head = голова = bosh
+face = лицо = yuz
+eye = глаз = ko‘z
+ear = ухо = quloq
+nose = нос = burun
+mouth = рот = og‘iz
+tooth = зуб = tish
+hair = волосы = soch
+hand = рука = qo‘l
+leg = нога = oyoq
+heart = сердце = yurak
+body = тело = tana
+health = здоровье = sog‘liq
+clothes = одежда = kiyim
+shirt = рубашка = ko‘ylak
+shoes = обувь = poyabzal
+hat = шапка = shapka
+bag = сумка = sumka
+key = ключ = kalit
+clock = часы = soat
+music = музыка = musiqa
+song = песня = qo‘shiq
+film = фильм = film
+game = игра = o‘yin
+sport = спорт = sport
+holiday = праздник = bayram
+birthday = день рождения = tug‘ilgan kun
+gift = подарок = sovg‘a
+guest = гость = mehmon
+neighbor = сосед = qo‘shni
+life = жизнь = hayot
+world = мир = dunyo
+peace = мир = tinchlik
+freedom = свобода = ozodlik; erkinlik
+happiness = счастье = baxt
+dream = мечта = orzu
+truth = правда = haqiqat
+help = помощь = yordam
+story = история; рассказ = hikoya
+news = новость = yangilik
+problem = проблема = muammo
+beginning = начало = boshlanish
+end = конец = oxir
+place = место = joy
+thing = вещь = narsa
+number = число; номер = son; raqam
+color = цвет = rang
+[o]
+today = сегодня = bugun
+tomorrow = завтра = ertaga
+yesterday = вчера = kecha
+now = сейчас = hozir
+always = всегда = har doim
+never = никогда = hech qachon
+often = часто = tez-tez
+sometimes = иногда = ba’zan
+here = здесь = bu yerda
+there = там = u yerda
+very = очень = juda
+many = много = ko‘p
+few = мало = kam; oz
+who = кто = kim
+what = что = nima
+where = где = qayerda
+when = когда = qachon
+why = почему = nega
+how = как = qanday
+and = и = va
+or = или = yoki
+but = но = lekin
+with = с = bilan
+without = без = -siz
+one = один = bir
+two = два = ikki
+three = три = uch
+four = четыре = to‘rt
+five = пять = besh
+six = шесть = olti
+seven = семь = yetti
+eight = восемь = sakkiz
+nine = девять = to‘qqiz
+ten = десять = o‘n
+hundred = сто = yuz
+thousand = тысяча = ming
+that = тот; что = o‘sha; ki
+this = этот = bu; shu
+god = бог = Xudo
+like = нравиться; как = yoqtirmoq; kabi

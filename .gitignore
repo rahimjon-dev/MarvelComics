@@ -1,20 +1,8 @@
 node_modules
 dist
-build
 .env
-.env.local
-client/.env
-client/.env.local
-server/uploads/*
-!server/uploads/.gitkeep
-*.log
-.DS_Store
-coverage
-
-# local dev runtime (portable Postgres, tunnel binary, logs)
-.local/
-# schema copy made by `npm run prisma:generate --prefix server`
-server/prisma/
-
+.env.*
+!.env.example
 .vercel
-.env*
+.data
+*.log
