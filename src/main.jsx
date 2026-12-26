@@ -1,5 +1,5 @@
-import '@fontsource-variable/golos-text';
-import '@fontsource-variable/unbounded';
+import '@fontsource-variable/nunito';
+import '@fontsource/lobster/latin-400.css';
 import './styles.css';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';

@@ -78,11 +78,11 @@ export function WordsPage() {
 
   return (
     <>
-      <h1>{t('tabWords')}</h1>
+      <h1>{t('favourites')}</h1>
       <AddWord />
       {!words && <p className="muted">{t('loading')}</p>}
       {words?.length === 0 && (
-        <div className="empty">
+        <div className="panel empty">
           <h2>{t('myEmpty')}</h2>
           <p>{t('myEmptyText')}</p>
         </div>

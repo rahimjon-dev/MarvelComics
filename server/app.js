@@ -16,6 +16,7 @@ const wordInput = z.object({
   own: z.boolean().default(false),
   known: z.boolean().default(false),
 });
+const quizInput = z.object({ lang, level: z.enum(['a1', 'a2', 'b1', 'b2', 'c1', 'c2']), score: z.number().int().min(0).max(10) });
 const id = z.string().regex(/^\d{1,18}$/);
 
 const MAX_WORDS = 5000;
@@ -151,6 +152,23 @@ export function createApp({ db }) {
     );
     if (!word) throw new HttpError(404, 'NOT_FOUND');
     res.json({ word });
+  });
+
+  const quizResults = (userId) => db.query('SELECT lang, level, best FROM quiz_results WHERE user_id = $1', [userId]);
+
+  app.get('/api/quiz', auth, async (req, res) => {
+    res.json({ results: await quizResults(req.user.id) });
+  });
+
+  // Keeps the best score for each language and level.
+  app.post('/api/quiz', auth, async (req, res) => {
+    const { lang: l, level, score } = quizInput.parse(req.body);
+    await db.query(
+      `INSERT INTO quiz_results (user_id, lang, level, best) VALUES ($1, $2, $3, $4)
+       ON CONFLICT (user_id, lang, level) DO UPDATE SET best = greatest(quiz_results.best, excluded.best)`,
+      [req.user.id, l, level, score],
+    );
+    res.json({ results: await quizResults(req.user.id) });
   });
 
   app.use('/api', () => {

@@ -1,10 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { LANGS, makeT } from './i18n.js';
-import { wordKey } from './dict.js';
+import { LEVELS, wordKey } from './dict.js';
 import { onVoices } from './speech.js';
 
 const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
+
+function firstLevel() {
+  try {
+    const saved = localStorage.getItem('level');
+    if (LEVELS.includes(saved)) return saved;
+  } catch { /* storage is blocked */ }
+  return 'a1';
+}
 
 function firstUi() {
   try {
@@ -19,6 +27,8 @@ export function AppProvider({ children }) {
   const [user, setUser] = useState(undefined); // undefined: not known yet
   const [ui, setUiState] = useState(firstUi);
   const [words, setWords] = useState(null);
+  const [level, setLevelState] = useState(firstLevel);
+  const [results, setResults] = useState([]); // best quiz scores
   const [failed, setFailed] = useState(false);
   const [toast, setToast] = useState(null);
   const [, setVoices] = useState(0);
@@ -61,6 +71,13 @@ export function AppProvider({ children }) {
     } catch { /* storage is blocked */ }
   }, []);
 
+  const setLevel = useCallback((value) => {
+    setLevelState(value);
+    try {
+      localStorage.setItem('level', value);
+    } catch { /* storage is blocked */ }
+  }, []);
+
   const enter = useCallback(
     (next) => {
       setUser(next);
@@ -98,8 +115,11 @@ export function AppProvider({ children }) {
   }, [request]);
   useEffect(() => {
     setWords(null);
-    if (username) loadWords();
-  }, [username, loadWords]);
+    setResults([]);
+    if (!username) return;
+    loadWords();
+    request('GET', '/quiz').then((r) => setResults(r.results)).catch(() => {}); // only decoration
+  }, [username, loadWords, request]);
 
   const setLanguages = useCallback(
     async (patch) => {
@@ -142,6 +162,7 @@ export function AppProvider({ children }) {
     },
     [request],
   );
+  const saveScore = useCallback(async (score) => setResults((await request('POST', '/quiz', score)).results), [request]);
   const logout = useCallback(async () => {
     try {
       await request('POST', '/logout');
@@ -152,7 +173,7 @@ export function AppProvider({ children }) {
   }, [request, fail]);
 
   const value = {
-    user, ui, t, words, saved, failed, start, request, enter, setUi, setLanguages, addWord, removeWord, reviewWord, logout, notify, fail, errorText,
+    level, setLevel, results, saveScore, user, ui, t, words, saved, failed, start, request, enter, setUi, setLanguages, addWord, removeWord, reviewWord, logout, notify, fail, errorText,
   };
   return (
     <Ctx.Provider value={value}>

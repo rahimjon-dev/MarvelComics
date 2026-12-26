@@ -81,3 +81,14 @@ test('words: save, own words, duplicates, review schedule, other users', async (
   assert.equal((await c('DELETE', `/words/${word.id}`)).ok, true);
   assert.equal((await c('GET', '/words')).words.length, 1);
 });
+
+test('quiz keeps the best score per language and level', async () => {
+  const c = client();
+  await c('POST', '/register', { ...ali, username: 'quizchi' });
+  await c('POST', '/quiz', { lang: 'en', level: 'a1', score: 7 });
+  await c('POST', '/quiz', { lang: 'en', level: 'a1', score: 4 });
+  const { results } = await c('POST', '/quiz', { lang: 'ru', level: 'b2', score: 10 });
+  assert.deepEqual(results.sort((a, b) => a.best - b.best), [{ lang: 'en', level: 'a1', best: 7 }, { lang: 'ru', level: 'b2', best: 10 }]);
+  assert.equal((await c('POST', '/quiz', { lang: 'en', level: 'a1', score: 11 })).code, 'BAD_INPUT');
+  assert.equal((await client()('GET', '/quiz')).code, 'LOGIN_REQUIRED');
+});

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useApp } from '../app-context.jsx';
-import { shuffle, topWords, wordKey } from '../dict.js';
-import { Speak, Translations } from '../ui.jsx';
+import { levelWords, shuffle, wordKey } from '../dict.js';
+import { LevelPicker, Speak, Translations } from '../ui.jsx';
 
 const NEW_COUNT = 10;
 const REVIEW_COUNT = 20;
 
 export function LearnPage() {
-  const { t, user, words, saved, addWord, reviewWord, fail } = useApp();
+  const { t, user, level, words, saved, addWord, reviewWord, fail } = useApp();
   const [deck, setDeck] = useState(null); // { kind: 'review' | 'new', cards, i, open, yes }
   const [busy, setBusy] = useState(false);
   const due = (words || []).filter((w) => w.due && w.lang === user.learn);
@@ -15,7 +15,7 @@ export function LearnPage() {
   const startReview = () => setDeck({ kind: 'review', cards: shuffle(due).slice(0, REVIEW_COUNT), i: 0, open: false, yes: 0 });
   const startNew = async () => {
     try {
-      const list = await topWords(user.learn);
+      const list = await levelWords(user.learn, level);
       const cards = list.filter((e) => !saved.has(wordKey(e.lang, e.word))).slice(0, NEW_COUNT);
       setDeck({ kind: 'new', cards, i: 0, open: false, yes: 0 });
     } catch {
@@ -52,6 +52,7 @@ export function LearnPage() {
         <section className="panel">
           <h2>{t('newTitle')}</h2>
           <p>{t('newText')}</p>
+          <LevelPicker />
           <button type="button" className={due.length ? 'btn quiet wide' : 'btn wide'} disabled={!words} onClick={startNew}>{t('start')}</button>
         </section>
       </>

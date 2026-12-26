@@ -31,6 +31,11 @@ CREATE TABLE IF NOT EXISTS words (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS words_unique ON words (user_id, lang, lower(word));
+CREATE TABLE IF NOT EXISTS quiz_results (
+  user_id bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lang text NOT NULL, level text NOT NULL, best int NOT NULL,
+  PRIMARY KEY (user_id, lang, level)
+);
 CREATE TABLE IF NOT EXISTS attempts (key text NOT NULL, at timestamptz NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS attempts_key ON attempts (key, at);
 COMMIT;`;

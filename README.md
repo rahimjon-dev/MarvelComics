@@ -5,6 +5,7 @@ Bepul inglizcha–ruscha–o‘zbekcha lug‘at: login, so‘z saqlash va yodlas
 - Ro‘yxatdan o‘tishda o‘rganadigan til tanlanadi. Uni kirishda ham, ichkarida ham almashtirsa bo‘ladi.
 - Bazada 83 ming inglizcha, 45 ming ruscha va 61 ming o‘zbekcha so‘z bor.
 - Lug‘atda yo‘q so‘z MyMemory orqali tarjima qilinadi yoki qo‘lda qo‘shiladi.
+- So‘zlar A1–C2 darajalarga bo‘lingan. Har daraja bo‘yicha ro‘yxat, yodlash va quiz (“Tarjimani top”, “Harfni top”) bor.
 - Ilova tili: o‘zbekcha, ruscha, inglizcha.
 
 ## Kompyuterda ishga tushirish
@@ -47,4 +48,5 @@ Testlar: `npm test`
 
 - [OpenRussian](https://github.com/Badestrand/russian-dictionary), CC BY-SA 4.0
 - [German–Uzbek Dictionary (DeutschUz)](https://github.com/DavronJamoliddinov/german-uzbek-dictionary), CC BY-SA 4.0. Undagi o‘zbekcha tarjimalar AI yordamida tayyorlangan
+- [CEFR-J Wordlist 1.5](https://github.com/openlanguageprofiles/olp-en-cefrj) (Yukio Tono, Tokyo University of Foreign Studies) va Octanove Vocabulary Profile (CC BY-SA 4.0): inglizcha so‘zlarning A1–C2 darajalari. Ruscha va o‘zbekcha so‘zlar darajasi shulardan taxminan olingan
 - [Wiktionary](https://github.com/Vuizur/Wiktionary-Dictionaries), CC BY-SA 3.0

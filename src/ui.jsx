@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Bookmark, BookmarkCheck, Volume2 } from 'lucide-react';
+import { Heart, Volume2 } from 'lucide-react';
 import { useApp } from './app-context.jsx';
 import { LANG_NAMES, LANGS } from './i18n.js';
-import { wordKey } from './dict.js';
+import { LEVELS, wordKey } from './dict.js';
 import { canSpeak, speak } from './speech.js';
 
-export function Logo({ small = false }) {
-  return <span className={small ? 'logo small' : 'logo'}>Uchtil</span>;
+export function Logo() {
+  return <span className="logo">Uchtil</span>;
 }
 
 /** Interface language: three short links. */
@@ -70,7 +70,8 @@ export function Translations({ tr }) {
   );
 }
 
-export function Entry({ entry, children }) {
+/** The heart: saves a word or takes it out of the list. */
+export function Save({ entry }) {
   const { saved, words, addWord, removeWord, fail, t } = useApp();
   const [busy, setBusy] = useState(false);
   const mine = saved.get(wordKey(entry.lang, entry.word));
@@ -87,6 +88,22 @@ export function Entry({ entry, children }) {
   };
 
   return (
+    <button
+      type="button"
+      className="icon-btn save"
+      aria-pressed={Boolean(mine)}
+      aria-label={`${mine ? t('saved') : t('save')}: ${entry.word}`}
+      disabled={busy || !words}
+      onClick={toggle}
+    >
+      <Heart size={20} fill={mine ? 'currentColor' : 'none'} aria-hidden />
+    </button>
+  );
+}
+
+export function Entry({ entry, children }) {
+  const { t } = useApp();
+  return (
     <li className="entry" data-lang={entry.lang}>
       <div className="entry-head">
         <h3 lang={entry.lang}>{entry.accent || entry.word}</h3>
@@ -94,16 +111,7 @@ export function Entry({ entry, children }) {
         {children}
         <span className="grow" />
         <Speak text={entry.word} lang={entry.lang} />
-        <button
-          type="button"
-          className="icon-btn save"
-          aria-pressed={Boolean(mine)}
-          aria-label={`${mine ? t('saved') : t('save')}: ${entry.word}`}
-          disabled={busy || !words}
-          onClick={toggle}
-        >
-          {mine ? <BookmarkCheck size={20} aria-hidden /> : <Bookmark size={20} aria-hidden />}
-        </button>
+        <Save entry={entry} />
       </div>
       <Translations tr={entry.tr} />
     </li>
@@ -120,5 +128,24 @@ export function LangSelect({ label, value, onChange, options = LANGS }) {
         ))}
       </select>
     </label>
+  );
+}
+
+/** A1–C2, with the best quiz score of each level under it. */
+export function LevelPicker({ scores = false }) {
+  const { t, user, level, setLevel, results } = useApp();
+  return (
+    <div className="levels" role="group" aria-label={t('chooseLevel')}>
+      {LEVELS.map((l) => {
+        const best = results.find((r) => r.lang === user.learn && r.level === l)?.best;
+        return (
+          <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(l)}>
+            <b>{l.toUpperCase()}</b>
+            <span>{t(`levelNames.${l}`)}</span>
+            {scores && best !== undefined && <small>{t('best', { n: best })}</small>}
+          </button>
+        );
+      })}
+    </div>
   );
 }

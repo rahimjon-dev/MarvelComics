@@ -14,8 +14,8 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@fontsource-variable/golos-text": "^6.0.0",
-    "@fontsource-variable/unbounded": "^6.0.0",
+    "@fontsource-variable/nunito": "^6.0.0",
+    "@fontsource/lobster": "^6.0.0",
     "express": "^5.3.0",
     "lucide-react": "^1.96.0",
     "pg": "^8.23.1",
