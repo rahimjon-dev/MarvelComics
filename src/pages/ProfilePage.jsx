@@ -1,6 +1,7 @@
 import { LogOut } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANGS } from '../i18n.js';
+import { InstallCard } from '../install.jsx';
 import { UiLanguage } from '../ui.jsx';
 
 export function ProfilePage() {
@@ -19,6 +20,7 @@ export function ProfilePage() {
           <div><dd>{words.filter((w) => w.due).length}</dd><dt>{t('statDue')}</dt></div>
         </dl>
       )}
+      <InstallCard />
       <section className="panel">
         <h2>{t('learnQuestion')}</h2>
         <div className="choices">

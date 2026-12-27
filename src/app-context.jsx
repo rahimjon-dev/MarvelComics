@@ -23,6 +23,22 @@ function firstUi() {
   return nav === 'ru' ? 'ru' : nav === 'en' ? 'en' : 'uz';
 }
 
+// The last known account data, so the installed app opens without a connection.
+function readSaved() {
+  try {
+    return JSON.parse(localStorage.getItem('saved')) || null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSaved(value) {
+  try {
+    if (value) localStorage.setItem('saved', JSON.stringify(value));
+    else localStorage.removeItem('saved');
+  } catch { /* storage is blocked or full */ }
+}
+
 export function AppProvider({ children }) {
   const [user, setUser] = useState(undefined); // undefined: not known yet
   const [ui, setUiState] = useState(firstUi);
@@ -92,8 +108,10 @@ export function AppProvider({ children }) {
       const { user: me } = await request('GET', '/me');
       if (me) enter(me);
       else setUser(null);
-    } catch {
-      setFailed(true);
+    } catch (err) {
+      const last = err.code === 'NETWORK' && readSaved();
+      if (last) enter(last.user);
+      else setFailed(true);
     }
   }, [request, enter]);
 
@@ -108,7 +126,12 @@ export function AppProvider({ children }) {
     try {
       setWords((await request('GET', '/words')).words);
     } catch (err) {
-      fail(err);
+      const last = err.code === 'NETWORK' && readSaved();
+      if (last?.words) {
+        setWords(last.words);
+        setResults(last.results);
+        notify(t('offline'));
+      } else fail(err);
     }
     // `fail` changes with the interface language; that must not reload the words.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -120,6 +143,11 @@ export function AppProvider({ children }) {
     loadWords();
     request('GET', '/quiz').then((r) => setResults(r.results)).catch(() => {}); // only decoration
   }, [username, loadWords, request]);
+
+  useEffect(() => {
+    if (user === null) writeSaved(null); // signed out: leave nothing on the device
+    else if (user && words) writeSaved({ user, words, results });
+  }, [user, words, results]);
 
   const setLanguages = useCallback(
     async (patch) => {

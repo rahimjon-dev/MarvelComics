@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Copy, Gamepad2, Globe, GraduationCap, Heart, Layers, Search, Share2, X } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANG_NAMES, LANGS } from '../i18n.js';
+import { InstallCard } from '../install.jsx';
 import { search, searchLanguages, wordOfDay } from '../dict.js';
 import { translateOnline } from '../translate.js';
 import { AddWord } from './WordsPage.jsx';
@@ -75,6 +76,7 @@ export function SearchPage() {
 
       {!q.trim() && (
         <>
+          <InstallCard closable />
           <WordOfDay key={user.learn} />
           <nav className="tiles" aria-label={t('home')}>
             <Tile to="/quiz" icon={Gamepad2} title={t('quiz')} text={t('tileQuiz')} />

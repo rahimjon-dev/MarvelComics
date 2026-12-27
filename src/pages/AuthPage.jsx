@@ -4,6 +4,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANGS } from '../i18n.js';
 import { Friends } from '../Illustration.jsx';
+import { InstallCard } from '../install.jsx';
 import { Logo, UiLanguage } from '../ui.jsx';
 
 const HELLO = { en: 'Hello', ru: 'Привет', uz: 'Salom' };
@@ -44,6 +45,7 @@ export function AuthPage({ mode }) {
         <Logo />
         <p>{t('tagline')}</p>
         <Friends />
+        <InstallCard />
       </div>
       <form className="auth-form" onSubmit={submit}>
         <UiLanguage />

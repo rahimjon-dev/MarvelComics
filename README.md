@@ -6,6 +6,7 @@ Bepul inglizcha–ruscha–o‘zbekcha lug‘at: login, so‘z saqlash va yodlas
 - Bazada 83 ming inglizcha, 45 ming ruscha va 61 ming o‘zbekcha so‘z bor.
 - Lug‘atda yo‘q so‘z MyMemory orqali tarjima qilinadi yoki qo‘lda qo‘shiladi.
 - So‘zlar A1–C2 darajalarga bo‘lingan. Har daraja bo‘yicha ro‘yxat, yodlash va quiz (“Tarjimani top”, “Harfni top”) bor.
+- Telefonga ilova qilib o‘rnatiladi (PWA) va internetsiz ham ochiladi.
 - Ilova tili: o‘zbekcha, ruscha, inglizcha.
 
 ## Kompyuterda ishga tushirish
