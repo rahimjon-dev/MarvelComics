@@ -2,6 +2,9 @@ export const LANGS = ['en', 'ru', 'uz'];
 export const LANG_NAMES = { en: 'English', ru: 'Русский', uz: 'O‘zbekcha' };
 
 const uz = {
+  installTitle: 'Uchtil’ni telefonga o‘rnating', installText: 'Belgisi ekranda turadi, internetsiz ham ochiladi.', install: 'Ilovani o‘rnatish', close: 'Yopish', offline: 'Internet yo‘q. Saqlangan ma’lumot ko‘rsatilmoqda.',
+  installApple: 'Shu sahifani Safari’da oching | «Ulashish» belgisini bosing (kvadrat va yuqoriga strelka) | «На экран “Домой”» yoki «Add to Home Screen» ni tanlang | «Добавить» yoki «Add» ni bosing',
+  installAndroid: 'Shu sahifani Chrome’da oching | O‘ng tepadagi ⋮ menyuni bosing | «Установить приложение», «Добавить на главный экран» yoki «Install app» ni tanlang | «Установить» yoki «Install» ni bosing',
   home: 'Bosh sahifa', levels: 'Darajalar', quiz: 'Quiz', favourites: 'So‘zlarim', wordOfDay: 'Kun so‘zi', copy: 'Nusxa olish', share: 'Ulashish', copied: 'Nusxa olindi',
   tileQuiz: 'Bilimingizni sinang', tileLearn: 'Kartochka bilan', tileLevels: 'A1 dan C2 gacha', tileWords: 'Saqlangan so‘zlar',
   chooseLevel: 'Darajani tanlang', levelNames: { a1: 'Boshlang‘ich', a2: 'Sodda', b1: 'O‘rta', b2: 'O‘rtadan yuqori', c1: 'Yuqori', c2: 'Mukammal' },
@@ -41,6 +44,9 @@ const uz = {
 };
 
 const ru = {
+  installTitle: 'Установите Uchtil на телефон', installText: 'Значок на экране, открывается и без интернета.', install: 'Установить приложение', close: 'Закрыть', offline: 'Нет интернета. Показаны сохранённые данные.',
+  installApple: 'Откройте эту страницу в Safari | Нажмите «Поделиться» (квадрат со стрелкой вверх) | Выберите «На экран “Домой”» | Нажмите «Добавить»',
+  installAndroid: 'Откройте эту страницу в Chrome | Нажмите меню ⋮ справа вверху | Выберите «Установить приложение» или «Добавить на главный экран» | Нажмите «Установить»',
   home: 'Главная', levels: 'Уровни', quiz: 'Квиз', favourites: 'Мои слова', wordOfDay: 'Слово дня', copy: 'Копировать', share: 'Поделиться', copied: 'Скопировано',
   tileQuiz: 'Проверьте себя', tileLearn: 'По карточкам', tileLevels: 'От A1 до C2', tileWords: 'Сохранённые слова',
   chooseLevel: 'Выберите уровень', levelNames: { a1: 'Начальный', a2: 'Элементарный', b1: 'Средний', b2: 'Выше среднего', c1: 'Продвинутый', c2: 'Свободный' },
@@ -80,6 +86,9 @@ const ru = {
 };
 
 const en = {
+  installTitle: 'Install Uchtil on your phone', installText: 'An icon on your screen, and it opens offline too.', install: 'Install the app', close: 'Close', offline: 'You are offline. Showing saved data.',
+  installApple: 'Open this page in Safari | Tap Share (a square with an arrow up) | Choose “Add to Home Screen” | Tap “Add”',
+  installAndroid: 'Open this page in Chrome | Tap the ⋮ menu at the top right | Choose “Install app” or “Add to Home screen” | Tap “Install”',
   home: 'Home', levels: 'Levels', quiz: 'Quiz', favourites: 'My words', wordOfDay: 'Word of the day', copy: 'Copy', share: 'Share', copied: 'Copied',
   tileQuiz: 'Test yourself', tileLearn: 'With flashcards', tileLevels: 'From A1 to C2', tileWords: 'Saved words',
   chooseLevel: 'Choose a level', levelNames: { a1: 'Beginner', a2: 'Elementary', b1: 'Intermediate', b2: 'Upper intermediate', c1: 'Advanced', c2: 'Proficient' },
