@@ -54,7 +54,8 @@ export function AppProvider({ children }) {
   const request = useCallback(async (method, path, body) => {
     let res, data;
     try {
-      res = await fetch(`/api${path}`, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+      const signal = method === 'GET' ? AbortSignal.timeout?.(15000) : undefined;
+      res = await fetch(`/api${path}`, { method, signal, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
       data = await res.json();
     } catch {
       throw Object.assign(new Error(), { code: res ? 'OTHER' : 'NETWORK' });
@@ -109,7 +110,8 @@ export function AppProvider({ children }) {
       if (me) enter(me);
       else setUser(null);
     } catch (err) {
-      const last = err.code === 'NETWORK' && readSaved();
+      // No connection, or the server is down: go on with what this device has.
+      const last = readSaved();
       if (last) enter(last.user);
       else setFailed(true);
     }
@@ -126,11 +128,11 @@ export function AppProvider({ children }) {
     try {
       setWords((await request('GET', '/words')).words);
     } catch (err) {
-      const last = err.code === 'NETWORK' && readSaved();
+      const last = err.code !== 'LOGIN_REQUIRED' && readSaved();
       if (last?.words) {
         setWords(last.words);
         setResults(last.results);
-        notify(t('offline'));
+        notify(t(err.code === 'NETWORK' ? 'offline' : 'serverDown'));
       } else fail(err);
     }
     // `fail` changes with the interface language; that must not reload the words.

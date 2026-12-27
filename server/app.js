@@ -1,6 +1,6 @@
 import express from 'express';
 import { z } from 'zod';
-import { checkNothing, checkPassword, endSession, hashPassword, sessionUser, startSession } from './auth.js';
+import { checkNothing, checkPassword, endSession, hashPassword, renewSession, sessionUser, startSession } from './auth.js';
 
 const lang = z.enum(['en', 'ru', 'uz']);
 const username = z.string().trim().regex(/^[A-Za-z0-9_.]{3,24}$/);
@@ -71,7 +71,8 @@ export function createApp({ db }) {
 
   app.post('/api/register', async (req, res) => {
     const input = registerInput.parse(req.body);
-    await limit(`register:${req.ip}`, 10, 60);
+    // A school or a mobile network shares one address, so this must fit a whole group.
+    await limit(`register:${req.ip}`, 200, 60);
     const [user] = await db.query(
       'INSERT INTO users (username, password, learn, ui) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING RETURNING id, username, learn, ui',
       [input.username, await hashPassword(input.password), input.learn, input.ui],
@@ -86,7 +87,7 @@ export function createApp({ db }) {
     const input = loginInput.parse(req.body);
     const byName = `login:${input.username.toLowerCase()}:${req.ip}`;
     await limit(byName, 8, 15);
-    await limit(`login:${req.ip}`, 40, 15);
+    await limit(`login:${req.ip}`, 200, 15);
     const [user] = await db.query('SELECT id, password FROM users WHERE lower(username) = lower($1)', [input.username]);
     const ok = user ? await checkPassword(input.password, user.password) : await checkNothing(input.password);
     if (!ok) {
@@ -106,6 +107,7 @@ export function createApp({ db }) {
 
   app.get('/api/me', async (req, res) => {
     const user = await sessionUser(db, req);
+    if (user?.renew) await renewSession(db, req, res);
     res.json({ user: user && publicUser(user) });
   });
 

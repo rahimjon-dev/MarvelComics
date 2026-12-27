@@ -92,3 +92,13 @@ test('quiz keeps the best score per language and level', async () => {
   assert.equal((await c('POST', '/quiz', { lang: 'en', level: 'a1', score: 11 })).code, 'BAD_INPUT');
   assert.equal((await client()('GET', '/quiz')).code, 'LOGIN_REQUIRED');
 });
+
+test('a session in use is renewed, and a group behind one address can sign up', async () => {
+  const c = client();
+  assert.equal((await c('POST', '/register', { ...ali, username: 'guruh_0' })).status, 201);
+  assert.equal((await c('GET', '/me')).set, null);
+  await db.query("UPDATE sessions SET expires_at = now() + interval '20 days'");
+  assert.match((await c('GET', '/me')).set, /Max-Age=15552000/);
+  assert.equal((await c('GET', '/me')).set, null);
+  for (let i = 1; i <= 30; i++) assert.equal((await client()('POST', '/register', { ...ali, username: `guruh_${i}` })).status, 201);
+});

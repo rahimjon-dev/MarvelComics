@@ -4,7 +4,7 @@ import { promisify } from 'node:util';
 const scrypt = promisify(crypto.scrypt);
 // The app's first name; changing it would sign everyone out.
 const COOKIE = 'sozdon_session';
-const DAYS = 60;
+const DAYS = 180;
 
 export async function hashPassword(password) {
   const salt = crypto.randomBytes(16);
@@ -39,6 +39,13 @@ export async function startSession(db, req, res, userId) {
   res.set('Set-Cookie', cookie(req, token, DAYS * 86400));
 }
 
+/** Starts the period again, so people who keep using the app are never signed out. */
+export async function renewSession(db, req, res) {
+  const token = readToken(req);
+  await db.query(`UPDATE sessions SET expires_at = now() + interval '${DAYS} days' WHERE token_hash = $1`, [sha256(token)]);
+  res.set('Set-Cookie', cookie(req, token, DAYS * 86400));
+}
+
 export async function endSession(db, req, res) {
   const token = readToken(req);
   if (token) await db.query('DELETE FROM sessions WHERE token_hash = $1', [sha256(token)]);
@@ -49,7 +56,8 @@ export async function sessionUser(db, req) {
   const token = readToken(req);
   if (!token) return null;
   const [user] = await db.query(
-    'SELECT u.id, u.username, u.learn, u.ui FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires_at > now()',
+    `SELECT u.id, u.username, u.learn, u.ui, s.expires_at < now() + interval '${DAYS - 7} days' AS renew
+     FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = $1 AND s.expires_at > now()`,
     [sha256(token)],
   );
   return user || null;
