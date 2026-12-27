@@ -47,7 +47,7 @@ export function connect(url = process.env.DATABASE_URL, { memory = false } = {})
     if (url) {
       const { default: pg } = await import('pg');
       const local = /@(localhost|127\.0\.0\.1)|sslmode=|host=\//.test(url);
-      const pool = new pg.Pool({ connectionString: url, max: 3, ...(local ? {} : { ssl: true }) });
+      const pool = new pg.Pool({ connectionString: url, max: 3, connectionTimeoutMillis: 8000, ...(local ? {} : { ssl: true }) });
       pool.on('error', (err) => console.error('[db]', err.message));
       const client = await pool.connect();
       try {

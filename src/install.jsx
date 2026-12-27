@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, X } from 'lucide-react';
+import { Download, ExternalLink, Share2, X } from 'lucide-react';
 import { useApp } from './app-context.jsx';
 
 // Browsers fire this once, often before React has started, so it is kept here.
@@ -18,6 +18,10 @@ window.addEventListener('appinstalled', () => {
 const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isAndroid = () => /Android/.test(navigator.userAgent);
+
+// Telegram, Instagram and others open links in a window of their own, which cannot install apps.
+const isInsideApp = () => isAndroid() && (/; wv\)|Telegram|Instagram|FBAN|FBAV/.test(navigator.userAgent) || Boolean(window.TelegramWebview || window.TelegramWebviewProxy));
+const chromeLink = () => `intent://${window.location.host}/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(window.location.origin)};end`;
 
 const wasClosed = () => {
   try {
@@ -61,16 +65,33 @@ export function InstallCard({ closable = false }) {
       <img src="/icons/icon-192.png" alt="" width="52" height="52" />
       <div>
         <h2>{t('installTitle')}</h2>
-        <p>{t('installText')}</p>
+        <p>{t(isInsideApp() ? 'openChromeText' : 'installText')}</p>
       </div>
       {closable && <button type="button" className="icon-btn" aria-label={t('close')} onClick={close}><X size={20} aria-hidden /></button>}
-      {help ? (
+      {isInsideApp() ? (
+        <a className="btn wide" href={chromeLink()}><ExternalLink size={20} aria-hidden /> {t('openChrome')}</a>
+      ) : help ? (
         <ol>{t(isApple() ? 'installApple' : 'installAndroid').split(' | ').map((step) => <li key={step}>{step}</li>)}</ol>
       ) : (
         <button type="button" className="btn wide" onClick={install}><Download size={20} aria-hidden /> {t('install')}</button>
       )}
     </section>
   );
+}
+
+export function ShareApp() {
+  const { t, notify } = useApp();
+  const url = window.location.origin;
+  const share = async () => {
+    try {
+      if (navigator.share) await navigator.share({ text: t('shareAppText'), url });
+      else {
+        await navigator.clipboard.writeText(`${t('shareAppText')}\n${url}`);
+        notify(t('copied'));
+      }
+    } catch { /* the window was closed */ }
+  };
+  return <button type="button" className="btn wide" onClick={share}><Share2 size={18} aria-hidden /> {t('shareApp')}</button>;
 }
 
 export function startServiceWorker() {
@@ -80,6 +101,7 @@ export function startServiceWorker() {
       await navigator.serviceWorker.register('/sw.js');
       const { active } = await navigator.serviceWorker.ready;
       setTimeout(() => active.postMessage('save-levels'), 3000);
+      if (isInstalled()) await navigator.storage?.persist?.(); // so the phone does not clear it when space is low
     } catch { /* the site works without it */ }
   });
 }
