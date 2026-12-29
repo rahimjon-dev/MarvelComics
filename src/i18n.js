@@ -2,6 +2,7 @@ export const LANGS = ['en', 'ru', 'uz'];
 export const LANG_NAMES = { en: 'English', ru: 'Русский', uz: 'O‘zbekcha' };
 
 const uz = {
+  privacy: 'Maxfiylik siyosati', deleteAccount: 'Hisobni o‘chirish', deleteText: 'Uchtil hisobingiz, saqlangan so‘zlar va quiz natijalari butunlay o‘chadi. Ularni qaytarib bo‘lmaydi. Tasdiqlash uchun nom va parolni yozing.', deleteForever: 'Butunlay o‘chirish', deleteDone: 'Hisobingiz va undagi barcha ma’lumotlar o‘chirildi.',
   serverDown: 'Server vaqtincha javob bermayapti. Saqlangan ma’lumot ko‘rsatilmoqda.', openChrome: 'Chrome’da ochish', openChromeText: 'Bu oynadan o‘rnatib bo‘lmaydi. Sahifani Chrome’da oching. Tugma ishlamasa: ⋮ menyu → «Открыть в…» yoki «Open in browser».', shareApp: 'Do‘stlarga ulashish', shareAppText: 'Uchtil: inglizcha, ruscha va o‘zbekcha bepul lug‘at. Telefonga o‘rnatsa bo‘ladi.',
   installTitle: 'Uchtil’ni telefonga o‘rnating', installText: 'Belgisi ekranda turadi, internetsiz ham ochiladi.', install: 'Ilovani o‘rnatish', close: 'Yopish', offline: 'Internet yo‘q. Saqlangan ma’lumot ko‘rsatilmoqda.',
   installApple: 'Shu sahifani Safari’da oching | «Ulashish» belgisini bosing (kvadrat va yuqoriga strelka) | «На экран “Домой”» yoki «Add to Home Screen» ni tanlang | «Добавить» yoki «Add» ni bosing',
@@ -45,6 +46,7 @@ const uz = {
 };
 
 const ru = {
+  privacy: 'Политика конфиденциальности', deleteAccount: 'Удалить аккаунт', deleteText: 'Ваш аккаунт Uchtil, сохранённые слова и результаты квиза будут удалены навсегда. Вернуть их нельзя. Для подтверждения введите имя и пароль.', deleteForever: 'Удалить навсегда', deleteDone: 'Ваш аккаунт и все его данные удалены.',
   serverDown: 'Сервер временно не отвечает. Показаны сохранённые данные.', openChrome: 'Открыть в Chrome', openChromeText: 'Из этого окна установить нельзя. Откройте страницу в Chrome. Если кнопка не сработала: меню ⋮ → «Открыть в…».', shareApp: 'Поделиться с друзьями', shareAppText: 'Uchtil: бесплатный словарь, английский, русский и узбекский. Можно установить на телефон.',
   installTitle: 'Установите Uchtil на телефон', installText: 'Значок на экране, открывается и без интернета.', install: 'Установить приложение', close: 'Закрыть', offline: 'Нет интернета. Показаны сохранённые данные.',
   installApple: 'Откройте эту страницу в Safari | Нажмите «Поделиться» (квадрат со стрелкой вверх) | Выберите «На экран “Домой”» | Нажмите «Добавить»',
@@ -88,6 +90,7 @@ const ru = {
 };
 
 const en = {
+  privacy: 'Privacy policy', deleteAccount: 'Delete account', deleteText: 'Your Uchtil account, saved words and quiz scores will be deleted for good. They cannot be restored. Enter your username and password to confirm.', deleteForever: 'Delete forever', deleteDone: 'Your account and all of its data have been deleted.',
   serverDown: 'The server is not answering right now. Showing saved data.', openChrome: 'Open in Chrome', openChromeText: 'You can’t install from this window. Open the page in Chrome. If the button doesn’t work: ⋮ menu → “Open in browser”.', shareApp: 'Share with friends', shareAppText: 'Uchtil: a free English, Russian and Uzbek dictionary you can install on your phone.',
   installTitle: 'Install Uchtil on your phone', installText: 'An icon on your screen, and it opens offline too.', install: 'Install the app', close: 'Close', offline: 'You are offline. Showing saved data.',
   installApple: 'Open this page in Safari | Tap Share (a square with an arrow up) | Choose “Add to Home Screen” | Tap “Add”',

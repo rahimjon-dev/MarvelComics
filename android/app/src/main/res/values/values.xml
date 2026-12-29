@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Uchtil</string>
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://uchtil.vercel.app\"}}]</string>
+    <color name="blue">#2F6FE4</color>
+    <color name="white">#FFFFFF</color>
+    <style name="Theme.Uchtil" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/blue</item>
+        <item name="android:statusBarColor">@color/blue</item>
+        <item name="android:navigationBarColor">@color/blue</item>
+    </style>
+</resources>

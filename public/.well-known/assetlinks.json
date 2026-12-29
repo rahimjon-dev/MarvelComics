@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.uchtil",
+      "sha256_cert_fingerprints": ["93:45:64:87:48:7E:DC:65:E9:6A:BE:64:39:7D:A3:D7:1D:96:68:85:FF:FC:29:42:DA:84:29:D5:A8:F4:8E:0F"]
+    }
+  }
+]

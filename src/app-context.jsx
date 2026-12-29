@@ -193,6 +193,13 @@ export function AppProvider({ children }) {
     [request],
   );
   const saveScore = useCallback(async (score) => setResults((await request('POST', '/quiz', score)).results), [request]);
+  const deleteAccount = useCallback(
+    async (input) => {
+      await request('POST', '/delete-account', input);
+      if (user?.username.toLowerCase() === input.username.trim().toLowerCase()) setUser(null);
+    },
+    [request, user],
+  );
   const logout = useCallback(async () => {
     try {
       await request('POST', '/logout');
@@ -203,7 +210,7 @@ export function AppProvider({ children }) {
   }, [request, fail]);
 
   const value = {
-    level, setLevel, results, saveScore, user, ui, t, words, saved, failed, start, request, enter, setUi, setLanguages, addWord, removeWord, reviewWord, logout, notify, fail, errorText,
+    level, setLevel, results, saveScore, user, ui, t, words, saved, failed, start, request, enter, setUi, setLanguages, addWord, removeWord, reviewWord, logout, deleteAccount, notify, fail, errorText,
   };
   return (
     <Ctx.Provider value={value}>

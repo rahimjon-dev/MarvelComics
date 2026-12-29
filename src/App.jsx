@@ -10,6 +10,8 @@ import { LearnPage } from './pages/LearnPage.jsx';
 import { WordsPage } from './pages/WordsPage.jsx';
 import { ProfilePage } from './pages/ProfilePage.jsx';
 import { SourcesPage } from './pages/SourcesPage.jsx';
+import { PrivacyPage } from './pages/PrivacyPage.jsx';
+import { DeleteAccountPage } from './pages/DeleteAccountPage.jsx';
 
 const TABS = [
   { to: '/', key: 'home', icon: House, end: true },
@@ -24,6 +26,7 @@ export function App() {
   const { pathname } = useLocation();
 
   if (pathname === '/sources') return <SourcesPage />;
+  if (pathname === '/privacy') return <PrivacyPage />;
 
   if (user === undefined) {
     return (
@@ -40,6 +43,8 @@ export function App() {
       </main>
     );
   }
+
+  if (pathname === '/delete-account') return <DeleteAccountPage />;
 
   if (!user) {
     return (

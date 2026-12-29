@@ -83,8 +83,8 @@ export function createApp({ db }) {
     res.status(201).json({ user: publicUser(user) });
   });
 
-  app.post('/api/login', async (req, res) => {
-    const input = loginInput.parse(req.body);
+  /** Returns the id of the user with this name and password, or fails; guessing is limited. */
+  async function checkLogin(req, input) {
     const byName = `login:${input.username.toLowerCase()}:${req.ip}`;
     await limit(byName, 8, 15);
     await limit(`login:${req.ip}`, 200, 15);
@@ -96,8 +96,23 @@ export function createApp({ db }) {
       throw new HttpError(401, 'WRONG_LOGIN');
     }
     await db.query('DELETE FROM attempts WHERE key = $1', [byName]);
-    await startSession(db, req, res, user.id);
-    res.json({ user: await updateLanguages(user.id, input) });
+    return user.id;
+  }
+
+  app.post('/api/login', async (req, res) => {
+    const input = loginInput.parse(req.body);
+    const userId = await checkLogin(req, input);
+    await startSession(db, req, res, userId);
+    res.json({ user: await updateLanguages(userId, input) });
+  });
+
+  // Asks for the password even when signed in. Words, scores and sessions go with the user row.
+  app.post('/api/delete-account', async (req, res) => {
+    const userId = await checkLogin(req, loginInput.parse(req.body));
+    const current = await sessionUser(db, req);
+    await db.query('DELETE FROM users WHERE id = $1', [userId]);
+    if (current?.id === userId) await endSession(db, req, res);
+    res.json({ ok: true });
   });
 
   app.post('/api/logout', async (req, res) => {

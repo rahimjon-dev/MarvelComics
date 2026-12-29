@@ -106,7 +106,10 @@ export function AuthPage({ mode }) {
           {isNew ? t('haveAccount') : t('noAccount')}{' '}
           <Link to={isNew ? '/login' : '/register'}>{isNew ? t('login') : t('register')}</Link>
         </p>
-        <Link to="/sources" className="fine">{t('sources')}</Link>
+        <p className="fine-links">
+          <Link to="/privacy" className="fine">{t('privacy')}</Link>
+          <Link to="/sources" className="fine">{t('sources')}</Link>
+        </p>
       </form>
     </main>
   );

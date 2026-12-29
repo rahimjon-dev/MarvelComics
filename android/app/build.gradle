@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+android {
+    namespace 'app.vercel.uchtil'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.vercel.uchtil'
+        minSdk 24
+        targetSdk 36
+        // Raise both for every upload to Google Play.
+        versionCode 1
+        versionName '1.0'
+    }
+    // The key stays outside the repository; see android/README.md.
+    def key = System.getenv('UCHTIL_KEYSTORE')
+    signingConfigs {
+        if (key) release {
+            storeFile file(key)
+            storePassword System.getenv('UCHTIL_KEY_PASSWORD')
+            keyAlias 'uchtil'
+            keyPassword System.getenv('UCHTIL_KEY_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (key) signingConfig signingConfigs.release
+        }
+    }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4' }
