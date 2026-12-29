@@ -260,3 +260,10 @@ progress::-moz-progress-bar { background: var(--blue); }
   .card, .question { animation: in 0.18s ease-out; }
   @keyframes in { from { opacity: 0; transform: translateY(8px); } }
 }
+
+/* Privacy policy and account deletion */
+.prose h2 { font-size: 1.0625rem; margin-bottom: 2px; }
+.prose p { line-height: 1.55; }
+.fine-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+.btn.danger { background: var(--red); }
+.btn.danger:hover:not(:disabled) { background: #b92f1f; }

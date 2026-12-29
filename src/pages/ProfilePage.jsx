@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANGS } from '../i18n.js';
@@ -37,6 +38,10 @@ export function ProfilePage() {
         <UiLanguage />
       </section>
       <button type="button" className="btn quiet wide" onClick={logout}><LogOut size={18} aria-hidden /> {t('logout')}</button>
+      <p className="fine-links">
+        <Link to="/privacy" className="fine">{t('privacy')}</Link>
+        <Link to="/delete-account" className="fine">{t('deleteAccount')}</Link>
+      </p>
     </>
   );
 }

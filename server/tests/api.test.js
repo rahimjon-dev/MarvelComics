@@ -102,3 +102,27 @@ test('a session in use is renewed, and a group behind one address can sign up', 
   assert.equal((await c('GET', '/me')).set, null);
   for (let i = 1; i <= 30; i++) assert.equal((await client()('POST', '/register', { ...ali, username: `guruh_${i}` })).status, 201);
 });
+
+test('deleting an account needs the password and removes everything', async () => {
+  const c = client();
+  const me = { username: 'Ketuvchi', password: ali.password };
+  await c('POST', '/register', { ...ali, username: me.username });
+  await c('POST', '/words', { lang: 'en', word: 'gone', tr: { uz: 'ketgan' } });
+  await c('POST', '/quiz', { lang: 'en', level: 'a1', score: 5 });
+  assert.equal((await c('POST', '/delete-account', { ...me, password: 'boshqa' })).code, 'WRONG_LOGIN');
+  assert.equal((await c('GET', '/words')).words.length, 1);
+  const count = async (table) => (await db.query(`SELECT count(*)::int AS n FROM ${table}`))[0].n;
+  const before = { users: await count('users'), words: await count('words'), quiz: await count('quiz_results') };
+  assert.match((await c('POST', '/delete-account', { ...me, username: 'ketuvchi' })).set, /Max-Age=0/);
+  assert.deepEqual({ users: await count('users'), words: await count('words'), quiz: await count('quiz_results') }, { users: before.users - 1, words: before.words - 1, quiz: before.quiz - 1 });
+  assert.equal((await c('GET', '/me')).user, null);
+  assert.equal((await client()('POST', '/login', me)).code, 'WRONG_LOGIN');
+});
+
+test('deleting from the web page without signing in keeps other sessions', async () => {
+  const other = client();
+  await other('POST', '/register', { ...ali, username: 'qoluvchi' });
+  await client()('POST', '/register', { ...ali, username: 'uzoqdan' });
+  assert.equal((await other('POST', '/delete-account', { username: 'uzoqdan', password: ali.password })).ok, true);
+  assert.equal((await other('GET', '/me')).user.username, 'qoluvchi');
+});

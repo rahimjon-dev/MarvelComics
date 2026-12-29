@@ -6,3 +6,12 @@ dist
 .vercel
 .data
 *.log
+
+# Android
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.keystore
+*.aab
+*.apk
