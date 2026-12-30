@@ -15,7 +15,9 @@ window.addEventListener('appinstalled', () => {
   listeners.forEach((fn) => fn());
 });
 
-const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+// Our Android app names itself as the referrer when it shows the site in its own window.
+const isOurApp = document.referrer.startsWith('android-app://app.vercel.uchtil');
+const isInstalled = () => isOurApp || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isAndroid = () => /Android/.test(navigator.userAgent);
 
