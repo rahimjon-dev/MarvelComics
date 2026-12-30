@@ -40,7 +40,6 @@ h2 { font-size: 1.125rem; font-weight: 800; line-height: 1.35; overflow-wrap: an
 .btn.quiet { background: var(--soft); color: var(--blue-dark); }
 .btn.quiet:hover:not(:disabled) { background: #d8e5fd; }
 .btn.wide { width: 100%; }
-.btn:active:not(:disabled) { transform: translateY(1px); }
 .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--blue); flex: none; }
 .icon-btn:hover { background: var(--soft); }
 .save { color: var(--muted); }
@@ -83,6 +82,7 @@ input[type='search']::-webkit-search-cancel-button { display: none; }
 .ui-lang button[aria-pressed='true'] { color: var(--blue-dark); font-weight: 800; border-color: var(--blue); }
 
 /* Shell: blue header with a curved edge, white page */
+.shell { overflow-x: clip; } /* cards slide in from the side */
 .top { background: var(--blue); color: #fff; padding: max(12px, env(safe-area-inset-top)) 16px 26px; border-radius: 0 0 50% 50% / 0 0 24px 24px; }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1080px; margin: 0 auto; }
 .top .logo { color: #fff; }
@@ -257,9 +257,38 @@ progress::-moz-progress-bar { background: var(--blue); }
   .friends { width: 100%; max-width: 440px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .card, .question { animation: in 0.18s ease-out; }
-  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  .page, .auth-form { animation: page-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .page.leaving { animation: page-out 0.18s ease-in both; pointer-events: none; }
+  .question, .card, .finish { animation: slide-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .reveal, .online .entries, .toast, .install ol { animation: rise 0.35s ease-out both; }
+  .entry.leaving { animation: learned 0.32s ease-in both; }
+  @keyframes page-in { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(36px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes learned { 40% { opacity: 1; transform: scale(1.02); } to { opacity: 0; transform: translateX(70px) scale(0.94); } }
+
+  /* A press goes in quickly and springs back slowly, so it is seen on a short tap too. */
+  button, .btn, .tile, .row-link, .tab-icon, .tabs a {
+    transition: scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
+  }
+  .btn:active:not(:disabled), .tile:active, .row-link:active, button:active:not(:disabled) { scale: 0.94; transition-duration: 0.09s; }
+  .icon-btn:active:not(:disabled), .tabs a:active .tab-icon { scale: 0.82; transition-duration: 0.09s; }
+  .save svg { transition: fill 0.3s; }
+  progress::-webkit-progress-value { transition: inline-size 0.45s ease-out; }
 }
+
+/* Words missed in the quiz */
+.row-link { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.row-link > svg { flex: none; color: var(--blue); }
+.row-link b, .row-link small { display: block; line-height: 1.3; }
+.row-link b { font-weight: 800; }
+.row-link small { margin-top: 2px; font-size: 0.875rem; color: var(--muted); }
+.row-icon { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 17px; background: var(--blue); color: #fff; }
+.entry > .btn { width: calc(100% - 10px); min-height: 46px; margin-top: 14px; }
+.online { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.online h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.panel .entry .btn.quiet { background: var(--surface); }
 
 /* Privacy policy and account deletion */
 .prose h2 { font-size: 1.0625rem; margin-bottom: 2px; }

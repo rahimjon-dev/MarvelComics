@@ -15,16 +15,18 @@ after(() => server.close());
 
 function client() {
   let cookie = '';
-  return async (method, path, body) => {
+  const call = async (method, path, body, headers) => {
     const res = await fetch(base + path, {
       method,
-      headers: { 'Content-Type': 'application/json', ...(cookie ? { cookie } : {}) },
+      headers: { 'Content-Type': 'application/json', ...(cookie ? { cookie } : {}), ...headers },
       body: body && JSON.stringify(body),
     });
     const set = res.headers.get('set-cookie');
     if (set) cookie = set.split(';')[0];
     return { status: res.status, set, ...(await res.json()) };
   };
+  call.cookie = (value) => (value === undefined ? cookie : (cookie = value));
+  return call;
 }
 const ali = { username: 'Ali_1', password: 'maxfiy12', learn: 'en', ui: 'uz' };
 
@@ -125,4 +127,67 @@ test('deleting from the web page without signing in keeps other sessions', async
   await client()('POST', '/register', { ...ali, username: 'uzoqdan' });
   assert.equal((await other('POST', '/delete-account', { username: 'uzoqdan', password: ali.password })).ok, true);
   assert.equal((await other('GET', '/me')).user.username, 'qoluvchi');
+});
+
+test('every user has their own signed token; forged ones and ended sessions are refused', async () => {
+  const ilhom = client(), bobur = client();
+  await ilhom('POST', '/register', { ...ali, username: 'Ilhom' });
+  await bobur('POST', '/register', { ...ali, username: 'Bobur' });
+  const [name, token] = ilhom.cookie().split('=');
+  const other = bobur.cookie().split('=')[1];
+  assert.equal(token.split('.').length, 3);
+  assert.notEqual(token, other);
+  const read = (t) => JSON.parse(Buffer.from(t.split('.')[1], 'base64url'));
+  const write = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const [head, , sign] = token.split('.');
+  const forged = [
+    [head, write({ ...read(token), sub: read(other).sub }), sign].join('.'), // someone else's id
+    [write({ alg: 'none' }), write(read(other)), ''].join('.'),
+    'x.y.z',
+  ];
+  for (const t of forged) {
+    const c = client();
+    c.cookie(`${name}=${t}`);
+    assert.equal((await c('GET', '/words')).code, 'LOGIN_REQUIRED');
+  }
+  const copy = client();
+  copy.cookie(`${name}=${token}`);
+  assert.equal((await copy('GET', '/me')).user.username, 'Ilhom');
+  await ilhom('POST', '/logout');
+  assert.equal((await copy('GET', '/me')).user, null);
+  assert.equal((await bobur('GET', '/me')).user.username, 'Bobur');
+});
+
+test('a page of another account cannot touch the signed-in one', async () => {
+  const c = client();
+  await c('POST', '/register', { ...ali, username: 'Yangi' });
+  assert.equal((await c('GET', '/words', undefined, { 'X-Account': 'Eski' })).code, 'OTHER_ACCOUNT');
+  assert.equal((await c('GET', '/words', undefined, { 'X-Account': 'Yangi' })).status, 200);
+});
+
+test('people signed in before JWTs stay signed in and get one', async () => {
+  const c = client();
+  await c('POST', '/register', { ...ali, username: 'avvalgi' });
+  const [name, token] = c.cookie().split('=');
+  const { sid } = JSON.parse(Buffer.from(token.split('.')[1], 'base64url'));
+  c.cookie(`${name}=${sid}`);
+  const me = await c('GET', '/me');
+  assert.equal(me.user.username, 'avvalgi');
+  assert.match(me.set, /=eyJ[^;]+\./);
+  assert.equal((await c('GET', '/me')).set, null);
+});
+
+test('mistakes: kept per user, once per word, until learned', async () => {
+  const a = client(), b = client();
+  await a('POST', '/register', { ...ali, username: 'xato_a' });
+  await b('POST', '/register', { ...ali, username: 'xato_b' });
+  const word = { lang: 'en', word: 'bridge', tr: { uz: 'ko‘prik', ru: 'мост' }, pos: 'n' };
+  const { mistake } = await a('POST', '/mistakes', word);
+  assert.equal((await a('POST', '/mistakes', word)).mistake.id, mistake.id);
+  assert.deepEqual((await a('GET', '/mistakes')).mistakes, [{ ...word, id: mistake.id, accent: null }]);
+  assert.deepEqual((await b('GET', '/mistakes')).mistakes, []);
+  assert.equal((await b('DELETE', `/mistakes/${mistake.id}`)).status, 404);
+  assert.equal((await a('DELETE', `/mistakes/${mistake.id}`)).ok, true);
+  assert.deepEqual((await a('GET', '/mistakes')).mistakes, []);
+  assert.equal((await a('POST', '/mistakes', { ...word, tr: {} })).code, 'BAD_INPUT');
 });

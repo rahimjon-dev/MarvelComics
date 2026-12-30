@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, ExternalLink, Share2, X } from 'lucide-react';
+import { Download, ExternalLink, X } from 'lucide-react';
 import { useApp } from './app-context.jsx';
 
 // Browsers fire this once, often before React has started, so it is kept here.
@@ -87,21 +87,6 @@ export function InstallCard({ closable = false }) {
       )}
     </section>
   );
-}
-
-export function ShareApp() {
-  const { t, notify } = useApp();
-  const url = window.location.origin;
-  const share = async () => {
-    try {
-      if (navigator.share) await navigator.share({ text: t('shareAppText'), url });
-      else {
-        await navigator.clipboard.writeText(`${t('shareAppText')}\n${url}`);
-        notify(t('copied'));
-      }
-    } catch { /* the window was closed */ }
-  };
-  return <button type="button" className="btn wide" onClick={share}><Share2 size={18} aria-hidden /> {t('shareApp')}</button>;
 }
 
 export function startServiceWorker() {

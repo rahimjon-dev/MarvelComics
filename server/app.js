@@ -9,10 +9,12 @@ const registerInput = z.object({ username, password, learn: lang, ui: lang });
 const loginInput = z.object({ username: z.string().trim().max(100), password: z.string().max(100), learn: lang.optional(), ui: lang.optional() });
 const profileInput = z.object({ learn: lang.optional(), ui: lang.optional() });
 const text = z.string().trim().max(300);
+const translations = z.object({ en: text.optional(), ru: text.optional(), uz: text.optional() }).refine((t) => Object.values(t).some(Boolean));
+const mistakeInput = z.object({ lang, word: text.min(1).max(80), tr: translations, pos: z.enum(['n', 'v', 'a', 'o']).nullish(), accent: text.max(90).nullish() });
 const wordInput = z.object({
   lang,
   word: text.min(1).max(80),
-  tr: z.object({ en: text.optional(), ru: text.optional(), uz: text.optional() }).refine((t) => Object.values(t).some(Boolean)),
+  tr: translations,
   own: z.boolean().default(false),
   known: z.boolean().default(false),
 });
@@ -20,6 +22,7 @@ const quizInput = z.object({ lang, level: z.enum(['a1', 'a2', 'b1', 'b2', 'c1', 
 const id = z.string().regex(/^\d{1,18}$/);
 
 const MAX_WORDS = 5000;
+const MAX_MISTAKES = 500; // the oldest go first
 // Days until a card returns, by how many times in a row it was known.
 export const INTERVALS = [0, 1, 3, 7, 16, 35, 90];
 const KNOWN_BOX = 5;
@@ -52,6 +55,9 @@ export function createApp({ db }) {
   const auth = async (req, _res, next) => {
     req.user = await sessionUser(db, req);
     if (!req.user) throw new HttpError(401, 'LOGIN_REQUIRED');
+    // A page left open after another account signed in must not read or change its data.
+    const shown = req.get('X-Account');
+    if (shown && shown !== req.user.username) throw new HttpError(409, 'OTHER_ACCOUNT');
     next();
   };
   const publicUser = ({ username: name, learn, ui }) => ({ username: name, learn, ui });
@@ -122,7 +128,7 @@ export function createApp({ db }) {
 
   app.get('/api/me', async (req, res) => {
     const user = await sessionUser(db, req);
-    if (user?.renew) await renewSession(db, req, res);
+    if (user?.renew) await renewSession(db, req, res, user.id);
     res.json({ user: user && publicUser(user) });
   });
 
@@ -186,6 +192,30 @@ export function createApp({ db }) {
       [req.user.id, l, level, score],
     );
     res.json({ results: await quizResults(req.user.id) });
+  });
+
+  // Words missed in the quiz, kept until the user says they are learned.
+  const MISTAKE = 'id::text, lang, word, tr, pos, accent';
+
+  app.get('/api/mistakes', auth, async (req, res) => {
+    res.json({ mistakes: await db.query(`SELECT ${MISTAKE} FROM mistakes WHERE user_id = $1 ORDER BY mistakes.id DESC`, [req.user.id]) });
+  });
+
+  app.post('/api/mistakes', auth, async (req, res) => {
+    const m = mistakeInput.parse(req.body);
+    const [mistake] = await db.query(
+      `INSERT INTO mistakes (user_id, lang, word, tr, pos, accent) VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (user_id, lang, lower(word)) DO UPDATE SET tr = excluded.tr RETURNING ${MISTAKE}`,
+      [req.user.id, m.lang, m.word, m.tr, m.pos ?? null, m.accent ?? null],
+    );
+    await db.query('DELETE FROM mistakes WHERE id IN (SELECT id FROM mistakes WHERE user_id = $1 ORDER BY id DESC OFFSET $2)', [req.user.id, MAX_MISTAKES]);
+    res.status(201).json({ mistake });
+  });
+
+  app.delete('/api/mistakes/:id', auth, async (req, res) => {
+    const rows = await db.query('DELETE FROM mistakes WHERE id = $1 AND user_id = $2 RETURNING id', [id.parse(req.params.id), req.user.id]);
+    if (!rows.length) throw new HttpError(404, 'NOT_FOUND');
+    res.json({ ok: true });
   });
 
   app.use('/api', () => {

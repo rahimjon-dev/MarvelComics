@@ -1,11 +1,14 @@
+import { useEffect, useState } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { Gamepad2, GraduationCap, Heart, House, UserRound } from 'lucide-react';
 import { useApp } from './app-context.jsx';
+import { PAGE_MS } from './motion.js';
 import { LearnSwitch, Logo } from './ui.jsx';
 import { AuthPage } from './pages/AuthPage.jsx';
 import { SearchPage } from './pages/SearchPage.jsx';
 import { LevelsPage } from './pages/LevelsPage.jsx';
 import { QuizPage } from './pages/QuizPage.jsx';
+import { MistakesPage } from './pages/MistakesPage.jsx';
 import { LearnPage } from './pages/LearnPage.jsx';
 import { WordsPage } from './pages/WordsPage.jsx';
 import { ProfilePage } from './pages/ProfilePage.jsx';
@@ -72,17 +75,43 @@ export function App() {
           <LearnSwitch />
         </div>
       </header>
-      <main className={pathname === '/' ? 'page home' : 'page'} key={pathname}>
-        <Routes>
+      <Pages />
+    </div>
+  );
+}
+
+/** The old page fades out, then the new one slides in. */
+function Pages() {
+  const { user } = useApp();
+  const now = useLocation();
+  const [shown, setShown] = useState(now);
+  const leaving = shown.pathname !== now.pathname;
+
+  useEffect(() => {
+    if (shown === now) return undefined;
+    if (shown.pathname === now.pathname) {
+      setShown(now);
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      setShown(now);
+      window.scrollTo(0, 0);
+    }, PAGE_MS());
+    return () => clearTimeout(timer);
+  }, [shown, now]);
+
+  return (
+      <main className={`page${shown.pathname === '/' ? ' home' : ''}${leaving ? ' leaving' : ''}`} key={shown.pathname}>
+        <Routes location={shown}>
           <Route path="/" element={<SearchPage />} />
           <Route path="/levels" element={<LevelsPage key={user.learn} />} />
           <Route path="/quiz" element={<QuizPage key={user.learn} />} />
+          <Route path="/quiz/mistakes" element={<MistakesPage />} />
           <Route path="/learn" element={<LearnPage key={user.learn} />} />
           <Route path="/words" element={<WordsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-    </div>
   );
 }

@@ -2,6 +2,7 @@
 // (built by scripts/build-dict.py), so searching costs the server nothing.
 // Entry: [word, part of speech, first translation, second translation, accented form?]
 const OTHERS = { ru: ['en', 'uz'], en: ['ru', 'uz'], uz: ['en', 'ru'] };
+const LANGUAGES = Object.keys(OTHERS);
 const cache = new Map();
 
 export const norm = (s) => s.trim().toLowerCase().replace(/ё/g, 'е').replace(/[‘’ʻʼ'`´-]/g, '').replace(/\s+/g, ' ');
@@ -29,6 +30,12 @@ export function searchLanguages(q, learn) {
   return learn === 'uz' ? ['uz', 'en'] : ['en', 'uz'];
 }
 
+/** As above, without a language the letters rule out. */
+export function guessLanguages(q, learn) {
+  if (/[og][‘’ʻʼ`´]|[og]'(?!s\b|clock)|q(?!u)/i.test(q)) return ['uz'];
+  return searchLanguages(q, learn);
+}
+
 // True if a and b differ by one letter added, removed, replaced or swapped.
 function near(a, b) {
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -51,7 +58,7 @@ function normedWords(list) {
 /** Exact match first, then words that start with the query, most frequent first. */
 export async function search(query, learn, limit = 60) {
   const q = norm(query);
-  if (!q) return { results: [], similar: [], exact: false };
+  if (!q) return { results: [], similar: [], exact: 0 };
   const langs = searchLanguages(q, learn);
   const lists = await Promise.all(langs.map((l) => load(`${l}/${q.charCodeAt(0).toString(16)}`)));
   const exact = [], prefix = [], similar = [];
@@ -72,8 +79,34 @@ export async function search(query, learn, limit = 60) {
       for (let k = 0; k < list.length && similar.length < 6; k++) if (near(words[k], q)) similar.push(toEntry(langs[i], list[k]));
     });
   }
+  // "ot" also finds "o‘t": the word as it was written comes first.
+  const asTyped = query.trim().toLowerCase();
+  exact.sort((a, b) => (b.word.toLowerCase() === asTyped) - (a.word.toLowerCase() === asTyped));
   prefix.sort((a, b) => a.n - b.n); // interleave the two languages
-  return { results: [...exact, ...prefix.map((p) => p.e)].slice(0, limit), similar, exact: exact.length > 0 };
+  return { results: [...exact, ...prefix.map((p) => p.e)].slice(0, limit), similar, exact: exact.length };
+}
+
+/**
+ * A word found in another language, turned into the words of the language being
+ * learned: "olma" gives "apple" to someone learning English.
+ */
+export async function forLearning(entry, learn) {
+  if (entry.lang === learn || !entry.tr[learn]) return [entry];
+  const meanings = entry.tr[learn].split('; ').filter((m) => m.length <= 80).slice(0, 3);
+  if (!meanings.length) return [entry];
+  return Promise.all(
+    meanings.map(async (word) => {
+      const list = await load(`${learn}/${norm(word).charCodeAt(0).toString(16)}`).catch(() => []);
+      const at = normedWords(list).indexOf(norm(word));
+      const known = at >= 0 && toEntry(learn, list[at]);
+      if (known && known.tr[entry.lang]?.split('; ').some((w) => norm(w) === norm(entry.word))) return known;
+      const tr = { [entry.lang]: entry.word };
+      // With one meaning the third language says the same thing.
+      const [third] = LANGUAGES.filter((l) => l !== learn && l !== entry.lang);
+      if (meanings.length === 1 && entry.tr[third]) tr[third] = entry.tr[third];
+      return { lang: learn, word, pos: entry.pos, tr };
+    }),
+  );
 }
 
 export const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];

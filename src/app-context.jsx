@@ -42,6 +42,7 @@ function writeSaved(value) {
 const KNOWN_BOX = 5; // as in server/app.js
 let newWords = 0;
 const isNew = (id) => id.startsWith('new-'); // not numbered by the server yet
+const plain = ({ lang, word, tr, pos, accent }) => ({ lang, word, tr, pos: pos || null, accent: accent || null });
 const sameWord = (a, b) => wordKey(a.lang, a.word) === wordKey(b.lang, b.word);
 
 export function AppProvider({ children }) {
@@ -49,6 +50,7 @@ export function AppProvider({ children }) {
   const [ui, setUiState] = useState(firstUi);
   const [words, setWords] = useState(null);
   const [level, setLevelState] = useState(firstLevel);
+  const [mistakes, setMistakes] = useState(null); // words missed in the quiz
   const [results, setResults] = useState([]); // best quiz scores
   const [failed, setFailed] = useState(false);
   const [toast, setToast] = useState(null);
@@ -58,18 +60,25 @@ export function AppProvider({ children }) {
   const pending = useRef(new Map()); // changes to the words the server has not confirmed yet
   const wordChanges = useRef(0);
   const t = useMemo(() => makeT(ui), [ui]);
+  const account = useRef();
+  account.current = user?.username;
+  const startAgain = useRef();
 
   const request = useCallback(async (method, path, body) => {
     let res, data;
+    const headers = { 'Content-Type': 'application/json' };
+    // The server refuses if another account has signed in on this device meanwhile.
+    if (account.current && !['/me', '/login', '/register', '/logout', '/delete-account'].includes(path)) headers['X-Account'] = account.current;
     try {
       const signal = method === 'GET' ? AbortSignal.timeout?.(15000) : undefined;
-      res = await fetch(`/api${path}`, { method, signal, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+      res = await fetch(`/api${path}`, { method, signal, headers, body: body && JSON.stringify(body) });
       data = await res.json();
     } catch {
       throw Object.assign(new Error(), { code: res ? 'OTHER' : 'NETWORK' });
     }
     if (!res.ok) {
       if (data.code === 'LOGIN_REQUIRED') setUser(null);
+      if (data.code === 'OTHER_ACCOUNT') startAgain.current();
       throw Object.assign(new Error(), { code: data.code });
     }
     return data;
@@ -123,6 +132,7 @@ export function AppProvider({ children }) {
       if (!readSaved()) setFailed(true);
     }
   }, [request, enter]);
+  startAgain.current = start;
 
   useEffect(() => void start(), [start]);
   useEffect(() => onVoices(() => setVoices((n) => n + 1)), []);
@@ -131,51 +141,70 @@ export function AppProvider({ children }) {
   }, [ui]);
 
   const username = user?.username;
-  const loadWords = useCallback(async (live) => {
-    try {
+  const readList = useCallback(
+    async (path) => {
       // A list read while a word was being saved or removed may miss that change: read it again.
-      let list, seen;
+      let data, seen;
       do {
         await Promise.allSettled(pending.current.values());
         seen = wordChanges.current;
-        list = (await request('GET', '/words')).words;
+        data = await request('GET', path);
       } while (seen !== wordChanges.current);
+      return data;
+    },
+    [request],
+  );
+  const loadWords = useCallback(async (live) => {
+    try {
+      const { words: list } = await readList('/words');
       if (live()) setWords(list);
     } catch (err) {
-      if (err.code === 'LOGIN_REQUIRED' || !live()) return;
+      if (['LOGIN_REQUIRED', 'OTHER_ACCOUNT'].includes(err.code) || !live()) return;
       if (readSaved()?.words) {
         notify(t(err.code === 'NETWORK' ? 'offline' : 'serverDown'));
       } else fail(err);
     }
     // `fail` changes with the interface language; that must not reload the words.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [request]);
+  }, [readList]);
+  // Quizzes also work offline: what was missed then is sent the next time.
+  const loadMistakes = useCallback(
+    async (live, unsent) => {
+      const left = [];
+      for (const m of unsent) await request('POST', '/mistakes', plain(m)).catch(() => left.push(m));
+      const { mistakes: list } = await readList('/mistakes');
+      if (live()) setMistakes([...left.filter((m) => !list.some((x) => sameWord(x, m))), ...list]);
+    },
+    [request, readList],
+  );
   useEffect(() => {
     const last = readSaved();
     const mine = username && last?.user.username === username;
     setWords((mine && last.words) || null);
     setResults((mine && last.results) || []);
+    setMistakes((mine && last.mistakes) || null);
     if (!username) return undefined;
     let live = true; // false once another account is used
     loadWords(() => live);
+    loadMistakes(() => live, ((mine && last.mistakes) || []).filter((m) => isNew(m.id))).catch(() => live && setMistakes((list) => list || []));
     request('GET', '/quiz').then((r) => live && setResults(r.results)).catch(() => {}); // only decoration
     return () => {
       live = false;
     };
-  }, [username, loadWords, request]);
+  }, [username, loadWords, loadMistakes, request]);
 
   useEffect(() => {
     if (user === null) writeSaved(null); // signed out: leave nothing on the device
     if (!user || !words) return undefined;
     // Not on every tap: the list can be long.
-    const save = () => writeSaved({ user, words: words.filter((w) => !isNew(w.id)), results });
+    const save = () => writeSaved({ user, words: words.filter((w) => !isNew(w.id)), results, mistakes });
     const wait = setTimeout(save, 400);
     window.addEventListener('pagehide', save);
     return () => {
       clearTimeout(wait);
       window.removeEventListener('pagehide', save);
     };
-  }, [user, words, results]);
+  }, [user, words, results, mistakes]);
 
   const setLanguages = useCallback(
     async (patch) => {
@@ -200,8 +229,8 @@ export function AppProvider({ children }) {
   // Words change on the screen at once. If the server refuses, the change is taken
   // back and the returned promise fails. Changes to one word are sent in order:
   // `run` gets the server's number of the word when the change before it made one.
-  const send = useCallback((word, run) => {
-    const key = wordKey(word.lang, word.word);
+  const send = useCallback((word, run, kind = 'word') => {
+    const key = `${kind}:${wordKey(word.lang, word.word)}`;
     const before = pending.current.get(key);
     wordChanges.current++;
     const job = (async () => run(before && (await before.catch(() => null))))();
@@ -210,26 +239,33 @@ export function AppProvider({ children }) {
     job.then(end, end);
     return job;
   }, []);
+  // An answer that comes after another account signed in must not change its lists.
+  const mine = useCallback((set) => {
+    const owner = account.current;
+    return (change) => account.current === owner && set(change);
+  }, []);
   const addWord = useCallback(
     async (entry, { known = false, own = false } = {}) => {
       const temp = { id: `new-${++newWords}`, lang: entry.lang, word: entry.word, tr: entry.tr, own, box: known ? KNOWN_BOX : 0, due: !known };
-      setWords((list) => [temp, ...(list || [])]);
+      const change = mine(setWords);
+      change((list) => [temp, ...(list || [])]);
       try {
         await send(temp, async () => {
           const { word } = await request('POST', '/words', { lang: entry.lang, word: entry.word, tr: entry.tr, own, known });
-          setWords((list) => list && list.map((w) => (w.id === temp.id ? word : w)));
+          change((list) => list && list.map((w) => (w.id === temp.id ? word : w)));
           return word.id;
         });
       } catch (err) {
-        setWords((list) => list && list.filter((w) => w.id !== temp.id));
+        change((list) => list && list.filter((w) => w.id !== temp.id));
         throw err;
       }
     },
-    [request, send],
+    [request, send, mine],
   );
   const removeWord = useCallback(
     async (word) => {
-      setWords((list) => list && list.filter((w) => !sameWord(w, word)));
+      const change = mine(setWords);
+      change((list) => list && list.filter((w) => !sameWord(w, word)));
       try {
         await send(word, async (newId) => {
           const id = isNew(word.id) ? newId : word.id;
@@ -237,11 +273,46 @@ export function AppProvider({ children }) {
         });
       } catch (err) {
         if (err.code === 'NOT_FOUND') return; // already gone
-        setWords((list) => (list && !list.some((w) => sameWord(w, word)) ? [word, ...list] : list));
+        change((list) => (list && !list.some((w) => sameWord(w, word)) ? [word, ...list] : list));
         throw err;
       }
     },
-    [request, send],
+    [request, send, mine],
+  );
+  const addMistake = useCallback(
+    async (entry) => {
+      const temp = { ...plain(entry), id: `new-${++newWords}` };
+      const change = mine(setMistakes);
+      change((list) => [temp, ...(list || []).filter((m) => !sameWord(m, temp))]);
+      try {
+        await send(temp, async () => {
+          const { mistake } = await request('POST', '/mistakes', plain(entry));
+          change((list) => list && list.map((m) => (m.id === temp.id ? mistake : m)));
+          return mistake.id;
+        }, 'mistake');
+      } catch (err) {
+        if (err.code !== 'NETWORK' && err.code !== 'SERVER_ERROR' && err.code !== 'OTHER') throw err;
+        // Kept on the device and sent later, see loadMistakes.
+      }
+    },
+    [request, send, mine],
+  );
+  const removeMistake = useCallback(
+    async (mistake) => {
+      const change = mine(setMistakes);
+      change((list) => list && list.filter((m) => !sameWord(m, mistake)));
+      try {
+        await send(mistake, async (newId) => {
+          const id = isNew(mistake.id) ? newId : mistake.id;
+          if (id) await request('DELETE', `/mistakes/${id}`);
+        }, 'mistake');
+      } catch (err) {
+        if (err.code === 'NOT_FOUND') return; // already gone
+        change((list) => (list && !list.some((m) => sameWord(m, mistake)) ? [mistake, ...list] : list));
+        throw err;
+      }
+    },
+    [request, send, mine],
   );
   const reviewWord = useCallback(
     async (word, known) => {
@@ -280,7 +351,7 @@ export function AppProvider({ children }) {
   }, [request, fail]);
 
   const value = {
-    level, setLevel, results, saveScore, user, ui, t, words, saved, failed, start, request, enter, setUi, setLanguages, addWord, removeWord, reviewWord, logout, deleteAccount, notify, fail, errorText,
+    level, setLevel, results, saveScore, user, ui, t, words, saved, failed, start, request, enter, setUi, setLanguages, addWord, removeWord, reviewWord, mistakes, addMistake, removeMistake, logout, deleteAccount, notify, fail, errorText,
   };
   return (
     <Ctx.Provider value={value}>

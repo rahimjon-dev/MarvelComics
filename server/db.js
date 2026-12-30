@@ -36,6 +36,16 @@ CREATE TABLE IF NOT EXISTS quiz_results (
   lang text NOT NULL, level text NOT NULL, best int NOT NULL,
   PRIMARY KEY (user_id, lang, level)
 );
+CREATE TABLE IF NOT EXISTS mistakes (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lang text NOT NULL CHECK (lang IN ('en','ru','uz')),
+  word text NOT NULL,
+  tr jsonb NOT NULL,
+  pos text, accent text
+);
+CREATE UNIQUE INDEX IF NOT EXISTS mistakes_unique ON mistakes (user_id, lang, lower(word));
+CREATE TABLE IF NOT EXISTS secrets (name text PRIMARY KEY, value text NOT NULL);
 CREATE TABLE IF NOT EXISTS attempts (key text NOT NULL, at timestamptz NOT NULL DEFAULT now());
 CREATE INDEX IF NOT EXISTS attempts_key ON attempts (key, at);
 COMMIT;`;
