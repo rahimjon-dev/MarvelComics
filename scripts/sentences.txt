@@ -711,3 +711,717 @@ The experiment ended with success. | Эксперимент закончился
 The spider made a web. | Паук сплёл паутину. | O‘rgimchak to‘r to‘qidi.
 My grandmother has a garden with pears. | У моей бабушки сад с грушами. | Buvimning nok bog‘i bor.
 The snow is melting in the mountains. | В горах тает снег. | Tog‘larda qor eriyapti.
+She had a prophetic dream. | Ей приснился вещий сон. | U bashoratli tush ko‘rdi.
+He is my old collaborator. | Он мой давний сотрудник. | U mening eski hamkasbim.
+Parents make sacrifices for their children. | Родители идут на жертвы ради детей. | Ota-onalar farzandlari uchun qurbonlik qiladi.
+The wicked wizard lived in a tower. | Злой волшебник жил в башне. | Yovuz sehrgar minorada yashagan.
+Our new classroom is spacious and bright. | Наш новый класс просторный и светлый. | Yangi sinfimiz keng va yorug‘.
+He is too naive to notice the lie. | Он слишком наивный, чтобы заметить ложь. | U yolg‘onni payqash uchun juda soddadil.
+The hero wore a black cloak. | Герой носил чёрный плащ. | Qahramon qora plash kiyardi.
+She picked a violet flower. | Она сорвала фиолетовый цветок. | U binafsharang gul uzdi.
+The new contract is advantageous for both sides. | Новый договор выгодный для обеих сторон. | Yangi shartnoma ikkala tomon uchun ham foydali.
+Here our paths diverge. | Здесь наши пути расходятся. | Shu yerda yo‘llarimiz ajraladi.
+His hostile look surprised me. | Его враждебный взгляд удивил меня. | Uning dushmanona nigohi meni hayron qoldirdi.
+The artist depicted a quiet village. | Художник изобразил тихую деревню. | Rassom sokin qishloqni tasvirladi.
+We had a candid conversation. | У нас был откровенный разговор. | Biz samimiy suhbat qurdik.
+A bearded man opened the door. | Дверь открыл бородатый мужчина. | Eshikni soqolli erkak ochdi.
+The clock has a complex mechanism. | У часов сложный механизм. | Soatning mexanizmi murakkab.
+The strap of my bag is broken. | Ремень моей сумки порвался. | Sumkamning tasmasi uzilib ketdi.
+Don't torment me with questions. | Не мучай меня вопросами. | Meni savollar bilan qiynama.
+Today we learn conditional sentences. | Сегодня мы изучаем условные предложения. | Bugun shartli gaplarni o‘rganamiz.
+His sudden joy was inexplicable. | Его внезапная радость была необъяснимой. | Uning to‘satdan quvonishi tushuntirib bo‘lmaydigan hol edi.
+The medicine passed clinical tests. | Лекарство прошло клинические испытания. | Dori klinik sinovlardan o‘tdi.
+Curiosity is inherent in every child. | Любопытство присуще каждому ребёнку. | Qiziquvchanlik har bir bolaga xos.
+The rope is thick and elastic. | Верёвка толстая и упругая. | Arqon qalin va elastik.
+It is stuffy here, open the window. | Здесь душно, открой окно. | Bu yer dim, derazani och.
+Discard the old papers. | Выкинь старые бумаги. | Eski qog‘ozlarni tashlab yubor.
+Draw a vertical line. | Нарисуй вертикальную линию. | Tik chiziq chiz.
+Participation is voluntary. | Участие добровольное. | Ishtirok etish ixtiyoriy.
+We should not resort to force. | Мы не должны прибегать к силе. | Biz kuch qo‘llashga o‘tmasligimiz kerak.
+He returned to his paternal home. | Он вернулся в отчий дом. | U ota uyiga qaytdi.
+He is an amateur, not a professional. | Он любитель, а не профессионал. | U professional emas, havaskor.
+The musician tuned his guitar. | Музыкант настроил гитару. | Musiqachi gitarasini sozladi.
+It was an instinctive movement. | Это было инстинктивное движение. | Bu beixtiyor harakat edi.
+Design has an aesthetic side too. | У дизайна есть и эстетическая сторона. | Dizaynning estetik tomoni ham bor.
+The cat's tail twitched. | Хвост кошки дёрнулся. | Mushukning dumi silkinib ketdi.
+Dry leaves rustle under our feet. | Сухие листья шуршат под ногами. | Quruq barglar oyoq ostida shitirlaydi.
+He was a pioneer of space science. | Он был пионером космической науки. | U koinot fanining kashshofi edi.
+The ocean is immense. | Океан необъятный. | Okean ulkan.
+Could you elaborate on your idea? | Вы можете пояснить свою идею? | Fikringizni batafsil tushuntira olasizmi?
+We came on a suburban train. | Мы приехали на пригородном поезде. | Biz shahar atrofidagi poyezdda keldik.
+The player is recovering from a knee trauma. | Игрок восстанавливается после травмы колена. | O‘yinchi tizza jarohatidan tuzalyapti.
+The dog is gnawing a bone. | Собака грызёт кость. | It suyak kemiryapti.
+The dentist found a cavity in my tooth. | Стоматолог нашёл полость в моём зубе. | Stomatolog tishimda bo‘shliq topdi.
+It is hard to formulate this thought. | Трудно сформулировать эту мысль. | Bu fikrni ifodalash qiyin.
+He sat in his customary place. | Он сел на своё обычное место. | U odatiy joyiga o‘tirdi.
+These boots are durable and warm. | Эти сапоги прочные и тёплые. | Bu etik chidamli va issiq.
+A goose is swimming in the pond. | В пруду плавает гусь. | Hovuzda g‘oz suzyapti.
+It was a tedious, long meeting. | Это было нудное, долгое собрание. | Bu zerikarli va uzoq majlis edi.
+The book left a profound impression. | Книга оставила глубокое впечатление. | Kitob chuqur taassurot qoldirdi.
+This jacket is made of synthetic fabric. | Эта куртка из синтетической ткани. | Bu kurtka sun’iy matodan tikilgan.
+Don't be so cynical about people. | Не будь таким циничным по отношению к людям. | Odamlarga bunchalik sinik bo‘lib qarama.
+This bureaucratic process takes months. | Этот бюрократический процесс длится месяцами. | Bu byurokratik jarayon oylab davom etadi.
+The peasant worked in the field all day. | Крестьянин весь день работал в поле. | Dehqon kun bo‘yi dalada ishladi.
+She works in a psychiatric clinic. | Она работает в психиатрической клинике. | U psixiatrik klinikada ishlaydi.
+I saw the silhouette of a tree in the fog. | Я увидел в тумане силуэт дерева. | Tumanda daraxt siluetini ko‘rdim.
+The company needs structural changes. | Компании нужны структурные изменения. | Kompaniyaga tuzilmaviy o‘zgarishlar kerak.
+There was irony in his voice. | В его голосе была ирония. | Uning ovozida kinoya bor edi.
+They made a geological map of the region. | Они составили геологическую карту района. | Ular hududning geologik xaritasini tuzdi.
+The law forbids the exploitation of children. | Закон запрещает эксплуатацию детей. | Qonun bolalar ekspluatatsiyasini taqiqlaydi.
+The long road exhausted us. | Долгая дорога измотала нас. | Uzoq yo‘l bizni holdan toydirdi.
+His monotonous voice made me sleepy. | От его монотонного голоса мне захотелось спать. | Uning bir xil ovozidan uyqum keldi.
+Maternal love has no limits. | Материнская любовь не имеет границ. | Ona mehrining chegarasi yo‘q.
+The compass has a magnetic needle. | У компаса магнитная стрелка. | Kompasning mili magnitli.
+We must break this vicious circle. | Мы должны разорвать этот порочный круг. | Biz bu yopiq doirani yorib chiqishimiz kerak.
+Resin is dripping from the pine. | С сосны капает смола. | Qarag‘aydan qatron tomyapti.
+Atmospheric pressure is low today. | Сегодня низкое атмосферное давление. | Bugun atmosfera bosimi past.
+A stately old man entered the hall. | В зал вошёл статный старик. | Zalga salobatli qariya kirdi.
+The vase stands in a niche in the wall. | Ваза стоит в нише в стене. | Guldon devordagi tokchada turibdi.
+People believed the words of the prophet. | Люди верили словам пророка. | Odamlar payg‘ambarning so‘zlariga ishondi.
+He received a large inheritance. | Он получил большое наследство. | U katta meros oldi.
+We must conserve water. | Мы должны беречь воду. | Biz suvni tejashimiz kerak.
+I like the simplicity of this design. | Мне нравится простота этого дизайна. | Menga bu dizaynning soddaligi yoqadi.
+Two universities collaborate on this project. | Два университета сотрудничают в этом проекте. | Ikki universitet bu loyihada hamkorlik qiladi.
+Nobody can compel you to agree. | Никто не может принудить тебя согласиться. | Hech kim seni rozi bo‘lishga majbur qila olmaydi.
+Her answer puzzled everyone. | Её ответ всех озадачил. | Uning javobi hammani o‘ylantirib qo‘ydi.
+Smiling uses many facial muscles. | Улыбка задействует много лицевых мышц. | Tabassum yuzga oid ko‘p mushaklarni ishlatadi.
+This is an ethical question. | Это моральный вопрос. | Bu axloqiy masala.
+The negligent worker lost the documents. | Нерадивый работник потерял документы. | Beparvo xodim hujjatlarni yo‘qotib qo‘ydi.
+Sleep deprivation is bad for your health. | Лишение сна вредно для здоровья. | Uyqudan mahrum qilish sog‘liqqa zarar.
+A deep hole gaped in the road. | На дороге зияла глубокая яма. | Yo‘lda chuqur o‘pqon ochilib turardi.
+The driver made a clever maneuver. | Водитель совершил ловкий маневр. | Haydovchi ustalik bilan manyovr qildi.
+Don't answer provocative questions. | Не отвечай на провокационные вопросы. | Provokatsion savollarga javob berma.
+There is no hostility between them. | Между ними нет неприязни. | Ular orasida adovat yo‘q.
+This assertion needs proof. | Это утверждение требует доказательств. | Bu da’vo isbot talab qiladi.
+The old clan lived in the mountains. | Старый клан жил в горах. | Qadimiy urug‘ tog‘larda yashagan.
+A new faction appeared in the parliament. | В парламенте появилась новая фракция. | Parlamentda yangi fraksiya paydo bo‘ldi.
+First the artist made a sketch. | Сначала художник сделал эскиз. | Avval rassom eskiz chizdi.
+She has a phenomenal memory. | У неё феноменальная память. | Uning xotirasi ajoyib.
+Lying to a friend is detestable. | Лгать другу отвратительно. | Do‘stga yolg‘on gapirish jirkanch.
+He could not bear such injustice. | Он не мог вынести такой несправедливости. | U bunday adolatsizlikka chiday olmadi.
+Reading is an integral part of learning. | Чтение неотъемлемая часть учёбы. | Kitob o‘qish ta’limning ajralmas qismi.
+The enterprising girl opened her own shop. | Предприимчивая девушка открыла свой магазин. | Ishbilarmon qiz o‘z do‘konini ochdi.
+The tailor sewed me a suit. | Портной сшил мне костюм. | Tikuvchi menga kostyum tikdi.
+She is the happy possessor of the prize. | Она счастливый обладатель приза. | U sovrinning baxtli sohibi.
+Thunder rumbled in the distance. | Вдали громыхал гром. | Uzoqda momaqaldiroq gumburladi.
+The heroine of the novel is very brave. | Героиня романа очень смелая. | Roman qahramoni juda jasur qiz.
+Don't flatter me, tell the truth. | Не льсти мне, скажи правду. | Menga xushomad qilma, rostini ayt.
+The psychiatrist listened to him attentively. | Психиатр внимательно его выслушал. | Psixiatr uni diqqat bilan tingladi.
+This plant is a parasite. | Это растение паразит. | Bu o‘simlik parazit.
+The radiator in the room is warm. | Батарея в комнате тёплая. | Xonadagi batareya iliq.
+He staggered from tiredness. | Он пошатнулся от усталости. | U charchoqdan gandiraklab ketdi.
+The rope is taut like a string. | Верёвка тугая, как струна. | Arqon tordek tarang.
+The timid boy hid behind his mother. | Робкий мальчик спрятался за маму. | Tortinchoq bola onasining orqasiga yashirindi.
+He preaches kindness to everyone. | Он проповедует доброту всем. | U hammaga yaxshilikni targ‘ib qiladi.
+The duration of the film is two hours. | Продолжительность фильма два часа. | Filmning davomiyligi ikki soat.
+Apricot trees bloom in March. | Абрикосы расцветают в марте. | O‘riklar martda gullaydi.
+His predecessor worked here for ten years. | Его предшественник работал здесь десять лет. | Uning o‘tmishdoshi bu yerda o‘n yil ishlagan.
+The doctor's consultation is free. | Консультация врача бесплатная. | Shifokor maslahati bepul.
+The carpenter made a new door. | Плотник сделал новую дверь. | Duradgor yangi eshik yasadi.
+Someone tried to hack the site. | Кто-то пытался взломать сайт. | Kimdir saytni xakerlik qilib buzmoqchi bo‘ldi.
+I bought a portable speaker. | Я купил портативную колонку. | Men ko‘chma kolonka sotib oldim.
+Bright fish swim in the aquarium. | В аквариуме плавают яркие рыбки. | Akvariumda rang-barang baliqlar suzadi.
+The ruthless ruler had no friends. | У беспощадного правителя не было друзей. | Shafqatsiz hukmdorning do‘sti yo‘q edi.
+Doctors isolated the sick patient. | Врачи изолировали больного. | Shifokorlar bemorni ajratib qo‘ydi.
+Snow is a rarity in our region. | Снег редкость в нашем крае. | Bizning yurtda qor noyob narsa.
+The hall has good acoustic qualities. | У зала хорошие акустические свойства. | Zalning akustik xususiyatlari yaxshi.
+Don't stray from the path. | Не сбейся с пути. | Yo‘ldan chiqib daydima.
+Luckily, the tumour was benign. | К счастью, опухоль была доброкачественной. | Xayriyatki, o‘sma xavfsiz ekan.
+Read the explanatory note first. | Сначала прочитай объяснительную записку. | Avval izohli xatni o‘qi.
+I liked the portrayal of the hero in the book. | Мне понравилось изображение героя в книге. | Menga kitobdagi qahramon tasviri yoqdi.
+It was a traumatic experience for the child. | Это был травматический опыт для ребёнка. | Bu bola uchun ruhiy jarohat yetkazuvchi voqea edi.
+The restoration of the mosque took five years. | Реставрация мечети заняла пять лет. | Masjidni tiklash besh yil davom etdi.
+Don't provoke the dog. | Не провоцируй собаку. | Itning g‘ashiga tegma.
+The old magician conjured by the fire. | Старый волшебник колдовал у огня. | Keksa sehrgar olov yonida sehrladi.
+His knowledge is superficial. | Его знания поверхностные. | Uning bilimi yuzaki.
+A panorama of the city opened before us. | Перед нами открылась панорама города. | Ko‘z oldimizda shahar manzarasi ochildi.
+A tactful person does not ask such things. | Тактичный человек о таком не спрашивает. | Odobli va ehtiyotkor odam bunday narsani so‘ramaydi.
+We heard the ceaseless noise of the waterfall. | Мы слышали непрекращающийся шум водопада. | Biz sharsharaning tinimsiz shovqinini eshitdik.
+A cup of tea after work is bliss. | Чашка чая после работы блаженство. | Ishdan keyin bir piyola choy rohat.
+These are only speculative ideas. | Это лишь умозрительные идеи. | Bular faqat taxminiy fikrlar.
+The voracious puppy ate everything. | Прожорливый щенок съел всё. | Ochko‘z kuchukcha hammasini yeb qo‘ydi.
+It was a spontaneous decision. | Это было спонтанное решение. | Bu kutilmagan qaror edi.
+Grandfather bequeathed the house to my father. | Дедушка завещал дом моему отцу. | Bobom uyni otamga meros qilib qoldirdi.
+This substance neutralizes the poison. | Это вещество нейтрализует яд. | Bu modda zaharni zararsizlantiradi.
+One half is a simple fraction. | Одна вторая простая дробь. | Ikkidan bir oddiy kasr.
+We drove past wooded hills. | Мы ехали мимо лесистых холмов. | Biz o‘rmonli tepaliklar yonidan o‘tdik.
+The editor corrected the stylistic mistakes. | Редактор исправил стилистические ошибки. | Muharrir uslubiy xatolarni tuzatdi.
+She crumbled bread for the birds. | Она крошила хлеб птицам. | U qushlarga non ushatib berdi.
+After an hour we had a short respite. | Через час у нас была короткая передышка. | Bir soatdan keyin biroz nafas rostladik.
+The watchmaker works with great precision. | Часовщик работает с большой точностью. | Soatsoz katta aniqlik bilan ishlaydi.
+This city has existed since antiquity. | Этот город существует с древности. | Bu shahar antik davrdan beri mavjud.
+What a ludicrous excuse! | Какая смешная отговорка! | Qanday bema’ni bahona!
+The work was done in conformity with the law. | Работа выполнена в соответствии с законом. | Ish qonunga muvofiqlikda bajarildi.
+The lake was tranquil in the morning. | Утром озеро было безмятежным. | Ertalab ko‘l xotirjam edi.
+The lamp shed a soft light. | Лампа источала мягкий свет. | Chiroq mayin nur taratdi.
+He is a fanatic supporter of his team. | Он фанатичный болельщик своей команды. | U o‘z jamoasining mutaassib muxlisi.
+These monuments are the legacy of our ancestors. | Эти памятники наследие наших предков. | Bu yodgorliklar ajdodlarimiz merosi.
+He scrutinized the old photo. | Он внимательно всмотрелся в старое фото. | U eski suratga sinchiklab qaradi.
+There are crumbs on the table. | На столе крошки. | Stol ustida non uvoqlari bor.
+The wrestler is tall and muscular. | Борец высокий и мускулистый. | Kurashchi baland bo‘yli va muskulli.
+The army repelled the attack. | Армия отбила атаку. | Qo‘shin hujumni qaytardi.
+I like the realism of this painting. | Мне нравится реализм этой картины. | Menga bu rasmning realizmi yoqadi.
+The app has an intuitive menu. | У приложения интуитивное меню. | Ilovaning menyusi intuitiv.
+The doctor chose symptomatic treatment. | Врач выбрал симптоматическое лечение. | Shifokor simptomatik davolashni tanladi.
+A cold shower refreshed me. | Холодный душ меня освежил. | Sovuq dush meni tetiklashtirdi.
+Every child has a latent talent. | У каждого ребёнка есть скрытый талант. | Har bir bolada yashirin iste’dod bor.
+She studies the violin at the conservatory. | Она учится играть на скрипке в консерватории. | U konservatoriyada skripka o‘rganadi.
+The signature is only a formality. | Подпись лишь формальность. | Imzo faqat rasmiyatchilik.
+His cynicism upset everybody. | Его цинизм всех расстроил. | Uning sinikligi hammani xafa qildi.
+Be wary of strangers on the internet. | Будь осторожен с незнакомцами в интернете. | Internetda notanishlardan ehtiyotkor bo‘l.
+The judge announced the verdict. | Судья огласил приговор. | Sudya hukmni e’lon qildi.
+The meaning of this poem is obscure. | Смысл этого стихотворения неясен. | Bu she’rning ma’nosi mavhum.
+We are for the inclusion of all children. | Мы за включение всех детей. | Biz barcha bolalarni jalb qilish tarafdorimiz.
+He craves fame and success. | Он жаждет славы и успеха. | U shon-shuhrat va muvaffaqiyatga tashna.
+Don't scoff at other people's dreams. | Не издевайся над чужими мечтами. | Birovning orzusini masxara qilma.
+The sequel is better than the first film. | Продолжение лучше первого фильма. | Davomi birinchi filmdan yaxshiroq.
+The book was born from their collaboration. | Книга родилась из их сотрудничества. | Kitob ularning hamkorligidan tug‘ildi.
+Plaster fell off the old wall. | Со старой стены упала штукатурка. | Eski devordan suvoq ko‘chib tushdi.
+The preacher spoke about patience. | Проповедник говорил о терпении. | Vaiz sabr haqida gapirdi.
+There is a buffer zone between the countries. | Между странами есть буферная зона. | Mamlakatlar orasida bufer hudud bor.
+A refreshing drink is good in the heat. | Прохладительный напиток хорош в жару. | Jaziramada tetiklashtiruvchi ichimlik yaxshi.
+We went for an aimless walk. | Мы вышли на бесцельную прогулку. | Biz maqsadsiz sayrga chiqdik.
+He tried to bribe the official. | Он пытался подкупить чиновника. | U amaldorga pora bermoqchi bo‘ldi.
+This is a simple linear equation. | Это простое линейное уравнение. | Bu oddiy chiziqli tenglama.
+An irate customer shouted at the seller. | Гневный покупатель кричал на продавца. | G‘azablangan xaridor sotuvchiga baqirdi.
+He wrote the screenplay in a month. | Он написал сценарий за месяц. | U ssenariyni bir oyda yozdi.
+The law obliges us to pay taxes. | Закон обязывает нас платить налоги. | Qonun bizga soliq to‘lash majburiyatini yuklaydi.
+A real gourmet will love this restaurant. | Настоящему гурману понравится этот ресторан. | Haqiqiy gurmega bu restoran yoqadi.
+The apprentice learns from the master. | Ученик учится у мастера. | Shogird ustadan o‘rganadi.
+The wheel rotates slowly. | Колесо медленно вращается. | G‘ildirak sekin aylanadi.
+The writer portrays the life of simple people. | Писатель изображает жизнь простых людей. | Yozuvchi oddiy odamlar hayotini tasvirlaydi.
+Advertising is often manipulation. | Реклама часто манипуляция. | Reklama ko‘pincha manipulyatsiya.
+Check the technical specification. | Проверь техническую спецификацию. | Texnik spetsifikatsiyani tekshir.
+His discourse on art was interesting. | Его рассуждение об искусстве было интересным. | Uning san’at haqidagi mulohazasi qiziq edi.
+Italy is on a peninsula. | Италия находится на полуострове. | Italiya yarimorolda joylashgan.
+A succession of events changed his life. | Последовательность событий изменила его жизнь. | Voqealar seriyasi uning hayotini o‘zgartirdi.
+Blood circulates through the body. | Кровь циркулирует по телу. | Qon tanada aylanib tarqaladi.
+She looked at him with disdain. | Она посмотрела на него с презрением. | U unga nafrat bilan qaradi.
+Our neighbour is a kind eccentric. | Наш сосед добрый чудак. | Qo‘shnimiz mehribon, g‘alati odam.
+He is a quiet and compliant employee. | Он тихий и сговорчивый работник. | U tinch va ko‘ngilchan xodim.
+Semurg is a mythological bird. | Семург мифологическая птица. | Semurg‘ mifologik qush.
+The difference is negligible. | Разница незначительная. | Farqi arzimas.
+A dark ship loomed in the fog. | В тумане замаячил тёмный корабль. | Tuman ichidan qora kema ko‘rindi.
+The old wardrobe is too bulky. | Старый шкаф слишком громоздкий. | Eski shkaf juda noqulay va katta hajmli.
+Everyone has their own individuality. | У каждого своя индивидуальность. | Har kimning o‘ziga xosligi bor.
+A snail moves very slowly. | Улитка движется очень медленно. | Shilliqqurt juda sekin yuradi.
+He published a revealing article. | Он опубликовал обличительную статью. | U ko‘p narsani ochib beruvchi maqola chop etdi.
+Let's not speculate, let's ask him. | Не будем гадать, спросим его. | Taxmin qilmaylik, undan so‘raylik.
+I don't believe in flattery. | Я не верю в лесть. | Men xushomadga ishonmayman.
+She is a conscientious student. | Она добросовестная студентка. | U tirishqoq va vijdonli talaba.
+The children play in the adjoining room. | Дети играют в смежной комнате. | Bolalar chegaradosh xonada o‘ynayapti.
+The poet immortalized his city. | Поэт увековечил свой город. | Shoir o‘z shahrini abadiylashtirdi.
+Chess develops the intellect. | Шахматы развивают интеллект. | Shaxmat aqlni rivojlantiradi.
+The peacock spread its tail. | Павлин распустил хвост. | Tovus dumini yoydi.
+The kitchen needs good ventilation. | Кухне нужна хорошая вентиляция. | Oshxonaga yaxshi shamollatish kerak.
+The likelihood of rain is high. | Вероятность дождя высокая. | Yomg‘ir yog‘ish ehtimoli katta.
+He lives in spartan conditions. | Он живёт в спартанских условиях. | U juda oddiy sharoitda yashaydi.
+He got rich through speculation. | Он разбогател на спекуляции. | U chayqovchilik orqali boyidi.
+The factory works with antiquated machines. | Завод работает на устаревших станках. | Zavod eskirgan dastgohlarda ishlaydi.
+The girl clutched the coin in her hand. | Девочка зажала монету в руке. | Qizcha tangani qo‘lida mahkam changalladi.
+The player wore a red jersey. | Игрок был в красной фуфайке. | O‘yinchi qizil sport futbolkasida edi.
+Music has an effect on the human psyche. | Музыка влияет на психику человека. | Musiqa inson ruhiyatiga ta’sir qiladi.
+A cynic trusts nobody. | Циник никому не доверяет. | Sinik odam hech kimga ishonmaydi.
+The physicist explained electric induction. | Физик объяснил электрическую индукцию. | Fizik elektr induksiyani tushuntirdi.
+He clenched his fists. | Он сжал кулаки. | U mushtumini tugdi.
+The old man plays the fiddle. | Старик играет на скрипке. | Qariya skripka chaladi.
+He spoke with deep conviction. | Он говорил с глубокой убеждённостью. | U chuqur e’tiqod bilan gapirdi.
+Green sprouts appeared in spring. | Весной появились зелёные ростки. | Bahorda yashil novdalar paydo bo‘ldi.
+Scientists study soil degradation. | Учёные изучают деградацию почвы. | Olimlar tuproqning yomonlashishini o‘rganadi.
+He is a connoisseur of old music. | Он знаток старой музыки. | U eski musiqa bilimdoni.
+Chill the juice before the guests come. | Остуди сок до прихода гостей. | Mehmonlar kelguncha sharbatni sovut.
+Ornamental plants grow by the house. | У дома растут декоративные растения. | Uy yonida bezak o‘simliklari o‘sadi.
+Let's swap places. | Давай обменяемся местами. | Kel, joylarimizni almashtiramiz.
+His smile was hypocritical. | Его улыбка была лицемерной. | Uning tabassumi ikkiyuzlama edi.
+We took provisions for three days. | Мы взяли провизию на три дня. | Biz uch kunlik yo‘l ozuqasini oldik.
+They play billiards in the evening. | Вечером они играют в бильярд. | Ular kechqurun bilyard o‘ynaydi.
+The prices there are prohibitive. | Цены там просто неподъёмные. | U yerda narxlar juda qimmat.
+Do some stretching before you run. | Сделай растяжку перед бегом. | Yugurishdan oldin cho‘zish mashqini qil.
+Helping strangers is an altruistic act. | Помощь незнакомцам альтруистический поступок. | Notanishlarga yordam berish fidoyi ish.
+A ferocious wolf ran out of the forest. | Из леса выбежал свирепый волк. | O‘rmondan dahshatli bo‘ri chiqib keldi.
+He sprawled on the sofa. | Он развалился на диване. | U divanda yastanib o‘tirdi.
+The rain was salvation for the farmers. | Дождь стал спасением для фермеров. | Yomg‘ir fermerlar uchun najot bo‘ldi.
+Such words are degrading. | Такие слова унизительные. | Bunday so‘zlar xo‘rlovchi.
+His pride alienated his friends. | Его гордость оттолкнула друзей. | Kibri do‘stlarini begonalashtirdi.
+People haggle at the bazaar. | На базаре люди торгуются. | Bozorda odamlar savdolashadi.
+His apprenticeship lasted two years. | Его учение у мастера длилось два года. | Uning hunar o‘rganishi ikki yil davom etdi.
+Our garden adjoins the park. | Наш сад прилегает к парку. | Bog‘imiz parkka chegaradosh.
+Our guide was very knowledgeable. | Наш гид был очень знающим. | Gidimiz juda bilimdon edi.
+The director praised his subordinate. | Директор похвалил своего подчинённого. | Direktor qo‘l ostidagi xodimini maqtadi.
+Never degrade another person. | Никогда не унижай другого человека. | Hech qachon boshqa odamni kamsitma.
+New shoes gave me a blister. | От новых туфель у меня появился пузырь. | Yangi poyabzaldan oyog‘imda pufakcha chiqdi.
+The game was lacklustre. | Игра была тусклой. | O‘yin zerikarli o‘tdi.
+He fell asleep from fatigue. | Он заснул от усталости. | U charchoqdan uxlab qoldi.
+The victorious team returned home. | Победоносная команда вернулась домой. | G‘olib jamoa uyga qaytdi.
+We prepared for the worst scenario. | Мы готовились к худшему сценарию. | Biz eng yomon ssenariyga tayyorlandik.
+It was an insensitive remark. | Это было бесчувственное замечание. | Bu hissiz gap edi.
+My intuition did not fail me. | Интуиция меня не подвела. | Ichki sezgim meni aldamadi.
+He plunged into the cold water. | Он окунулся в холодную воду. | U sovuq suvga sho‘ng‘idi.
+Both sides want the cessation of the war. | Обе стороны хотят прекращения войны. | Ikkala tomon urushni tugatishni istaydi.
+The author cites an old proverb. | Автор цитирует старую пословицу. | Muallif eski maqolni keltiradi.
+It was his first transatlantic flight. | Это был его первый заокеанский перелёт. | Bu uning birinchi transatlantik parvozi edi.
+The charter of the club has ten points. | В уставе клуба десять пунктов. | Klub nizomida o‘nta band bor.
+Children are more resilient than we think. | Дети крепче, чем мы думаем. | Bolalar biz o‘ylagandan ko‘ra chidamli.
+They salvaged the cargo from the ship. | Они спасали груз с корабля. | Ular kemadan yukni qutqarib oldi.
+The old man wrote his testament. | Старик написал завещание. | Qariya vasiyatnomasini yozdi.
+He lapsed into silence. | Он впал в молчание. | U jim bo‘lib qoldi.
+She received a bouquet of roses. | Она получила букет роз. | U atirgullar guldastasini oldi.
+Books saved me from tedium on the train. | Книги спасли меня от скуки в поезде. | Poyezdda kitoblar meni zerikarlilikdan qutqardi.
+The museum has a rare specimen of a butterfly. | В музее есть редкий экземпляр бабочки. | Muzeyda kapalakning noyob namunasi bor.
+We walked at a sedate pace. | Мы шли степенным шагом. | Biz shoshilmasdan yurdik.
+Grandfather grumbles about the weather. | Дедушка ворчит на погоду. | Bobom ob-havodan to‘ng‘illaydi.
+The mechanic wears blue overalls. | Механик носит синий комбинезон. | Mexanik ko‘k kombinezon kiyadi.
+In autumn farmers reap the wheat. | Осенью фермеры жнут пшеницу. | Kuzda dehqonlar bug‘doy hosilini yig‘adi.
+Bears hibernate in dens. | Медведи зимуют в берлогах. | Ayiqlar inlarida qishlaydi.
+The view was staggering. | Вид был потрясающий. | Manzara hayratlanarli edi.
+He felt remorse for his words. | Он почувствовал раскаяние за свои слова. | U aytgan gaplari uchun pushaymonlik his qildi.
+We ate a succulent peach. | Мы съели сочный персик. | Biz shirali shaftoli yedik.
+The class comprises thirty pupils. | Класс насчитывает тридцать учеников. | Sinf o‘ttiz o‘quvchini o‘z ichiga oladi.
+She has a placid character. | У неё безмятежный характер. | Uning fe’li osoyishta.
+They used his naivety. | Они воспользовались его наивностью. | Ular uning soddaligidan foydalandi.
+I detest lies. | Я ненавижу ложь. | Men yolg‘ondan nafratlanaman.
+The bird feeds its offspring. | Птица кормит своё потомство. | Qush avlodini boqadi.
+We heard startling news. | Мы услышали поразительную новость. | Biz hayratlanarli yangilik eshitdik.
+The mountaineer reached the top. | Альпинист достиг вершины. | Alpinist cho‘qqiga chiqdi.
+The theatre has a rich repertory. | У театра богатый репертуар. | Teatrning repertuari boy.
+The exterior of the building is simple. | Внешность здания простая. | Binoning tashqi tomoni oddiy.
+Everyone got used to his oddity. | Все привыкли к его странности. | Hamma uning g‘alatiligiga ko‘nikdi.
+The kitten made a tangle of the wool. | Котёнок запутал клубок шерсти. | Mushukcha junni chigal qilib yubordi.
+Sedentary work is bad for the back. | Сидячая работа вредна для спины. | O‘tirib ishlanadigan ish belga zarar.
+She is methodical in her work. | Она методична в работе. | U ishida tizimli.
+He forfeited the right to vote. | Он лишился права голоса. | U ovoz berish huquqini boy berdi.
+He feels insecure among new people. | Он чувствует себя неуверенно среди новых людей. | U yangi odamlar orasida o‘ziga ishonmaydigan bo‘lib qoladi.
+He wrenched the handle off the door. | Он вывернул ручку из двери. | U eshik tutqichini sug‘urib chiqarib oldi.
+The monument perpetuates their memory. | Памятник увековечит их память. | Yodgorlik ularning xotirasini abadiylashtiradi.
+She answered with great tact. | Она ответила с большой деликатностью. | U katta odob bilan javob berdi.
+I love creamy ice cream. | Я люблю сливочное мороженое. | Men qaymoqli muzqaymoqni yaxshi ko‘raman.
+The worker drilled a hole in the wall. | Рабочий сверлил дыру в стене. | Ishchi devorda teshik burg‘uladi.
+The fiddler played at the wedding. | Скрипач играл на свадьбе. | To‘yda skripkachi chaldi.
+My fingers stiffened from the cold. | Мои пальцы одеревенели от холода. | Barmoqlarim sovuqdan qotib qoldi.
+She gave him a scornful smile. | Она одарила его презрительной улыбкой. | U unga mensimaydigan tabassum qildi.
+The carrier took our bags. | Носильщик взял наши сумки. | Yuk tashuvchi sumkalarimizni oldi.
+His smug face annoyed me. | Его самодовольное лицо меня раздражало. | Uning manman yuzi jahlimni chiqardi.
+The review was very complimentary. | Отзыв был очень лестный. | Taqriz juda maqtovli edi.
+They wrangled over every penny. | Они препирались из-за каждой копейки. | Ular har bir tiyin uchun janjallashdi.
+The new road bypasses the city. | Новая дорога идёт в обход города. | Yangi yo‘l shaharni aylanib o‘tadi.
+Ventilate the room before sleep. | Проветри комнату перед сном. | Uxlashdan oldin xonani shamollat.
+The snow impeded our movement. | Снег затруднил наше движение. | Qor harakatimizni qiyinlashtirdi.
+Her energy is inexhaustible. | Её энергия неиссякаемая. | Uning g‘ayrati tuganmas.
+The project is in compliance with the rules. | Проект в соответствии с правилами. | Loyiha qoidalarga muvofiqlikda bajarilgan.
+A hedgehog lives in our garden. | В нашем саду живёт ёжик. | Bog‘imizda tipratikan yashaydi.
+The river abounds in fish. | Река изобилует рыбой. | Daryoda baliq ko‘p.
+All drivers must comply with the rules. | Все водители должны соблюдать правила. | Hamma haydovchi qoidalarga bo‘ysunishi kerak.
+She works on an advisory council. | Она работает в консультативном совете. | U maslahat beruvchi kengashda ishlaydi.
+The letter was cold and impersonal. | Письмо было холодным и безличным. | Xat sovuq va shaxssiz edi.
+Fear is an impediment to success. | Страх препятствие для успеха. | Qo‘rquv muvaffaqiyatga g‘ov.
+The small cafe has a homely feel. | В маленьком кафе по-домашнему уютно. | Kichik kafe juda shinam.
+The cat pounced on the mouse. | Кошка набросилась на мышь. | Mushuk sichqonga tashlandi.
+A gem shone in her ring. | В её кольце сияла драгоценность. | Uning uzugida javohir porlardi.
+Water runs through a fissure in the rock. | Вода течёт через расщелину в скале. | Suv qoyadagi yoriqdan oqadi.
+The usher showed us to our seats. | Билетёр проводил нас к нашим местам. | Xizmatchi bizga joyimizni ko‘rsatdi.
+The evening was chilly. | Вечер был холодноватый. | Oqshom sovuqqina edi.
+He stoked the fire in the stove. | Он шуровал огонь в печи. | U pechkadagi olovni kovladi.
+The only drawback is the price. | Единственный минус это цена. | Yagona kamchiligi narxi.
+The palace grounds are beautiful. | Территория дворца красивая. | Saroy hududi go‘zal.
+People domesticated the horse long ago. | Люди давно приручили лошадь. | Odamlar otni qadimda xonakilashtirgan.
+I am a realist, not a dreamer. | Я реалист, а не мечтатель. | Men xayolparast emas, realistman.
+The hedgehog wakes after hibernation. | Ёжик просыпается после зимовки. | Tipratikan qishki uyqudan uyg‘onadi.
+The people suffered persecution. | Народ терпел преследование. | Xalq ta’qibga uchradi.
+Good posture is important for health. | Правильная поза важна для здоровья. | To‘g‘ri holatda o‘tirish sog‘liq uchun muhim.
+The bulk of the work is done. | Основная часть работы сделана. | Ishning asosiy salmog‘i bajarildi.
+We crossed the lake in a canoe. | Мы переплыли озеро на челноке. | Biz ko‘lni kanoeda kesib o‘tdik.
+Stop harassing people with calls. | Перестань донимать людей звонками. | Odamlarni qo‘ng‘iroq bilan bezovta qilishni bas qil.
+This seat is unoccupied. | Это место незанятое. | Bu joy band emas.
+The demise of the empire was sudden. | Кончина империи была внезапной. | Imperiyaning tanazzuli to‘satdan bo‘ldi.
+She is an avid reader. | Она страстная читательница. | U ishtiyoqmand kitobxon.
+The debt became unmanageable. | Долг стал неподъёмным. | Qarz chegarasiz bo‘lib ketdi.
+I concur with your opinion. | Я согласен с вашим мнением. | Men siz bilan fikrdoshman.
+The people revere their poet. | Народ чтит своего поэта. | Xalq o‘z shoirini hurmat qiladi.
+The metal fused in the fire. | Металл расплавился в огне. | Metall olovda erib ketdi.
+She is a versatile artist. | Она разносторонний художник. | U ko‘p qirrali san’atkor.
+It was a crude drawing. | Это был грубый рисунок. | Bu qo‘pol chizilgan rasm edi.
+He wrote a scathing review. | Он написал хлёсткий отзыв. | U achchiq taqriz yozdi.
+What an ingenious solution! | Какое изобретательное решение! | Qanday zukko yechim!
+The pages are held by a staple. | Страницы скрепляет скоба. | Varaqlarni mix ushlab turibdi.
+Remove the superfluous words. | Убери лишние слова. | Ortiqcha so‘zlarni olib tashla.
+Cosmic dust falls to the Earth. | Космическая пыль падает на Землю. | Kosmik chang Yerga tushadi.
+My uncle is a taciturn man. | Мой дядя молчаливый человек. | Amakim kamgap odam.
+He was born in a provincial town. | Он родился в провинциальном городе. | U viloyatcha bir shaharda tug‘ilgan.
+Autumn brings me melancholy. | Осень навевает на меня грусть. | Kuz menga g‘amginlik keltiradi.
+He gave a contemptuous laugh. | Он издал презрительный смешок. | U nafrat bilan kuldi.
+The change was almost imperceptible. | Перемена была почти незаметной. | O‘zgarish deyarli sezilmas edi.
+The utilization of solar energy is growing. | Использование солнечной энергии растёт. | Quyosh energiyasidan foydalanish o‘syapti.
+This is a secular school. | Это светская школа. | Bu dunyoviy maktab.
+The interrogation lasted all night. | Допрос длился всю ночь. | So‘roq tun bo‘yi davom etdi.
+We need a qualitative change. | Нам нужно качественное изменение. | Bizga sifat jihatidan o‘zgarish kerak.
+Sleep is a physiological need. | Сон физиологическая потребность. | Uyqu fiziologik ehtiyoj.
+Her hysterical laugh scared us. | Её истерический смех нас напугал. | Uning isterik kulgisi bizni qo‘rqitdi.
+He wears an outmoded hat. | Он носит старомодную шляпу. | U eski urfdagi shlyapa kiyadi.
+Two cars collided at the corner. | На углу столкнулись две машины. | Ikki mashina burchakda to‘qnashdi.
+There was no malice in his words. | В его словах не было злости. | Uning gapida yovuzlik yo‘q edi.
+The tenacious plant grows on rocks. | Цепкое растение растёт на скалах. | Chidamli o‘simlik qoyalarda o‘sadi.
+The winner was magnanimous. | Победитель был великодушным. | G‘olib olijanob edi.
+It was a tactical mistake. | Это была тактическая ошибка. | Bu taktik xato edi.
+Cotton is a valuable commodity. | Хлопок ценный товар. | Paxta qimmatli mahsulot.
+He lost his equilibrium and fell. | Он потерял равновесие и упал. | U muvozanatini yo‘qotib yiqildi.
+They took punitive measures. | Они приняли карательные меры. | Ular jazolovchi choralar ko‘rdi.
+The police interrogated the witness. | Полиция допрашивала свидетеля. | Politsiya guvohni so‘roq qildi.
+This is an autonomous region. | Это автономный регион. | Bu mustaqil boshqariladigan hudud.
+Don't get upset over trifles. | Не расстраивайся из-за пустяков. | Arzimas narsa uchun xafa bo‘lma.
+The haughty queen spoke to nobody. | Надменная королева ни с кем не говорила. | Kibrli malika hech kim bilan gaplashmasdi.
+This is only a conjecture. | Это только догадка. | Bu faqat taxmin.
+The light in the picture is diffuse. | Свет на картине расплывчатый. | Rasmdagi yorug‘lik noaniq.
+It sounds paradoxical, but it is true. | Звучит парадоксально, но это правда. | Bu paradoksal eshitiladi, lekin rost.
+He never forgave the treachery. | Он так и не простил предательство. | U xiyonatni hech qachon kechirmadi.
+Games develop spatial thinking. | Игры развивают пространственное мышление. | O‘yinlar fazoviy tafakkurni rivojlantiradi.
+We must economize on electricity. | Мы должны экономить электричество. | Biz elektrni tejashimiz kerak.
+Change one parameter at a time. | Меняй по одному параметру. | Har safar bitta parametrni o‘zgartir.
+The noise slowly diminished. | Шум постепенно уменьшился. | Shovqin asta-sekin kamaydi.
+She carried a sheaf of papers. | Она несла связку бумаг. | U bir bog‘ qog‘oz ko‘tarib ketayotgan edi.
+Honesty is his main merit. | Честность его главное достоинство. | Halollik uning asosiy fazilati.
+We heard a melodious song. | Мы услышали мелодичную песню. | Biz ohangdor qo‘shiq eshitdik.
+He has an antediluvian telephone. | У него допотопный телефон. | Uning juda eski telefoni bor.
+The scientist proved his hypothesis. | Учёный доказал свою гипотезу. | Olim o‘z gipotezasini isbotladi.
+It was a rhetorical question. | Это был риторический вопрос. | Bu ritorik savol edi.
+The king banished the poet. | Король изгнал поэта. | Qirol shoirni surgun qildi.
+The detective examined the corpse. | Детектив осмотрел труп. | Detektiv jasadni ko‘zdan kechirdi.
+He has an angular face. | У него угловатое лицо. | Uning yuzi burchakli.
+A whirlwind lifted the leaves. | Вихрь поднял листья. | Quyun barglarni ko‘tarib ketdi.
+They prolonged the holiday by a week. | Они продлили отпуск на неделю. | Ular ta’tilni bir haftaga uzaytirdi.
+Don't listen to malicious gossip. | Не слушай злобные сплетни. | G‘arazli g‘iybatlarga quloq solma.
+Imagine a hypothetical situation. | Представь вымышленную ситуацию. | Faraziy vaziyatni tasavvur qil.
+Menacing clouds covered the sky. | Угрожающие тучи закрыли небо. | Tahdidli bulutlar osmonni qopladi.
+The puppies frolic on the grass. | Щенки балуются на траве. | Kuchukchalar o‘t ustida hazillashadi.
+The old edifice stands in the centre. | Старое здание стоит в центре. | Eski imorat markazda turibdi.
+A nail protrudes from the wall. | Из стены торчит гвоздь. | Devordan mix chiqib turibdi.
+Don't react to the provocation. | Не реагируй на провокацию. | Ig‘voga e’tibor berma.
+The candle singed her hair. | Свеча опалила ей волосы. | Sham uning sochini kuydirib oldi.
+His help was more of a hindrance. | Его помощь была скорее помехой. | Uning yordami ko‘proq to‘siq bo‘ldi.
+There is a correlation between sleep and health. | Есть соотношение между сном и здоровьем. | Uyqu va sog‘liq orasida korrelyatsiya bor.
+Reading develops cognitive skills. | Чтение развивает познавательные способности. | Kitob o‘qish kognitiv ko‘nikmalarni rivojlantiradi.
+The apostle travelled to many cities. | Апостол побывал во многих городах. | Havoriy ko‘p shaharlarga borgan.
+The crowd dispersed quietly. | Толпа тихо рассеялась. | Olomon jimgina tarqaldi.
+He contrived to finish on time. | Он умудрился закончить вовремя. | U bir amallab vaqtida tugatdi.
+Iron ore is found in these mountains. | В этих горах есть железная руда. | Bu tog‘larda temir ruda bor.
+Experts checked the authenticity of the painting. | Эксперты проверили подлинность картины. | Mutaxassislar rasmning haqiqiyligini tekshirdi.
+The meteorological station is on the hill. | Метеорологическая станция на холме. | Meteorologik stansiya tepalikda.
+Old songs make me nostalgic. | Старые песни вызывают ностальгические чувства. | Eski qo‘shiqlar menda sog‘inchli tuyg‘u uyg‘otadi.
+Mother reconciled the brothers. | Мама мирила братьев. | Onam aka-ukalarni yarashtirdi.
+The glass of the door is opaque. | Стекло двери непрозрачное. | Eshikning oynasi xira.
+He leads a solitary life. | Он ведёт обособленную жизнь. | U odamovi hayot kechiradi.
+The knight brandished his sword. | Рыцарь размахивал мечом. | Ritsar qilichini silkitdi.
+She squints in the bright sun. | Она щурится на ярком солнце. | U yorqin quyoshda ko‘zini qisib qaraydi.
+The effect was instantaneous. | Эффект был мгновенный. | Ta’siri darhol bilindi.
+Her voice quivered with excitement. | Её голос дрожал от волнения. | Uning ovozi hayajondan titradi.
+The poet returned from banishment. | Поэт вернулся из изгнания. | Shoir surgundan qaytdi.
+She writes lyrical poems. | Она пишет лирические стихи. | U lirik she’rlar yozadi.
+Safety is of paramount importance. | Безопасность имеет первостепенное значение. | Xavfsizlik birinchi darajali ahamiyatga ega.
+The deer hid in the thicket. | Олень спрятался в чаще. | Bug‘u butazorga yashirindi.
+This bridge is a marvel of engineering. | Этот мост чудо инженерии. | Bu ko‘prik muhandislik mo‘jizasi.
+He was arrested after a denunciation. | Его арестовали после доноса. | U fosh qilingandan keyin hibsga olindi.
+He did menial work for years. | Он годами делал чёрную работу. | U yillar davomida qora ish qildi.
+The pay is proportional to the work. | Оплата пропорциональна работе. | Haq ishga mutanosib.
+I love the solitude of the mountains. | Я люблю одиночество в горах. | Men tog‘lardagi tanholikni yaxshi ko‘raman.
+Grandfather told us a wise parable. | Дедушка рассказал нам мудрую притчу. | Bobom bizga dono masal aytib berdi.
+I understood his allusion at once. | Я сразу понял его намёк. | Men uning ishorasini darhol tushundim.
+We keep these books for posterity. | Мы храним эти книги для потомства. | Biz bu kitoblarni kelajak avlodlar uchun saqlaymiz.
+The contract stipulates the price. | Цена обусловлена договором. | Shartnoma narxni shart qilib qo‘yadi.
+The spire of the tower is golden. | Шпиль башни золотой. | Minora uchi oltin rangda.
+The teacher prepared methodological advice. | Учитель подготовил методологические советы. | O‘qituvchi metodologik maslahatlar tayyorladi.
+Connect the wire to the electrode. | Подключи провод к электроду. | Simni elektrodga ula.
+Make an interrogative sentence. | Составь вопросительное предложение. | So‘roqli gap tuz.
+He chose a quiet monastic life. | Он выбрал тихую монашескую жизнь. | U sokin monastir hayotini tanladi.
+Wind helps the dispersal of seeds. | Ветер помогает рассеиванию семян. | Shamol urug‘larning tarqalishiga yordam beradi.
+It was a callous answer. | Это был бездушный ответ. | Bu bag‘ritosh javob edi.
+Nobody is infallible. | Никто не является непогрешимым. | Hech kim xatosiz emas.
+She gave him a disdainful look. | Она бросила на него пренебрежительный взгляд. | U unga nafrat bilan qaradi.
+An old locomotive stands at the station. | На станции стоит старый локомотив. | Stansiyada eski lokomotiv turibdi.
+The campaign had an ignominious end. | Поход имел бесславный конец. | Yurish sharmandali tugadi.
+The food was simple but palatable. | Еда была простой, но вкусной. | Ovqat oddiy, lekin mazali edi.
+The journalist met his informant. | Журналист встретился со своим осведомителем. | Jurnalist o‘z axborotchisi bilan uchrashdi.
+Wash the residue off the plate. | Смой остаток с тарелки. | Likopchadagi qoldiqni yuv.
+She lamented the lost years. | Она сетовала на потерянные годы. | U yo‘qotilgan yillardan afsuslandi.
+His decision is irrevocable. | Его решение бесповоротное. | Uning qarori qaytarib bo‘lmaydigan.
+Fame is ephemeral. | Слава эфемерная вещь. | Shuhrat o‘tkinchi.
+His plans never materialized. | Его планы так и не осуществились. | Uning rejalari amalga oshmadi.
+Doctors study avian flu. | Врачи изучают птичий грипп. | Shifokorlar qushlarga oid grippni o‘rganadi.
+The furniture is plain and utilitarian. | Мебель простая и утилитарная. | Mebel oddiy va utilitar.
+Indignant neighbours came to complain. | Возмущённые соседи пришли жаловаться. | Norozi qo‘shnilar shikoyat qilgani keldi.
+Their reconciliation made everyone happy. | Их примирение всех обрадовало. | Ularning yarashishi hammani xursand qildi.
+The cloud was an amorphous mass. | Облако было аморфной массой. | Bulut amorf bir massa edi.
+We need to secure the door. | Нам нужно обезопасить дверь. | Biz eshikni himoyalashimiz kerak.
+The curator opened the exhibition. | Куратор открыл выставку. | Kurator ko‘rgazmani ochdi.
+The gymnast did an acrobatic jump. | Гимнаст сделал акробатический прыжок. | Gimnast akrobatik sakrash bajardi.
+He has mercantile interests here. | У него здесь меркантильные интересы. | Uning bu yerda savdoga oid manfaatlari bor.
+The boat ran onto a shoal. | Лодка села на мель. | Qayiq sayozlikka chiqib qoldi.
+Keep the food in a hermetic container. | Храни еду в герметическом контейнере. | Ovqatni germetik idishda saqla.
+The statue stands on a high pedestal. | Статуя стоит на высоком пьедестале. | Haykal baland poydevorda turibdi.
+He could not dissemble his joy. | Он не мог скрыть свою радость. | U quvonchini yashira olmadi.
+Mistletoe is a parasitic plant. | Омела паразитическое растение. | Omela tekinxo‘r o‘simlik.
+The swallow is a herald of spring. | Ласточка вестник весны. | Qaldirg‘och bahor jarchisi.
+He caught a perch in the lake. | Он поймал в озере окуня. | U ko‘lda olabug‘a tutdi.
+Her answer was unequivocal. | Её ответ был недвусмысленным. | Uning javobi aniq edi.
+Japan is in a seismic zone. | Япония находится в сейсмической зоне. | Yaponiya seysmik hududda joylashgan.
+The castle has a small turret. | У замка есть маленькая башенка. | Qal’aning kichik bashnyasi bor.
+A moving car has kinetic energy. | У движущейся машины есть кинетическая энергия. | Harakatdagi mashina kinetik energiyaga ega.
+The museum has a recumbent statue. | В музее есть лежачая статуя. | Muzeyda yotgan haykal bor.
+The city was in an anarchic state. | Город был в анархическом состоянии. | Shahar tartibsiz holatda edi.
+His manners are impeccable. | Его манеры безукоризненные. | Uning odobi benuqson.
+Her music is a synthesis of two cultures. | Её музыка синтез двух культур. | Uning musiqasi ikki madaniyat sintezi.
+The flood was a great calamity. | Наводнение было большим бедствием. | Suv toshqini katta falokat bo‘ldi.
+It is an anthropological museum. | Это антропологический музей. | Bu antropologik muzey.
+In "red car" the word "red" is attributive. | В сочетании «красная машина» слово «красная» атрибутивное. | "Qizil mashina"da "qizil" so‘zi atributiv.
+She listened to the music with rapture. | Она слушала музыку с упоением. | U musiqani hayajon bilan tingladi.
+They say a phantom lives in the castle. | Говорят, в замке живёт призрак. | Aytishlaricha, qal’ada arvoh yashaydi.
+Materialism is a school of philosophy. | Материализм направление философии. | Materializm falsafa yo‘nalishi.
+I feel nostalgia for my childhood. | Я чувствую ностальгию по детству. | Bolaligimga sog‘inch his qilaman.
+He sends a remittance home every month. | Он каждый месяц отправляет домой перевод. | U har oy uyiga pul o‘tkazmasi yuboradi.
+The integration of new pupils takes time. | Интеграция новых учеников требует времени. | Yangi o‘quvchilar integratsiyasi vaqt talab qiladi.
+Don't revile those who disagree. | Не надо хулить несогласных. | Rozi bo‘lmaganlarni haqoratlama.
+She coaxed the child to eat. | Она уговорила ребёнка поесть. | U bolani ovqat yeyishga ko‘ndirdi.
+A magpie took the shiny spoon. | Сорока унесла блестящую ложку. | Zag‘izg‘on yaltiroq qoshiqni olib ketdi.
+It is an allegorical story about animals. | Это аллегоричный рассказ о животных. | Bu hayvonlar haqidagi majoziy hikoya.
+The belligerent countries signed peace. | Воюющие страны подписали мир. | Urushqoq mamlakatlar sulh imzoladi.
+The baby babbles in the cradle. | Малыш лепечет в колыбели. | Chaqaloq beshikda bidirlaydi.
+Snow adhered to the windows. | Снег прилип к окнам. | Qor derazalarga yopishdi.
+The boy squirmed on his chair. | Мальчик корчился на стуле. | Bola stulda to‘lg‘andi.
+The mountains echoed his voice. | Горы вторили его голосу. | Tog‘lar uning ovoziga aks sado berdi.
+There is residual heat in the oven. | В духовке осталось остаточное тепло. | Duxovkada qoldiq issiqlik bor.
+The market teems with people. | Рынок кишит людьми. | Bozor odamlardan g‘ujg‘on.
+His face was inscrutable. | Его лицо было непостижимым. | Uning yuzi sirli edi.
+An infernal noise came from the street. | С улицы доносился адский шум. | Ko‘chadan dahshatli shovqin kelardi.
+The radio transmitter is on the roof. | Радиопередатчик стоит на крыше. | Radio uzatgich tomda.
+The kittens huddled in a box. | Котята ютились в коробке. | Mushukchalar qutida bir-biriga tiqilib o‘tirdi.
+The show was a resounding success. | Представление имело громкий успех. | Tomosha jarangdor muvaffaqiyat qozondi.
+She is a meticulous researcher. | Она дотошный исследователь. | U sinchkov tadqiqotchi.
+A mercenary fights for money. | Наёмник воюет за деньги. | Yollanma askar pul uchun jang qiladi.
+Draw an oblique line. | Нарисуй косую линию. | Qiya chiziq chiz.
+We had a tacit agreement. | Между нами было молчаливое согласие. | Bizda so‘zsiz kelishuv bor edi.
+I don't understand medical jargon. | Я не понимаю медицинский жаргон. | Men tibbiyotdagi kasbiy tilni tushunmayman.
+She embodies kindness. | Она олицетворяет доброту. | U mehribonlik timsoli.
+To our consternation, the shop was closed. | К нашему изумлению, магазин был закрыт. | Hayratimizga do‘kon yopiq edi.
+The gale broke many trees. | Буря сломала много деревьев. | Bo‘ron ko‘p daraxtlarni sindirdi.
+He is the embodiment of patience. | Он воплощение терпения. | U sabr timsoli.
+The hapless traveller lost his passport. | Горемычный путник потерял паспорт. | Bebaxt sayohatchi pasportini yo‘qotdi.
+She has a predilection for old films. | У неё пристрастие к старым фильмам. | Uning eski filmlarga moyilligi bor.
+The internet helps the dissemination of knowledge. | Интернет помогает распространению знаний. | Internet bilimlarning tarqalishiga yordam beradi.
+This is a colloquial word. | Это разговорное слово. | Bu so‘zlashuv so‘zi.
+Each family got an allotment of land. | Каждая семья получила надел земли. | Har bir oila bir bo‘lak yer oldi.
+She opened a philanthropic fund. | Она открыла благотворительный фонд. | U xayriya jamg‘armasini ochdi.
+We need no intermediary. | Нам не нужен посредник. | Bizga vositachi kerak emas.
+The fluctuation of prices worries people. | Колебание цен беспокоит людей. | Narxlarning tebranishi odamlarni xavotirga soladi.
+Heavy rain hindered the work. | Сильный дождь препятствовал работе. | Kuchli yomg‘ir ishga xalaqit berdi.
+Only a philistine would laugh at art. | Только обыватель станет смеяться над искусством. | San’at ustidan faqat didsiz odam kuladi.
+The tall tree toppled in the wind. | Высокое дерево повалилось от ветра. | Baland daraxt shamolda yiqildi.
+The boat got into a vortex. | Лодка попала в водоворот. | Qayiq girdobga tushib qoldi.
+A derisive smile appeared on his face. | На его лице появилась насмешливая улыбка. | Uning yuzida kinoyali tabassum paydo bo‘ldi.
+They hoisted the flag on the tower. | Они водрузили флаг на башне. | Ular minoraga bayroq ko‘tardi.
+The text suffers from redundancy. | Текст страдает от избытка слов. | Matnda ortiqchalik bor.
+He has a telescopic umbrella. | У него выдвижной зонт. | Uning tortib chiqariladigan soyaboni bor.
+I dislike his patronizing tone. | Мне не нравится его покровительственный тон. | Menga uning manmanlarcha ohangi yoqmaydi.
+Truth and legend interweave in this story. | В этой истории переплетаются правда и легенда. | Bu hikoyada haqiqat va afsona chatishgan.
+The museum keeps an ancient scroll. | Музей хранит древний свиток. | Muzeyda qadimiy o‘ram saqlanadi.
+He feigned illness to stay at home. | Он прикинулся больным, чтобы остаться дома. | U uyda qolish uchun o‘zini kasal ko‘rsatdi.
+The enemy besieged the city for a month. | Враг осаждал город целый месяц. | Dushman shaharni bir oy qamal qildi.
+His steps reverberated in the empty hall. | Его шаги отдались в пустом зале. | Uning qadamlari bo‘sh zalda aks sado berdi.
+The flowers exude a sweet smell. | Цветы источают сладкий запах. | Gullar shirin hid taratadi.
+Children apprehend new ideas quickly. | Дети быстро воспринимают новые идеи. | Bolalar yangi g‘oyalarni tez egallaydi.
+The detective unravelled the mystery. | Детектив разгадал тайну. | Detektiv sirni yechdi.
+Nothing will induce me to leave. | Ничто не заставит меня уйти. | Meni ketishga hech narsa undamaydi.
+Don't loiter after school. | Не мешкай после школы. | Maktabdan keyin vaqtni bekor o‘tkazma.
+The empire annexed a small country. | Империя присоединила маленькую страну. | Imperiya kichik mamlakatni qo‘shib oldi.
+He alluded to an old story. | Он сослался на старую историю. | U eski voqeaga ishora qildi.
+She overcame her timidity. | Она преодолела свою робость. | U qo‘rqoqligini yengdi.
+He was a wayward child. | Он был своенравным ребёнком. | U qaysar bola edi.
+The agile monkey climbed the tree. | Вёрткая обезьяна залезла на дерево. | Chaqqon maymun daraxtga chiqdi.
+There is a park in the vicinity. | В окрестности есть парк. | Atrofda park bor.
+He agreed, but with one stipulation. | Он согласился, но с одной оговоркой. | U bitta shart bilan rozi bo‘ldi.
+The old book condemns greed and depravity. | Старая книга осуждает жадность и разврат. | Eski kitob ochko‘zlik va axloqiy buzuqlikni qoralaydi.
+Doctors managed to resuscitate him. | Врачам удалось вернуть его к жизни. | Shifokorlar uni jonlantirishga muvaffaq bo‘ldi.
+The beauty of the lake ravished us. | Красота озера восхищала нас. | Ko‘lning go‘zalligi bizni maftun qildi.
+He intersperses his speech with jokes. | Он любит пересыпать речь шутками. | U nutqining orasiga hazil qo‘shib qo‘yadi.
+The treacherous fox deceived the crow. | Вероломная лиса обманула ворону. | Makkor tulki qarg‘ani aldadi.
+Bad roads hamper trade. | Плохие дороги тормозят торговлю. | Yomon yo‘llar savdoga to‘sqinlik qiladi.
+Pigs wallow in the mud. | Свиньи валяются в грязи. | Cho‘chqalar loyda ag‘nab yotadi.
+Critics lauded the young actor. | Критики восхваляли молодого актёра. | Tanqidchilar yosh aktyorni ulug‘ladi.
+He did it at the behest of his father. | Он сделал это по велению отца. | U buni otasining buyrug‘i bilan qildi.
+The judge showed indulgence. | Судья проявил снисхождение. | Sudya yon berib, yengil hukm chiqardi.
+Machines freed us from drudgery. | Машины избавили нас от каторжной работы. | Mashinalar bizni mashaqqatli ishdan qutqardi.
+The children romped in the yard. | Дети шалили во дворе. | Bolalar hovlida sho‘xlik qildi.
+The article denounces corruption. | Статья обличает коррупцию. | Maqola korrupsiyani qoralaydi.
+You must substantiate your claim. | Вы должны обосновать своё заявление. | Siz da’voyingizni asoslashingiz kerak.
+The teacher rebuked him for being late. | Учитель бранил его за опоздание. | O‘qituvchi kechikkani uchun unga tanbeh berdi.
+An eminent scientist visited our school. | Нашу школу посетил видный учёный. | Maktabimizga mashhur olim keldi.
+The palace has ornate doors. | У дворца богато украшенные двери. | Saroyning eshiklari bezakli.
+An old etching hangs in the study. | В кабинете висит старая гравюра. | Kabinetda eski ofort osilgan.
+A small settlement stood by the river. | У реки стояло небольшое селение. | Daryo bo‘yida kichik aholi punkti bor edi.
+The interior of the cave was dark. | Внутренность пещеры была тёмной. | G‘orning ichki qismi qorong‘i edi.
+City life is always boiling and noisy. | Кипучая жизнь города никогда не стихает. | Shaharning qaynayotgan hayoti hech tinmaydi.
+Don't splash water on the floor. | Не надо брызгать водой на пол. | Polga suv sachratma.
+Don't overturn the chairs. | Не надо опрокидывать стулья. | Stullarni ag‘darma.
+The check helps to expose mistakes. | Проверка помогает выявлять ошибки. | Tekshiruv xatolarni fosh qilishga yordam beradi.
+Peel the eggs before cooking the salad. | Надо облупить яйца для салата. | Salat uchun tuxumning po‘stini arch.
+Neighbours should not quarrel. | Соседи не должны враждовать. | Qo‘shnilar janjallashmasligi kerak.
+They value brotherhood and friendship. | Они ценят братство и дружбу. | Ular birodarlik va do‘stlikni qadrlaydi.
+The cat hid in the gateway. | Кошка спряталась в подворотне. | Mushuk darvoza oldiga yashirindi.
+He tumbled into the snow. | Он шлёпнулся в снег. | U qorga yumalab tushdi.
+They managed to recruit a new agent. | Им удалось завербовать нового агента. | Ular yangi agentni yollay oldi.
+He writes humorous stories. | Он пишет юмористические рассказы. | U hazil hikoyalar yozadi.
+Tourists visited the ancient mausoleum. | Туристы посетили древний мавзолей. | Sayyohlar qadimiy maqbarani ziyorat qildi.
+It is wrong to exploit people. | Нельзя эксплуатировать людей. | Odamlarni ekspluatatsiya qilish yaramaydi.
+The buds have already begun to swell. | Почки уже успели набухнуть. | Kurtaklar allaqachon shisha boshladi.
+He was ashamed of his untidy room. | Ему было стыдно за неубранную комнату. | U tartibsiz xonasidan uyaldi.
+Each soldier received a daily ration. | Каждый солдат получил дневной паёк. | Har bir askar kunlik ratsion oldi.
+The artist painted a highlight on the glass. | Художник нарисовал на стекле блик. | Rassom shishada yorug‘lik shu’lasini chizdi.
+The spaceship flies to a distant star. | Звездолёт летит к далёкой звезде. | Kosmik kema uzoq yulduzga uchmoqda.
+He is a theorist, not a practical man. | Он теоретик, а не практик. | U amaliyotchi emas, nazariyotchi.
+Morning exercise gives me cheerfulness. | Утренняя зарядка даёт мне бодрость. | Ertalabki mashq menga xushchaqchaqlik beradi.
+Ibn Sina was a great thinker. | Ибн Сина был великим мыслителем. | Ibn Sino buyuk mutafakkir edi.
+The country needs stability. | Стране нужна стабильность. | Mamlakatga barqarorlik kerak.
+It was a long and bloody war. | Это была долгая и кровопролитная война. | Bu uzoq va qonli urush edi.
+A stone is an inanimate object. | Камень неодушевлённый предмет. | Tosh jonsiz narsa.
+The landing began at dawn. | Десант высадился на рассвете. | Qo‘nish tongda boshlandi.
+We can adopt their experience. | Мы можем перенять их опыт. | Biz ularning tajribasini o‘zlashtirishimiz mumkin.
+This rock formation is very old. | Эта горная формация очень древняя. | Bu tog‘ jinsi juda qadimiy.
+At night we heard the surf. | Ночью мы слышали шум прибоя. | Kechasi sohilga urilayotgan to‘lqinlarni eshitdik.
+It was a selfish act. | Это был эгоистический поступок. | Bu xudbin ish edi.
+A nationalist thinks only of his nation. | Националист думает только о своей нации. | Millatchi faqat o‘z millatini o‘ylaydi.
+Mix water and flour in this proportion. | Смешай воду и муку в такой пропорции. | Suv va unni shu nisbatda aralashtir.
+Ducks swim in a quiet creek. | Утки плавают в тихой заводи. | O‘rdaklar sokin kichik daryoda suzadi.
+The rider lost a spur. | Всадник потерял шпору. | Chavandoz shporasini yo‘qotdi.
+We need to equip the expedition. | Нам нужно снарядить экспедицию. | Biz ekspeditsiyani jihozlashimiz kerak.
+He left his things in the booth. | Он оставил вещи в кабинке. | U narsalarini kabinada qoldirdi.
+The ending of the film is predictable. | Конец фильма предсказуемый. | Filmning oxiri oldindan aytib bo‘ladigan.
+The balloon began to swell. | Шар начал раздуваться. | Shar shisha boshladi.
+They tried to recruit students. | Они пытались вербовать студентов. | Ular talabalarni yollamoqchi bo‘ldi.
+The road goes round a mountain spur. | Дорога огибает отрог горы. | Yo‘l qoya bo‘rtmasini aylanib o‘tadi.
+Books help the formation of character. | Книги помогают становлению характера. | Kitoblar fe’l-atvorning shakllanishiga yordam beradi.
+I like rhythmic music. | Мне нравится ритмическая музыка. | Menga ritmik musiqa yoqadi.
+He wrote a controversial article. | Он написал полемическую статью. | U bahsli maqola yozdi.
+The interior of the cafe is modern. | Интерьер кафе современный. | Kafening interyeri zamonaviy.
+An inspector is coming to our town. | К нам в город едет ревизор. | Shahrimizga tekshiruvchi kelyapti.
+The trick was done with marked cards. | Фокус показали с мечеными картами. | Fokus belgilangan kartalar bilan ko‘rsatildi.
+Seeds swell in warm water. | Семена начинают набухать в тёплой воде. | Urug‘lar iliq suvda shisha boshlaydi.
+They want to pave the yard with stone. | Они хотят вымостить двор камнем. | Ular hovliga tosh yotqizmoqchi.
+The names are in alphabetical order. | Имена стоят в алфавитном порядке. | Ismlar alifbo tartibida turibdi.
+The waves began to splash on the shore. | Волны начали плескать на берег. | To‘lqinlar qirg‘oqqa sachray boshladi.
+My cheek may swell after the dentist. | Щека может раздуться после зубного врача. | Tish shifokoridan keyin lunjim shishishi mumkin.
+Scientists found an ancient burial. | Учёные нашли древнее захоронение. | Olimlar qadimiy qabrni topdi.
+Dry beans swell in water overnight. | Сухая фасоль за ночь должна разбухнуть. | Quruq loviya bir kechada suvda shishadi.
+Everyone condemned his improper act. | Все осудили его неблаговидный поступок. | Hamma uning odobsiz ishini qoraladi.
+Preventive measures stopped the disease. | Превентивные меры остановили болезнь. | Profilaktik choralar kasallikni to‘xtatdi.
+The boat had to tack between the rocks. | Лодке пришлось лавировать между скалами. | Qayiq qoyalar orasidan burilib-burilib o‘tdi.
+His finger began to swell. | Палец у него успел вспухнуть. | Uning barmog‘i shisha boshladi.
+Guests exclaimed when they saw the garden. | Гости начали ахать, увидев сад. | Mehmonlar bog‘ni ko‘rib xitob qildi.
+There is no need to enclose the yard. | Незачем городить забор вокруг двора. | Hovlini devor bilan o‘rashning keragi yo‘q.
+I can oppose nothing to this argument. | Мне нечего противопоставить этому доводу. | Bu dalilga qarshi chiqadigan gapim yo‘q.
+Our neighbour has a troublesome character. | У нашего соседа склочный характер. | Qo‘shnimizning fe’li janjalkash.
+The singer met ecstatic fans. | Певец встретил экзальтированных поклонниц. | Xonanda zavqlangan muxlislarini uchratdi.
+Stop tumbling into the room without knocking. | Хватит вваливаться в комнату без стука. | Xonaga taqillatmasdan bostirib kirma.
+The court ordered the withdrawal of the documents. | Суд разрешил изъятие документов. | Sud hujjatlarni olib qo‘yishga ruxsat berdi.
+Grandfather is a good walker. | Дедушка у нас хороший ходок. | Bobom yaxshi yuradi, charchamaydi.
+They had to blast the rock. | Скалу пришлось взрывать. | Qoyani portlatishga to‘g‘ri keldi.
+They managed to expose him in a lie. | Его удалось уличить во лжи. | Uning yolg‘onini fosh qilishdi.
+The king demanded obedience. | Король требовал покорности. | Qirol itoatkorlikni talab qildi.
+The teacher gave a benevolent answer. | Учитель дал благожелательный ответ. | O‘qituvchi xayrixoh javob berdi.
+Let me summarize our conversation. | Позвольте резюмировать наш разговор. | Suhbatimizni xulosalashga ruxsat bering.
+Thrilled by his success, he smiled. | Упоённый успехом, он улыбался. | Muvaffaqiyatidan hayajonlangan holda jilmaydi.
+Doctors fight alcoholism. | Врачи борются с алкоголизмом. | Shifokorlar alkogolizmga qarshi kurashadi.
+She began to outline a plan. | Она начала набрасывать план. | U rejani qisqacha bayon qila boshladi.
+The minister made an unpopular decision. | Министр принял непопулярное решение. | Vazir xalqqa yoqmaydigan qaror qabul qildi.
+One failure should not discourage you. | Одна неудача не должна тебя обескуражить. | Bitta muvaffaqiyatsizlik ruhingni tushirmasin.
+I love adventurous novels. | Я люблю авантюрные романы. | Men sarguzashtli romanlarni yaxshi ko‘raman.
+The prince gathered his squad. | Князь собрал свою дружину. | Knyaz o‘z lashkarini yig‘di.
+We met at the fixed hour. | Мы встретились в условленный час. | Biz kelishilgan soatda uchrashdik.
+Mother had a bustling day. | У мамы был хлопотливый день. | Onamning kuni tashvishli o‘tdi.
+Be careful not to splash your shirt. | Осторожно, рубашку легко заляпать. | Ko‘ylagingga sachratib yuborma.
+Mash the potatoes with a fork. | Картошку нужно разминать вилкой. | Kartoshkani vilka bilan ezish kerak.
+Factories must not pollute the river. | Нельзя загадить реку отходами. | Daryoni chiqindi bilan ifloslantirish mumkin emas.
+The work needs continual attention. | Работа требует ежесекундного внимания. | Ish doimiy e’tibor talab qiladi.
+The chair lost its stability. | Стул потерял устойчивость. | Stul barqarorligini yo‘qotdi.
+Everyone felt a relaxation of the frost. | Все почувствовали ослабление мороза. | Hamma sovuqning yumshashini sezdi.
+It is hard to qualify this act. | Этот поступок трудно квалифицировать. | Bu ishga baho berish qiyin.
+A building boom began in the city. | В городе начался строительный бум. | Shaharda qurilish keskin o‘sishi boshlandi.
+Close the preventive valve. | Закрой предохранительный клапан. | Saqlagich klapanni yop.
+Nothing could overshadow the feast. | Ничто не могло омрачить праздник. | Bayramga hech narsa soya sola olmadi.
+The mechanic wiped his oily hands. | Механик вытер масленые руки. | Mexanik yog‘li qo‘llarini artdi.
+He cut a thick chunk of bread. | Он отрезал толстый ломоть хлеба. | U qalin bir bo‘lak non kesdi.
+We need a lasting peace. | Нам нужен долговременный мир. | Bizga uzoq muddatli tinchlik kerak.
+How can you characterize this hero? | Как можно охарактеризовать этого героя? | Bu qahramonni qanday tavsiflash mumkin?
+We stayed in a shabby hotel. | Мы остановились в захудалой гостинице. | Biz eski, tashlandiq mehmonxonada qoldik.
+An untidy cook lost his job. | Нечистоплотный повар потерял работу. | Betartib oshpaz ishidan ayrildi.
+The baby makes no articulate sounds yet. | Малыш ещё не издаёт членораздельных звуков. | Chaqaloq hali aniq tovush chiqarmaydi.
+The participant got an encouraging prize. | Участник получил поощрительный приз. | Ishtirokchi rag‘batlantiruvchi sovrin oldi.
+I love the softness of this blanket. | Мне нравится мягкость этого одеяла. | Menga bu ko‘rpaning yumshoqligi yoqadi.
+It is wrong to speculate on prices. | Нехорошо спекулировать на ценах. | Narxlar ustida chayqovchilik qilish yaxshi emas.
+Dreams can materialize through work. | Мечты могут материализоваться благодаря труду. | Orzular mehnat bilan ro‘yobga chiqadi.
+Don't stick needles all over the pillow. | Не надо утыкать подушку иголками. | Yostiqqa igna sanchib tashlama.
+A rich manufacturer built this house. | Этот дом построил богатый промышленник. | Bu uyni boy ishlab chiqaruvchi qurgan.
+The eyelids may swell from tears. | Веки могут набрякнуть от слёз. | Ko‘z yoshidan qovoqlar shishishi mumkin.
+The book has a classification of plants. | В книге есть классификация растений. | Kitobda o‘simliklar tasnifi bor.
+The legislator proposed a new law. | Законодатель предложил новый закон. | Qonun chiqaruvchi yangi qonun taklif qildi.
+The rocket has a fluid engine. | У ракеты жидкостный двигатель. | Raketaning dvigateli suyuq yoqilg‘ida ishlaydi.
+The old method is ineffective. | Старый метод малоэффективный. | Eski usul samarasiz.
+The people of the valley live by agriculture. | Жители долины занимаются земледелием. | Vodiy aholisi qishloq xo‘jaligi bilan shug‘ullanadi.
+It was a pointless argument. | Это был беспредметный спор. | Bu befoyda bahs edi.
+The drivers began to quarrel. | Водители начали переругиваться. | Haydovchilar janjallasha boshladi.
+Put the events in chronological order. | Расставь события в хронологическом порядке. | Voqealarni xronologik tartibda joylashtir.
+This is an innovative project. | Это инновационный проект. | Bu innovatsion loyiha.
+The singer sang an old ballad. | Певец спел старую балладу. | Xonanda eski ballada kuyladi.
+A puppet booth stood at the fair. | На ярмарке стоял кукольный балаган. | Yarmarkada qo‘g‘irchoq teatri chodiri turardi.
+The world fights against terrorism. | Мир борется с терроризмом. | Dunyo terrorizmga qarshi kurashadi.
+Workers began to pave the road. | Рабочие начали мостить дорогу. | Ishchilar yo‘lga tosh yotqiza boshladi.
+She has good communicative skills. | У неё хорошие коммуникативные навыки. | Uning muloqot ko‘nikmalari yaxshi.
+Throw the used oil into this barrel. | Слей отработанное масло в эту бочку. | Ishlatilgan moyni shu bochkaga quy.
+The sun begins to set. | Солнце начинает закатываться. | Quyosh bota boshladi.
+Find the adverbial phrase in the sentence. | Найди в предложении адвербиальный оборот. | Gapdan ravishli birikmani top.
+The film caused a controversy. | Фильм вызвал полемику. | Film bahsga sabab bo‘ldi.
+His gaiety pleased everyone. | Его весёлость всем нравилась. | Uning xushchaqchaqligi hammaga yoqardi.
+The children tumble into the puddles. | Дети любят шлёпаться в лужи. | Bolalar ko‘lmakka yumalab tushishni yaxshi ko‘radi.
+They want to rebuild the old theatre. | Они хотят отстроить старый театр. | Ular eski teatrni qayta qurmoqchi.
+Three parties formed a coalition. | Три партии создали коалицию. | Uch partiya ittifoq tuzdi.
+Swallow the capsule with water. | Проглоти капсулу и запей водой. | Kapsulani suv bilan yut.
+They decided to rebuild the house. | Они решили перестраивать дом. | Ular uyni qayta qurishga qaror qildi.
+Close the gate with the bolt. | Закрой калитку на задвижку. | Darvozani zulfin bilan yop.
+The quarrelsome old man argued with everyone. | Бранчливый старик спорил со всеми. | Janjalkash qariya hamma bilan tortishardi.
+Soldiers receive a food allowance. | Солдаты получают продовольственное довольствие. | Askarlar oziq-ovqat ta’minoti oladi.
+Love is a timeless theme. | Любовь вневременная тема. | Sevgi zamonlar osha eskirmaydigan mavzu.
+Don't irritate old wounds. | Не надо бередить старые раны. | Eski yaralarni qo‘zg‘ama.
+Help me swing the boat. | Помоги мне раскачать лодку. | Qayiqni tebratishga yordam ber.
+The phoenix rises from the ashes. | Феникс возрождается из пепла. | Feniks kuldan qayta tiriladi.
+The shop is in a quiet lane. | Магазин находится в тихом проулке. | Do‘kon sokin tor ko‘chada.
+Farmers cultivate rice here. | Здесь стали культивировать рис. | Bu yerda sholi yetishtirila boshlandi.
+The film has a high rating. | У фильма высокий рейтинг. | Filmning reytingi baland.
+The runner has joint pain. | У бегуна суставная боль. | Yuguruvchining bo‘g‘imi og‘riyapti.
+Police may withdraw a false passport. | Полиция может изымать фальшивые паспорта. | Politsiya soxta pasportni tortib olishi mumkin.
+He lives in the wilderness, far from the city. | Он живёт в глухомани, далеко от города. | U shahardan uzoqda, chekka joyda yashaydi.
+The hose can spray water over the garden. | Шланг может разбрызгивать воду по саду. | Shlang bog‘ga suv sepa oladi.
+Sweep the litter off the floor. | Вымети сор с пола. | Poldagi axlatni supur.
+The mechanic changed the bearing. | Механик поменял подшипник. | Mexanik podshipnikni almashtirdi.
+Rainwater runs into the tub. | Дождевая вода стекает в кадку. | Yomg‘ir suvi tog‘oraga oqib tushadi.
+The deer managed to tread a path. | Олени успели протоптать тропинку. | Bug‘ular so‘qmoq ochib qo‘yibdi.
+It was a sensible decision. | Это было осмысленное решение. | Bu oqilona qaror edi.
+Gold taps are an excess. | Золотые краны это излишество. | Oltin jo‘mrak haddan oshish.
+The journalist likes to expose liars. | Журналист любит уличать лжецов. | Jurnalist yolg‘onchilarni fosh qilishni yaxshi ko‘radi.
+It was a humorous situation. | Это была анекдотичная ситуация. | Bu kulgili vaziyat edi.
+The city suffered from the bombing. | Город пострадал от бомбардировки. | Shahar bombardimondan zarar ko‘rdi.
+Everyone supported the promotion of the candidate. | Все поддержали выдвижение кандидата. | Hamma nomzodning ko‘rsatilishini qo‘llab-quvvatladi.
+That is a secondary task. | Это второочередная задача. | Bu ikkinchi darajali vazifa.
+Fresh air can stimulate you in the morning. | Свежий воздух может бодрить по утрам. | Toza havo ertalab ruhlantiradi.
+He asked for an extension of the contract. | Он попросил о продлении договора. | U shartnomani uzaytirishni so‘radi.
+They may expel him for absence. | Его могут отчислить за прогулы. | Uni dars qoldirgani uchun o‘qishdan chetlatishlari mumkin.
+One can yearn for home in a week. | По дому можно истосковаться за неделю. | Bir haftada uyni sog‘inib qolish mumkin.
+The doctor carried a leather bag. | Доктор нёс кожаный саквояж. | Shifokor charm sumka ko‘tarib olgan edi.
+The patient needs a blood transfusion. | Больному нужно переливание крови. | Bemorga qon quyish kerak.
+The painting shows a pastoral scene. | На картине изображена буколическая сцена. | Rasmda cho‘ponlik manzarasi tasvirlangan.
+Rest improves your efficiency. | Отдых повышает работоспособность. | Dam olish samaradorlikni oshiradi.
+We decided to fix a mirror in the wall. | Мы решили вделать зеркало в стену. | Biz devorga oyna o‘rnatishga qaror qildik.
+He was fined for improper behaviour. | Его оштрафовали за ненадлежащее поведение. | U nomunosib xulqi uchun jarimaga tortildi.
+The dog sleeps on a soft litter. | Собака спит на мягкой подстилке. | It yumshoq to‘shamada uxlaydi.
+They came to the theatre in a cab. | Они приехали в театр на пролётке. | Ular teatrga izvoshda keldi.
+He turned red from the strain. | Он покраснел от натуги. | U zo‘riqishdan qizarib ketdi.
+The rolling mill makes steel sheets. | Прокатный стан делает стальные листы. | Prokat dastgohi po‘lat list ishlab chiqaradi.
+No star can overshadow the Sun. | Ни одна звезда не может затмить Солнце. | Hech bir yulduz Quyoshni ortda qoldira olmaydi.
+He suffers from isolation from his family. | Он страдает от отрыва от семьи. | U oilasidan uzoqda qolganidan qiynaladi.
+Doctors popularize healthy food. | Врачи стараются пропагандировать здоровую еду. | Shifokorlar sog‘lom ovqatni ommalashtiradi.
+The school olympiad is held in spring. | Школьная олимпиада проходит весной. | Maktab olimpiadasi bahorda o‘tadi.

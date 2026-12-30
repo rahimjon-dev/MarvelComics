@@ -7,6 +7,8 @@ Usage: python3 scripts/build-examples.py SRC [TATOEBA]
            eng-rus_links.tsv, eng-uzb_links.tsv from downloads.tatoeba.org/exports/per_language
 Run build-dict.py first. A sentence is taken for a word only if it also holds one of the
 word's translations: that way "right" gets no sentence about the right hand under "correct".
+A Russian word with no such sentence takes one that holds a form no other word has, an
+English one a hand-written sentence.
 Output: ex/<lang>/<first letter>.json = { word: [[english, russian, uzbek, word as it stands there], ...] }
 """
 import csv, json, os, re, sys
@@ -36,6 +38,7 @@ win won|make made|break broke broken|blow blew blown|wear wore worn|understand u
 drive drove driven|throw threw thrown|rise rose risen|fall fell fallen|steal stole stolen|choose chose chosen|fight fought
 get got|shine shone|shoot shot|tear tore torn|forbid forbade forbidden|freeze froze frozen|lend lent|seek sought|bend bent
 hold held|lead led|sew sewn|child children|man men|woman women|foot feet|tooth teeth|person people|mouse mice|good better best
+repel repelled repelling|unravel unravelled unravelling unraveled
 bad worse worst|knife knives|life lives|wife wives|leaf leaves|half halves|shelf shelves|wolf wolves|thief thieves|this these|that those'''
 IRREG = {row.split()[0]: row.split()[1:] for part in IRREGULAR.split('\n') for row in part.split('|')}
 
@@ -90,12 +93,12 @@ def rude_words():
 GRIM = {
     'en': r"""fuck|same-?sex|shit|piss|sex|(half)?naked|nud(e|ist|ity)|erotic|porn|virgin|orgasm|masturbat|genital|peni(s|le)|vagina|breasts?$|boob|butt(ock)?s?$|ass(es)?$
         |tits?$|thighs?$|seduc|prostitut|rap(e|ed|ist)$|condom|pregnan|abortion|gay|lesbian|homosex|transgender|suicid|kill|murder|corpse|behead|stab|strangl|tortur|massacre|genocid
-        |assassin|terror|gun(s|man|shot)?$|shoot|shot$|bomb|drug|heroin|cocaine|marijuana|cannabis|addict|alcohol|booze|drunk|vodka|whisk|beer|wine|smok|cigar|damn|hell$|bastard|crap
+        |assassin|terror|gun(s|man|shot)?$|shoot|shot$|bomb|drug|heroin|cocaine|marijuana|cannabis|addict|alcohol|booze|drunk|vodka|whisk|beer|wine|smok|cigar|damn|hell$|dammit|bastard|crap|ninja
         |idiot|stupid|moron|dumb|jew|semit|muslim|islam|christ|jesus|allah|god(s)?$|bible|quran|koran|church|satan|devil|racis|sexis|nazi|hitler|putin|trump|biden|obama|zelensk|stalin|lenin$
         |ukrain|russia|israel|palestin|crimea|commun(ist|ism)|socialis|fascis|slave|toms?$|marys?$|hang(ed)?$|dead|die[sd]?$|dying|hate[sd]?$|blood|toilet|vomit|puke|fart|poop|turd""",
     'ru': r"""[её]б(а|л|н|у|ан)|(на|по|за|от|вы|до|при|у|съ|разъ)[её]б|.*(хуй|хуе|хуё|хуя|хуи|пизд)|бля(д|т|$)|херн|хрен|говн|дерьм|жоп|сра(т|л|н|ч)|ссат|сук(а|и|у|ин)$|трах|дроч|секс|порн|шлюх
         |прости?тут|изнасил|гей|геи|гом(о|ик)|лесбиян|убий|убит|убь|убив|убил|труп|наркот|пьян|водк|пив(о|а|ом|е|ка)$|вин(о|а|ом|е)$|бухл|бухат|кур(ю|ит|ят|ил|ени|ить|ишь|ите)|сигар|идиот|дурак|дура
-        |дебил|туп(ой|ая|ые|ица)|еврей|жид|мусульм|украин|росси|путин|гитлер|наци(с|з)|голый|голая|голым|голо(й|го)$|сись|сиськ|грудь|задниц|самоубий|повеси|террор|бомб""",
+        |дебил|туп(ой|ая|ые|ица)|еврей|жид|мусульм|украин|росси|путин|гитлер|наци(с|з)|голый|голая|голым|голо(й|го)$|сись|сиськ|грудь|задниц|самоубий|повеси|террор|бомб|контрацеп|черт$|чёрт$""",
 }
 GRIM = {lang: re.compile('(' + re.sub(r'\s+', '', p) + ')', re.I) for lang, p in GRIM.items()}
 grim = lambda lang, words: any(GRIM[lang].match(w) for w in words)
@@ -160,6 +163,25 @@ def places(lang, phrase):
     return cache[key]
 
 plain = lambda w: re.sub("[‘’'-]", '', w.lower().replace('ё', 'е'))[0]  # as in build-dict.py
+# A form that belongs to one Russian word only shows that word, whatever the translator chose.
+owners = defaultdict(set)
+for w, forms in RU.items():
+    for x in forms | {w}:
+        owners[x].add(w)
+def sure(lang, word):
+    w = norm(word)
+    if lang == 'en' and len(w) > 3:  # hand-written sentences only
+        return {n for n in places('en', word) if rows[n][0]}
+    if lang != 'ru' or len(tokens(word)) != 1:
+        return set()
+    own = {x for x in forms_of('ru', w) if len(x) > 2 and owners.get(x) == {w}}
+    found = set().union(*(index['ru'].get(x, ()) for x in own))
+    # A capital letter inside a sentence is a name: "Паша" is not "паша".
+    name = lambda text: any(norm(t) in own and t[0].isupper() for t in WORD.findall(text)[1:])
+    first = lambda text: norm(WORD.findall(text)[0]) in own
+    named = {x for n in found for t in WORD.findall(rows[n][1][1])[1:] if t[0].isupper() for x in [norm(t)] if x in own}
+    return {n for n in found if not name(rows[n][1][1]) and not (first(rows[n][1][1]) and named)}
+
 used = defaultdict(int)
 total = {}
 for lang in LANGS:
@@ -180,6 +202,8 @@ for lang in LANGS:
                 for rank, tr in enumerate((text or '').split('; ')):
                     for n in here & places(other, tr) if tr else ():
                         score[n] += 3 if rank == 0 else 1
+            if not score:
+                score.update({n: 0 for n in sure(lang, word)})
             if not score:
                 continue
             best = sorted(score, key=lambda n: (not rows[n][0], not rows[n][1][2], -score[n], used[n], abs(len(rows[n][1][0]) - 32)))[:PER_WORD]
