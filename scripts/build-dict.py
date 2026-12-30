@@ -43,6 +43,29 @@ FIX_RU = {
 BAD_UZ = re.compile('artikl|qo‘ng‘iz qurti|organning')
 csv.field_size_limit(10**9)
 
+# Swear words, slurs and porn terms: the app is for schoolchildren too. A phrase goes
+# when it holds one of these whole words ("eshitmoq" is to hear). Words with an everyday meaning stay ("cock" is a rooster).
+RUDE = set('''
+asshole arsehole bastard bitch bitchy bumfuck crap cum cunt dildo fag faggot motherfucker motherfucking negress
+negro negroes nigger porno pornstar pornocracy pussy retard slut slutty twat wanker whore whorehouse
+блядь говно дерьмо жид жидовский жопа залупа негр негритос негритёнок негритянка негритянский ниггер онанист
+пердеть пиздеть потаскуха сиська ссать сука титька трах трахать ублюдок херня херовина хрень хреновый хуй шлюха
+bo‘q fohishalarcha haromi negr pornokratiya qanjiq sikmoq itvachcha
+'''.split())
+
+def rude(s):
+    words = re.findall('[^\\W\\d_]+(?:[‘’][^\\W\\d_]*)*', s.lower())
+    return any(w in RUDE or re.fullmatch('.*fuck.*|(bull|horse|cow|bird)?shit(ty|head|hole|house|storm)?', w) for w in words)
+
+def polite(items):
+    """Drops rude headwords and translations, and words left with no translation."""
+    out = []
+    for word, pos, a, b, *more in items:
+        a, b = ('; '.join(x for x in t.split('; ') if not rude(x)) for t in (a, b))
+        if not rude(word) and (a or b):
+            out.append([word, pos, a, b, *more])
+    return out
+
 def tsv(path):
     return open(os.path.join(SRC, path), encoding='utf8', newline='')
 
@@ -361,6 +384,7 @@ if __name__ == '__main__':
     ru_items = apply_core(ru_items, core['ru'], 3)
     en_items = apply_core(en_items, core['en'], 3)
     uz_items = apply_core(uz_items, core['uz'], 3)
+    ru_items, en_items, uz_items = map(polite, (ru_items, en_items, uz_items))
     n = {'ru': write('ru', ru_items), 'en': write('en', en_items), 'uz': write('uz', uz_items)}
     for lang, lists in level_lists(rows).items():
         os.makedirs(os.path.join(OUT, 'levels'), exist_ok=True)
