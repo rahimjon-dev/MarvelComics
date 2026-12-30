@@ -11,7 +11,7 @@ A Russian word with no such sentence takes one that holds a form no other word h
 English one a hand-written sentence.
 Output: ex/<lang>/<first letter>.json = { word: [[english, russian, uzbek, word as it stands there], ...] }
 """
-import csv, json, os, re, sys
+import csv, hashlib, json, os, re, sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -215,6 +215,13 @@ for lang in LANGS:
             with open(os.path.join(out_dir, name), 'w', encoding='utf8') as f:
                 json.dump(words, f, ensure_ascii=False, separators=(',', ':'))
     total[lang] = count
+# Phones keep the files for a week; a new version in the address shows new sentences at once.
+digest = hashlib.sha256()
+for lang in LANGS:
+    for name in sorted(os.listdir(os.path.join(DICT, 'ex', lang))):
+        digest.update(open(os.path.join(DICT, 'ex', lang, name), 'rb').read())
+with open(os.path.join(HERE, '..', 'src', 'examples-version.js'), 'w') as f:
+    f.write(f"// Written by scripts/build-examples.py.\nexport default '{digest.hexdigest()[:8]}';\n")
 print(total)
 for lang in LANGS:
     miss = {}
