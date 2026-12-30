@@ -86,11 +86,19 @@ def rude_words():
     exec(text[text.index('RUDE'):text.index('def rude')], scope)
     return scope['RUDE']
 
-# Fine for grown-ups, not for a school dictionary's example.
-GRIM = set('''kill killed killing murder murdered suicide rape raped corpse terrorist drug drugs heroin cocaine drunk alcohol vodka
-whore naked nude sex sexy sexual hell damn god allah jesus christ bible quran church jew jews jewish muslim muslims christian gay lesbian
-putin trump hitler nazi nazis ukraine ukrainian ukrainians russian russians russia israel palestinian america americans boston tom toms mary marys
-gun guns shoot shot bomb bombs dead die died dies blood stupid idiot hate hated pregnant penis breast breasts condom cancer aids'''.split())
+# Not for a school dictionary's example, in any form of the word.
+GRIM = {
+    'en': r"""fuck|same-?sex|shit|piss|sex|(half)?naked|nud(e|ist|ity)|erotic|porn|virgin|orgasm|masturbat|genital|peni(s|le)|vagina|breasts?$|boob|butt(ock)?s?$|ass(es)?$
+        |tits?$|thighs?$|seduc|prostitut|rap(e|ed|ist)$|condom|pregnan|abortion|gay|lesbian|homosex|transgender|suicid|kill|murder|corpse|behead|stab|strangl|tortur|massacre|genocid
+        |assassin|terror|gun(s|man|shot)?$|shoot|shot$|bomb|drug|heroin|cocaine|marijuana|cannabis|addict|alcohol|booze|drunk|vodka|whisk|beer|wine|smok|cigar|damn|hell$|bastard|crap
+        |idiot|stupid|moron|dumb|jew|semit|muslim|islam|christ|jesus|allah|god(s)?$|bible|quran|koran|church|satan|devil|racis|sexis|nazi|hitler|putin|trump|biden|obama|zelensk|stalin|lenin$
+        |ukrain|russia|israel|palestin|crimea|commun(ist|ism)|socialis|fascis|slave|toms?$|marys?$|hang(ed)?$|dead|die[sd]?$|dying|hate[sd]?$|blood|toilet|vomit|puke|fart|poop|turd""",
+    'ru': r"""[её]б(а|л|н|у|ан)|(на|по|за|от|вы|до|при|у|съ|разъ)[её]б|.*(хуй|хуе|хуё|хуя|хуи|пизд)|бля(д|т|$)|херн|хрен|говн|дерьм|жоп|сра(т|л|н|ч)|ссат|сук(а|и|у|ин)$|трах|дроч|секс|порн|шлюх
+        |прости?тут|изнасил|гей|геи|гом(о|ик)|лесбиян|убий|убит|убь|убив|убил|труп|наркот|пьян|водк|пив(о|а|ом|е|ка)$|вин(о|а|ом|е)$|бухл|бухат|кур(ю|ит|ят|ил|ени|ить|ишь|ите)|сигар|идиот|дурак|дура
+        |дебил|туп(ой|ая|ые|ица)|еврей|жид|мусульм|украин|росси|путин|гитлер|наци(с|з)|голый|голая|голым|голо(й|го)$|сись|сиськ|грудь|задниц|самоубий|повеси|террор|бомб""",
+}
+GRIM = {lang: re.compile('(' + re.sub(r'\s+', '', p) + ')', re.I) for lang, p in GRIM.items()}
+grim = lambda lang, words: any(GRIM[lang].match(w) for w in words)
 
 if TATOEBA:
     read = lambda name: csv.reader(open(os.path.join(TATOEBA, name), encoding='utf8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)
@@ -99,16 +107,16 @@ if TATOEBA:
     for i, _, text in read('eng_sentences.tsv'):
         n = len(text.split())
         t = tokens(text)
-        if 3 <= n <= 9 and len(text) <= 60 and text[-1:] in '.!?' and text[0].isupper() and not GRIM & set(t) and not RUDE & set(t) and not re.search(r'["“”()\d]', text):
+        if 3 <= n <= 9 and len(text) <= 60 and text[-1:] in '.!?' and text[0].isupper() and not grim('en', t) and not RUDE & set(t) and not re.search(r'["“”()\d]', text):
             eng[i] = text
     rus, uzb = ({i: text for i, _, text in read(n + '_sentences.tsv')} for n in ('rus', 'uzb'))
     pairs, uz_of = defaultdict(list), {}
     for a, b in read('eng-rus_links.tsv'):
-        if a in eng and b in rus and len(rus[b]) <= 70 and not RUDE & set(tokens(rus[b])):
+        if a in eng and b in rus and len(rus[b]) <= 70 and not RUDE & set(tokens(rus[b])) and not grim('ru', tokens(rus[b])):
             pairs[a].append(rus[b])
     for a, b in read('eng-uzb_links.tsv'):
-        if a in eng and b in uzb and re.search('[a-z]', uzb[b]):
-            uz_of[a] = uzb[b]
+        if a in eng and b in uzb and re.search('[a-z]', uzb[b]) and not re.search('[а-я]', uzb[b], re.I):
+            uz_of[a] = re.sub("([oOgG])['’ʻʼ`´]", '\\1‘', uzb[b])
     for a, texts in pairs.items():
         rows.append((False, [eng[a], min(texts, key=len), uz_of.get(a, '')]))
     print('tatoeba pairs:', len(rows))

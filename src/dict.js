@@ -85,7 +85,9 @@ async function examplesOf({ lang, word }) {
 
 /** Sentences with the word, in the language being learned where there are any. */
 export async function examples(entry, learn) {
-  for (const e of [...(await forLearning(entry, learn)).slice(0, 2), entry]) {
+  const others = LANGUAGES.filter((l) => l !== learn && l !== entry.lang);
+  const known = [...(await forLearning(entry, learn)).slice(0, 2), entry, ...(await Promise.all(others.map((l) => forLearning(entry, l)))).map((list) => list[0])];
+  for (const e of known) {
     const list = await examplesOf(e);
     if (list.length) return list;
   }

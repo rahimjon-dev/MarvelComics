@@ -11,6 +11,19 @@ const decode = (s) =>
 
 const fail = (code) => Object.assign(new Error(code), { code });
 
+const same = (a, b) => a.toLowerCase().replace(/[^\p{L}\d]/gu, '') === b.toLowerCase().replace(/[^\p{L}\d]/gu, '');
+
+/**
+ * The service answers with the closest phrase it knows, which may be another sentence.
+ * That one is taken only if it is the same text; otherwise its machine translation is.
+ */
+function best(data, q) {
+  const matches = Array.isArray(data?.matches) ? data.matches : [];
+  const exact = matches.find((m) => m.translation && m['created-by'] !== 'MT!' && Number(m.match) >= 0.99 && same(String(m.segment || ''), q));
+  const machine = matches.find((m) => m.translation && m['created-by'] === 'MT!');
+  return String((exact || machine)?.translation || data?.responseData?.translatedText || '');
+}
+
 async function one(q, from, to, fetchImpl, max = 300) {
   let res, data;
   try {
@@ -21,9 +34,11 @@ async function one(q, from, to, fetchImpl, max = 300) {
   } catch {
     throw fail('TRANSLATE_FAILED');
   }
-  const text = decode(String(data?.responseData?.translatedText || '')).trim();
+  const warning = String(data?.responseData?.translatedText || '');
+  let text = decode(best(data, q)).trim();
+  if (to === 'uz') text = text.replace(/([og])['’ʻʼ`´]/gi, '$1‘');
   // The daily limit is reported as a warning in place of the translation.
-  if (Number(data?.responseStatus) === 429 || /^MYMEMORY WARNING/i.test(text)) throw fail('TRANSLATE_LIMIT');
+  if (Number(data?.responseStatus) === 429 || /^MYMEMORY WARNING/i.test(warning)) throw fail('TRANSLATE_LIMIT');
   if (!res.ok || Number(data?.responseStatus) !== 200) throw fail('TRANSLATE_FAILED');
   return text.slice(0, max);
 }

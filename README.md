@@ -40,6 +40,8 @@ Onlayn tarjimani MyMemory’ga foydalanuvchining brauzeri o‘zi yuboradi. Bepul
 | `public/dict/` | Tayyor lug‘at fayllari |
 | `scripts/core-words.txt` | Qo‘lda yozilgan asosiy so‘zlar. Yodlash shulardan boshlanadi |
 | `scripts/build-dict.py` | Lug‘atni manbalardan qayta yig‘adi |
+| `scripts/sentences.txt` | Uch tilda yozilgan misol gaplar |
+| `scripts/build-examples.py` | Har bir so‘zga misol gap topadi (`public/dict/ex/`) |
 
 Testlar: `npm test`
 
@@ -50,4 +52,5 @@ Testlar: `npm test`
 - [OpenRussian](https://github.com/Badestrand/russian-dictionary), CC BY-SA 4.0
 - [German–Uzbek Dictionary (DeutschUz)](https://github.com/DavronJamoliddinov/german-uzbek-dictionary), CC BY-SA 4.0. Undagi o‘zbekcha tarjimalar AI yordamida tayyorlangan
 - [CEFR-J Wordlist 1.5](https://github.com/openlanguageprofiles/olp-en-cefrj) (Yukio Tono, Tokyo University of Foreign Studies) va Octanove Vocabulary Profile (CC BY-SA 4.0): inglizcha so‘zlarning A1–C2 darajalari. Ruscha va o‘zbekcha so‘zlar darajasi shulardan taxminan olingan
+- [Tatoeba](https://tatoeba.org), CC BY 2.0: inglizcha-ruscha misol gaplar (`public/dict/ex/`), saralangan. O‘zbekcha tarjimali gaplar loyiha uchun AI yordamida yozilgan
 - [Wiktionary](https://github.com/Vuizur/Wiktionary-Dictionaries), CC BY-SA 3.0

@@ -7,8 +7,8 @@ const ok = (translatedText) => ({ responseStatus: 200, responseData: { translate
 
 test('decodes entities, drops echoes and remembers the answer', async () => {
   const get = reply((pair) => ok(pair === 'en|uz' ? 'do&#39;stim &amp; men' : 'My Friend'));
-  assert.deepEqual(await translateOnline('my friend', 'en', get), { uz: "do'stim & men" });
-  assert.deepEqual(await translateOnline('My friend', 'en', () => assert.fail('must be cached')), { uz: "do'stim & men" });
+  assert.deepEqual(await translateOnline('my friend', 'en', get), { uz: "do‘stim & men" });
+  assert.deepEqual(await translateOnline('My friend', 'en', () => assert.fail('must be cached')), { uz: "do‘stim & men" });
 });
 
 test('reports the daily limit and network failures; one language is enough', async () => {
@@ -26,4 +26,13 @@ test('a long text goes in parts the service takes, and nothing is lost', async (
   assert.equal(splitText('сло во '.repeat(200)).join(''), 'сло во '.repeat(200));
   const echo = async (url) => ({ ok: true, json: async () => ({ responseStatus: 200, responseData: { translatedText: new URL(url).searchParams.get('q') } }) });
   assert.equal(await translateText('One. Two!\nThree', 'en', 'uz', echo), 'One. Two!\nThree');
+});
+
+test('a similar phrase of someone else is not taken for a translation', async () => {
+  const answer = (matches) => async () => ({ ok: true, json: async () => ({ responseStatus: 200, responseData: { translatedText: matches[0].translation }, matches }) });
+  const other = { segment: 'I would like to ask', translation: 'Men sizdan so\'ramoqchiman', match: 0.9, 'created-by': 'x' };
+  const machine = { segment: 'I would like to learn.', translation: 'Men o\'rganmoqchiman.', match: 0.85, 'created-by': 'MT!' };
+  assert.equal(await translateText('I would like to learn.', 'en', 'uz', answer([other, machine])), 'Men o‘rganmoqchiman.');
+  const exact = { ...other, segment: 'I would like to learn', translation: 'O\'rganmoqchiman', match: 1 };
+  assert.equal(await translateText('I would like to learn!', 'en', 'uz', answer([other, machine, exact])), 'O‘rganmoqchiman');
 });
