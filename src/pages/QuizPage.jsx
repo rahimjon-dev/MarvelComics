@@ -130,11 +130,8 @@ function Result({ game, onAgain, onBack }) {
 
   const saveAll = async () => {
     setBusy(true);
-    try {
-      for (const e of unsaved) await addWord(e);
-    } catch (err) {
-      fail(err);
-    }
+    const failed = (await Promise.allSettled(unsaved.map((e) => addWord(e)))).find((r) => r.status === 'rejected');
+    if (failed) fail(failed.reason);
     setBusy(false);
   };
 

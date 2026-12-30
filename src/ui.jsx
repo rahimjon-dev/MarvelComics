@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Heart, Volume2 } from 'lucide-react';
 import { useApp } from './app-context.jsx';
 import { LANG_NAMES, LANGS } from './i18n.js';
@@ -73,18 +72,15 @@ export function Translations({ tr }) {
 /** The heart: saves a word or takes it out of the list. */
 export function Save({ entry }) {
   const { saved, words, addWord, removeWord, fail, t } = useApp();
-  const [busy, setBusy] = useState(false);
   const mine = saved.get(wordKey(entry.lang, entry.word));
 
   const toggle = async () => {
-    setBusy(true);
     try {
-      if (mine) await removeWord(mine.id);
+      if (mine) await removeWord(mine);
       else await addWord(entry);
     } catch (err) {
-      fail(err);
+      if (err.code !== 'WORD_EXISTS') fail(err);
     }
-    setBusy(false);
   };
 
   return (
@@ -93,7 +89,7 @@ export function Save({ entry }) {
       className="icon-btn save"
       aria-pressed={Boolean(mine)}
       aria-label={`${mine ? t('saved') : t('save')}: ${entry.word}`}
-      disabled={busy || !words}
+      disabled={!words}
       onClick={toggle}
     >
       <Heart size={20} fill={mine ? 'currentColor' : 'none'} aria-hidden />
