@@ -1,3 +1,5 @@
+import examplesVersion from './examples-version.js';
+
 // The dictionary is a set of static files, one per language and first letter
 // (built by scripts/build-dict.py), so searching costs the server nothing.
 // Entry: [word, part of speech, first translation, second translation, accented form?]
@@ -9,7 +11,7 @@ export const norm = (s) => s.trim().toLowerCase().replace(/ё/g, 'е').replace(/
 
 function load(path) {
   if (!cache.has(path)) {
-    const p = fetch(`/dict/${path}.json`).then((r) => {
+    const p = fetch(`/dict/${path}.json${path.startsWith('ex/') ? `?v=${examplesVersion}` : ''}`).then((r) => {
       if (r.ok && r.headers.get('content-type')?.includes('json')) return r.json();
       if (r.status === 404 || r.ok) return []; // no words start with this letter
       throw new Error('NETWORK');

@@ -5,7 +5,7 @@ import { exactEntry, examples, forLearning, guessLanguage } from './dict.js';
 
 before(() => {
   globalThis.fetch = async (path) => {
-    const file = `public${path}`;
+    const file = `public${path.split('?')[0]}`;
     return { ok: fs.existsSync(file), status: fs.existsSync(file) ? 200 : 404, headers: new Headers({ 'content-type': 'application/json' }), json: async () => JSON.parse(fs.readFileSync(file)) };
   };
 });

@@ -71,10 +71,15 @@ async function words(event) {
   const saved = await cache.match(event.request);
   if (saved && Date.now() - Date.parse(saved.headers.get('date')) < WEEK) return saved;
   const network = fetch(event.request).then(async (res) => {
-    if (res.ok) await cache.put(event.request, res.clone());
+    if (res.ok) {
+      await cache.delete(event.request, { ignoreSearch: true }); // the version before it
+      await cache.put(event.request, res.clone());
+    }
     return res;
   });
-  if (!saved) return network;
+  if (!saved) {
+    return network.catch(async (error) => (await cache.match(event.request, { ignoreSearch: true })) || Promise.reject(error));
+  }
   event.waitUntil(network.catch(() => {}));
   return saved;
 }
