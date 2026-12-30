@@ -1,0 +1,713 @@
+# Hand-written example sentences: english | russian | uzbek. Used by build-examples.py.
+Hello, my name is Ali. | Привет, меня зовут Али. | Salom, mening ismim Ali.
+Thank you for your help. | Спасибо за помощь. | Yordamingiz uchun rahmat.
+Yes, I am ready. | Да, я готов. | Ha, men tayyorman.
+No, I don't want tea. | Нет, я не хочу чай. | Yo‘q, men choy xohlamayman.
+Please close the door. | Пожалуйста, закрой дверь. | Iltimos, eshikni yoping.
+Goodbye, see you tomorrow! | До свидания, до завтра! | Xayr, ertaga ko‘rishguncha!
+He is a good person. | Он хороший человек. | U yaxshi odam.
+My friend lives in this street. | Мой друг живёт на этой улице. | Do‘stim shu ko‘chada yashaydi.
+Our family is big. | Наша семья большая. | Bizning oilamiz katta.
+My mother cooks delicious soup. | Моя мать готовит вкусный суп. | Onam mazali sho‘rva pishiradi.
+My father works in a hospital. | Мой отец работает в больнице. | Otam kasalxonada ishlaydi.
+My brother plays football every day. | Мой брат играет в футбол каждый день. | Akam har kuni futbol o‘ynaydi.
+My sister is a student. | Моя сестра студентка. | Opam talaba.
+The child is sleeping in the room. | Ребёнок спит в комнате. | Bola xonada uxlayapti.
+Their son is five years old. | Их сыну пять лет. | Ularning o‘g‘li besh yoshda.
+Her daughter sings very well. | Её дочь очень хорошо поёт. | Uning qizi juda yaxshi kuylaydi.
+The man is reading a newspaper. | Мужчина читает газету. | Erkak gazeta o‘qiyapti.
+That woman is our teacher. | Та женщина наша учительница. | Anavi ayol bizning o‘qituvchimiz.
+We live in a small house. | Мы живём в маленьком доме. | Biz kichik uyda yashaymiz.
+Open the window, it is hot here. | Открой окно, здесь жарко. | Derazani och, bu yer issiq.
+The book is on the table. | Книга лежит на столе. | Kitob stol ustida.
+Take a chair and sit down. | Возьми стул и садись. | Stul ol va o‘tir.
+The cat is sleeping on the bed. | Кошка спит на кровати. | Mushuk karavotda uxlayapti.
+Mother is in the kitchen. | Мама на кухне. | Onam oshxonada.
+I drink a lot of water. | Я пью много воды. | Men ko‘p suv ichaman.
+We buy fresh bread every morning. | Мы покупаем свежий хлеб каждое утро. | Biz har kuni ertalab yangi non sotib olamiz.
+The food is ready. | Еда готова. | Ovqat tayyor.
+He does not eat meat. | Он не ест мясо. | U go‘sht yemaydi.
+Children should drink milk. | Дети должны пить молоко. | Bolalar sut ichishi kerak.
+I drink green tea without sugar. | Я пью зелёный чай без сахара. | Men ko‘k choyni shakarsiz ichaman.
+Coffee helps me in the morning. | Кофе помогает мне утром. | Ertalab qahva menga yordam beradi.
+We need rice and meat for lunch. | Нам нужны рис и мясо на обед. | Tushlik uchun bizga guruch va go‘sht kerak.
+I ate two eggs for breakfast. | Я съел два яйца на завтрак. | Nonushtaga ikkita tuxum yedim.
+This apple is very sweet. | Это яблоко очень сладкое. | Bu olma juda shirin.
+Fruit is good for your health. | Фрукты полезны для здоровья. | Meva sog‘liq uchun foydali.
+The carrot is a useful vegetable. | Морковь полезный овощ. | Sabzi foydali sabzavot.
+Fish live in water. | Рыбы живут в воде. | Baliqlar suvda yashaydi.
+I want to be a doctor. | Я хочу быть врачом. | Men shifokor bo‘lishni xohlayman.
+I have an interesting book. | У меня есть интересная книга. | Menda qiziqarli kitob bor.
+What do you do in the evening? | Что ты делаешь вечером? | Kechqurun nima qilasan?
+I go to school every day. | Я хожу в школу каждый день. | Men har kuni maktabga boraman.
+Come to our house tomorrow. | Приходи к нам домой завтра. | Ertaga uyimizga kel.
+Say this word again. | Скажи это слово ещё раз. | Bu so‘zni yana bir marta ayt.
+Can you speak Russian? | Ты умеешь говорить по-русски? | Sen rus tilida gapira olasanmi?
+I know the answer to this question. | Я знаю ответ на этот вопрос. | Men bu savolning javobini bilaman.
+I think you are right. | Я думаю, ты прав. | Menimcha, sen haqsan.
+Do you want to eat? | Ты хочешь есть? | Ovqat yeyishni xohlaysanmi?
+I see a bird in the tree. | Я вижу птицу на дереве. | Men daraxtda qushni ko‘ryapman.
+Look at this picture. | Посмотри на эту картину. | Bu rasmga qara.
+I can't hear you. | Я тебя не слышу. | Men seni eshitmayapman.
+Listen to me carefully. | Послушай меня внимательно. | Meni diqqat bilan tingla.
+I read a book before sleep. | Я читаю книгу перед сном. | Uyqudan oldin kitob o‘qiyman.
+Write your name on the paper. | Напиши своё имя на бумаге. | Ismingni qog‘ozga yoz.
+I want to learn English. | Я хочу выучить английский язык. | Men ingliz tilini o‘rganmoqchiman.
+Ask the teacher a question. | Задай учителю вопрос. | O‘qituvchiga savol ber.
+We eat soup at noon. | Мы едим суп в полдень. | Biz peshinda sho‘rva ichamiz.
+I sleep eight hours a night. | Я сплю восемь часов в сутки. | Men kechasi sakkiz soat uxlayman.
+She works in an office. | Она работает в офисе. | U ofisda ishlaydi.
+The children are playing in the garden. | Дети играют в саду. | Bolalar bog‘da o‘ynayapti.
+I love my mother. | Я люблю свою маму. | Men onamni sevaman.
+Can you help me? | Ты можешь мне помочь? | Menga yordam bera olasanmi?
+Give me the pen, please. | Дай мне ручку, пожалуйста. | Iltimos, menga ruchkani ber.
+Take an umbrella, it is raining. | Возьми зонт, идёт дождь. | Soyabon ol, yomg‘ir yog‘yapti.
+I want to buy new shoes. | Я хочу купить новые туфли. | Men yangi poyabzal sotib olmoqchiman.
+He sells vegetables at the market. | Он продаёт овощи на рынке. | U bozorda sabzavot sotadi.
+The shop opens at nine. | Магазин открывается в девять. | Do‘kon soat to‘qqizda ochiladi.
+The lesson starts at eight o'clock. | Урок начинается в восемь часов. | Dars soat sakkizda boshlanadi.
+I will finish this work today. | Я закончу эту работу сегодня. | Bu ishni bugun tugataman.
+Wait for me at the bus station. | Подожди меня на автобусной станции. | Meni avtobus bekatida kut.
+We walk in the park in the evening. | Мы гуляем в парке вечером. | Biz kechqurun parkda sayr qilamiz.
+The horse runs very fast. | Лошадь бежит очень быстро. | Ot juda tez yuguradi.
+I can't find my key. | Я не могу найти свой ключ. | Kalitimni topa olmayapman.
+I remember that day well. | Я хорошо помню тот день. | Men o‘sha kunni yaxshi eslayman.
+Don't forget your bag. | Не забудь свою сумку. | Sumkangni unutma.
+How much did you pay for the ticket? | Сколько ты заплатил за билет? | Chipta uchun qancha to‘lading?
+My father likes to cook meat. | Мой папа любит готовить мясо. | Otam go‘sht pishirishni yoqtiradi.
+Wash your hands before lunch. | Помой руки перед обедом. | Tushlikdan oldin qo‘lingni yuv.
+This film made us laugh. | Этот фильм заставил нас смеяться. | Bu film bizni kuldirdi.
+They sing and dance at the wedding. | Они поют и танцуют на свадьбе. | Ular to‘yda kuylaydi va raqsga tushadi.
+I like to travel by train. | Я люблю путешествовать на поезде. | Men poyezdda sayohat qilishni yoqtiraman.
+Bring me a glass of water. | Принеси мне стакан воды. | Menga bir stakan suv olib kel.
+Show me your new phone. | Покажи мне свой новый телефон. | Menga yangi telefoningni ko‘rsat.
+I want to change my job. | Я хочу сменить работу. | Men ishimni o‘zgartirmoqchiman.
+The weather is bad today. | Сегодня погода плохая. | Bugun havo yomon.
+My grandfather is old, but strong. | Мой дедушка старый, но сильный. | Bobom qari, lekin kuchli.
+She is young and beautiful. | Она молодая и красивая. | U yosh va chiroyli.
+The water in the river is cold. | Вода в реке холодная. | Daryodagi suv sovuq.
+It is warm in spring. | Весной тепло. | Bahorda havo iliq bo‘ladi.
+She has long black hair. | У неё длинные чёрные волосы. | Uning uzun qora sochlari bor.
+The road is short. | Дорога короткая. | Yo‘l qisqa.
+That mountain is very high. | Та гора очень высокая. | Anavi tog‘ juda baland.
+This bus is slow. | Этот автобус медленный. | Bu avtobus sekin.
+The test was easy. | Тест был лёгкий. | Test oson edi.
+This question is difficult. | Этот вопрос трудный. | Bu savol qiyin.
+This car is too expensive. | Эта машина слишком дорогая. | Bu mashina juda qimmat.
+The children are happy today. | Дети сегодня счастливые. | Bolalar bugun baxtli.
+Why are you sad? | Почему ты грустный? | Nega xafasan?
+I am tired and want to sleep. | Я устал и хочу спать. | Men charchadim va uxlashni xohlayman.
+The dog is hungry. | Собака голодная. | It och.
+The room is clean. | Комната чистая. | Xona toza.
+My shoes are dirty. | Мои туфли грязные. | Poyabzalim iflos.
+My sister is very smart. | Моя сестра очень умная. | Opam juda aqlli.
+This is an important day for us. | Это важный день для нас. | Bu biz uchun muhim kun.
+Your answer is wrong. | Твой ответ неправильный. | Javobing noto‘g‘ri.
+Turn left at the bank. | Поверни налево у банка. | Bank yonida chapga buril.
+Tomorrow I am free. | Завтра я свободен. | Ertaga bo‘shman.
+The bus is full of people. | Автобус полный людей. | Avtobus odamlarga to‘la.
+She is wearing a red dress. | На ней красное платье. | U qizil ko‘ylak kiygan.
+The sky is blue today. | Небо сегодня голубое. | Bugun osmon moviy.
+In autumn the leaves are yellow. | Осенью листья жёлтые. | Kuzda barglar sariq bo‘ladi.
+Snow is white. | Снег белый. | Qor oq.
+He was sick yesterday. | Он вчера был болен. | U kecha kasal edi.
+This is a great idea! | Это отличная идея! | Bu ajoyib fikr!
+We work day and night. | Мы работаем день и ночь. | Biz kechayu kunduz ishlaymiz.
+Good morning, did you sleep well? | Доброе утро, ты хорошо спал? | Xayrli tong, yaxshi uxladingmi?
+In the evening we watch television. | Вечером мы смотрим телевизор. | Kechqurun televizor ko‘ramiz.
+There are seven days in a week. | В неделе семь дней. | Bir haftada yetti kun bor.
+He will come next month. | Он приедет в следующем месяце. | U keyingi oyda keladi.
+There are twelve months in a year. | В году двенадцать месяцев. | Bir yilda o‘n ikki oy bor.
+I will be back in an hour. | Я вернусь через час. | Bir soatdan keyin qaytaman.
+Wait one minute, please. | Подожди одну минуту, пожалуйста. | Iltimos, bir daqiqa kut.
+I have no time today. | Сегодня у меня нет времени. | Bugun vaqtim yo‘q.
+In summer we swim in the river. | Летом мы плаваем в реке. | Yozda daryoda suzamiz.
+In winter it often snows. | Зимой часто идёт снег. | Qishda tez-tez qor yog‘adi.
+The sun is shining. | Солнце светит. | Quyosh charaqlayapti.
+The moon is bright tonight. | Луна сегодня яркая. | Bugun oy yorug‘.
+I see one star in the sky. | Я вижу одну звезду на небе. | Men osmonda bitta yulduzni ko‘ryapman.
+The rain started in the morning. | Дождь начался утром. | Yomg‘ir ertalab boshlandi.
+A strong wind is blowing. | Дует сильный ветер. | Kuchli shamol esyapti.
+We spent our holiday by the sea. | Мы провели отпуск у моря. | Biz ta’tilni dengiz bo‘yida o‘tkazdik.
+This tree is two hundred years old. | Этому дереву двести лет. | Bu daraxt ikki yuz yoshda.
+He gave her a flower. | Он подарил ей цветок. | U unga gul sovg‘a qildi.
+Don't play with fire. | Не играй с огнём. | Olov bilan o‘ynashma.
+Our cow gives a lot of milk. | Наша корова даёт много молока. | Sigirimiz ko‘p sut beradi.
+The lion is a dangerous animal. | Лев опасное животное. | Sher xavfli hayvon.
+Tashkent is a big city. | Ташкент большой город. | Toshkent katta shahar.
+There are many cars in the street. | На улице много машин. | Ko‘chada mashinalar ko‘p.
+The student is writing in a notebook. | Ученик пишет в тетради. | O‘quvchi daftarga yozyapti.
+Uzbek is my native language. | Узбекский мой родной язык. | O‘zbek tili mening ona tilim.
+I wrote a letter to my friend. | Я написал письмо другу. | Do‘stimga xat yozdim.
+The price is too high. | Цена слишком высокая. | Narxi juda baland.
+I have no money. | У меня нет денег. | Pulim yo‘q.
+The doctor gave me medicine. | Врач дал мне лекарство. | Shifokor menga dori berdi.
+The airplane flies above the clouds. | Самолёт летит над облаками. | Samolyot bulutlar ustida uchyapti.
+I use a computer at work. | Я пользуюсь компьютером на работе. | Men ishda kompyuterdan foydalanaman.
+My head hurts. | У меня болит голова. | Boshim og‘riyapti.
+She has a beautiful face. | У неё красивое лицо. | Uning yuzi chiroyli.
+Close your eyes. | Закрой глаза. | Ko‘zlaringni yum.
+The rabbit has long ears. | У кролика длинные уши. | Quyonning quloqlari uzun.
+His nose is red from the cold. | Его нос красный от холода. | Sovuqdan uning burni qizargan.
+Open your mouth, please. | Откройте рот, пожалуйста. | Iltimos, og‘zingizni oching.
+The dentist looked at my tooth. | Стоматолог посмотрел мой зуб. | Stomatolog tishimni ko‘rdi.
+He broke his leg last winter. | Он сломал ногу прошлой зимой. | U o‘tgan qishda oyog‘ini sindirdi.
+She has a kind heart. | У неё доброе сердце. | Uning yuragi mehribon.
+Sport makes the body strong. | Спорт делает тело сильным. | Sport tanani kuchli qiladi.
+Warm clothes are needed in winter. | Зимой нужна тёплая одежда. | Qishda issiq kiyim kerak.
+He bought a white shirt. | Он купил белую рубашку. | U oq ko‘ylak sotib oldi.
+Take off your hat in the room. | Сними шапку в комнате. | Xonada shlyapangni yech.
+The clock on the wall is slow. | Часы на стене отстают. | Devordagi soat orqada qolyapti.
+I listen to music on the way home. | Я слушаю музыку по дороге домой. | Uyga ketayotib musiqa tinglayman.
+This song is very popular. | Эта песня очень популярная. | Bu qo‘shiq juda mashhur.
+This game is for two people. | Эта игра для двух человек. | Bu o‘yin ikki kishi uchun.
+My birthday is in April. | Мой день рождения в апреле. | Tug‘ilgan kunim aprelda.
+This gift is for you. | Этот подарок для тебя. | Bu sovg‘a sen uchun.
+Tonight we have guests. | Сегодня вечером у нас гости. | Bugun kechqurun mehmonlarimiz bor.
+Our neighbor is a kind man. | Наш сосед добрый человек. | Qo‘shnimiz mehribon odam.
+Life is beautiful. | Жизнь прекрасна. | Hayot go‘zal.
+The whole world wants peace. | Весь мир хочет мира. | Butun dunyo tinchlikni xohlaydi.
+My dream is to see the ocean. | Моя мечта увидеть океан. | Orzuim okeanni ko‘rish.
+Grandmother told us an old story. | Бабушка рассказала нам старую историю. | Buvim bizga eski hikoyani aytib berdi.
+I have good news for you. | У меня для тебя хорошие новости. | Senga yaxshi xabarim bor.
+We have one small problem. | У нас есть одна маленькая проблема. | Bizda bitta kichik muammo bor.
+I like the end of this film. | Мне нравится конец этого фильма. | Menga bu filmning oxiri yoqadi.
+This is a quiet place. | Это тихое место. | Bu tinch joy.
+What is that thing in your hand? | Что за вещь у тебя в руке? | Qo‘lingdagi narsa nima?
+Write down my phone number. | Запиши мой номер телефона. | Telefon raqamimni yozib ol.
+My favourite color is green. | Мой любимый цвет зелёный. | Mening sevimli rangim yashil.
+Yesterday I was at the cinema. | Вчера я был в кино. | Kecha kinoda edim.
+We must go now. | Нам нужно идти сейчас. | Biz hozir ketishimiz kerak.
+She always tells the truth. | Она всегда говорит правду. | U doim rost gapiradi.
+I never drink coffee at night. | Я никогда не пью кофе ночью. | Men kechasi hech qachon qahva ichmayman.
+Sometimes I walk to work. | Иногда я хожу на работу пешком. | Ba’zan ishga piyoda boraman.
+Put the box there. | Поставь коробку там. | Qutini u yerga qo‘y.
+Few people know this place. | Мало людей знают это место. | Bu joyni kam odam biladi.
+Who is that boy? | Кто этот мальчик? | Bu bola kim?
+Where is my pencil? | Где мой карандаш? | Qalamim qayerda?
+When does the film begin? | Когда начинается фильм? | Film qachon boshlanadi?
+How are you today? | Как ты сегодня? | Bugun qalaysan?
+Do you want tea or coffee? | Ты хочешь чай или кофе? | Choy xohlaysanmi yoki qahva?
+I have three brothers and four cousins. | У меня три брата и четыре двоюродных брата. | Mening uchta akam va to‘rtta amakivachcham bor.
+The baby is six months old. | Малышу шесть месяцев. | Chaqaloq olti oylik.
+Ten people came to the meeting. | На встречу пришли десять человек. | Uchrashuvga o‘n kishi keldi.
+The book costs a hundred thousand sums. | Книга стоит сто тысяч сумов. | Kitob yuz ming so‘m turadi.
+This is my first day at work. | Это мой первый день на работе. | Bu mening ishdagi birinchi kunim.
+Our house is on the other side of the river. | Наш дом на другой стороне реки. | Uyimiz daryoning narigi tomonida.
+The second question is easier. | Второй вопрос легче. | Ikkinchi savol osonroq.
+What does this word mean? | Что значит это слово? | Bu so‘z nimani anglatadi?
+The war ended many years ago. | Война закончилась много лет назад. | Urush ko‘p yillar oldin tugagan.
+This is a real story. | Это реальная история. | Bu haqiqiy voqea.
+We have different opinions. | У нас разные мнения. | Bizning fikrlarimiz har xil.
+Turn on the light, it is dark. | Включи свет, темно. | Chiroqni yoq, qorong‘i.
+His wife is a nurse. | Его жена медсестра. | Uning xotini hamshira.
+The train leaves at six. | Поезд уходит в шесть. | Poyezd soat oltida jo‘naydi.
+This is my personal opinion. | Это моё личное мнение. | Bu mening shaxsiy fikrim.
+I like this coat. | Мне нравится это пальто. | Menga bu palto yoqadi.
+He put his hand on my shoulder. | Он положил руку мне на плечо. | U qo‘lini yelkamga qo‘ydi.
+Your plan is better than mine. | Твой план лучше моего. | Sening rejang menikidan yaxshiroq.
+I heard a strange noise. | Я услышал странный шум. | Men g‘alati shovqin eshitdim.
+It was a terrible storm. | Это была ужасная буря. | Bu dahshatli bo‘ron edi.
+I have only one question. | У меня только один вопрос. | Menda faqat bitta savol bor.
+Our conversation was short. | Наш разговор был коротким. | Suhbatimiz qisqa bo‘ldi.
+The elephant is big and grey. | Слон большой и серый. | Fil katta va kulrang.
+Keep the medicine in a cold place. | Храните лекарство в холодном месте. | Dorini sovuq joyda saqlang.
+There is a picture on the wall. | На стене висит картина. | Devorda rasm osilgan.
+My back hurts today. | Сегодня у меня болит спина. | Bugun belim og‘riyapti.
+Today is a special day. | Сегодня особенный день. | Bugun alohida kun.
+Tell me the truth. | Скажи мне правду. | Menga rostini ayt.
+Stop the car here. | Останови машину здесь. | Mashinani shu yerda to‘xtat.
+We arrived late because of the snow. | Мы приехали поздно из-за снега. | Qor tufayli kech yetib keldik.
+What happened to your hand? | Что случилось с твоей рукой? | Qo‘lingga nima bo‘ldi?
+Our group has twelve students. | В нашей группе двенадцать студентов. | Guruhimizda o‘n ikki talaba bor.
+The ice is thin, be careful. | Лёд тонкий, будь осторожен. | Muz yupqa, ehtiyot bo‘l.
+It was the best moment of my life. | Это был лучший момент моей жизни. | Bu hayotimdagi eng yaxshi lahza edi.
+I know this feeling. | Мне знакомо это чувство. | Menga bu tuyg‘u tanish.
+Her husband is a driver. | Её муж водитель. | Uning eri haydovchi.
+The shop is on the corner. | Магазин на углу. | Do‘kon burchakda.
+My uncle lives in Samarkand. | Мой дядя живёт в Самарканде. | Amakim Samarqandda yashaydi.
+Smoking can kill. | Курение может убить. | Chekish o‘ldirishi mumkin.
+We sang merry songs. | Мы пели весёлые песни. | Biz quvnoq qo‘shiqlar kuyladik.
+Fill in this form, please. | Заполните эту форму, пожалуйста. | Iltimos, shu shaklni to‘ldiring.
+I feel much better now. | Сейчас я чувствую себя намного лучше. | Hozir o‘zimni ancha yaxshi his qilyapman.
+The key is in my pocket. | Ключ у меня в кармане. | Kalit cho‘ntagimda.
+He threw a stone into the lake. | Он бросил камень в озеро. | U ko‘lga tosh otdi.
+The towel is dry. | Полотенце сухое. | Sochiq quruq.
+Be quiet, the baby is sleeping. | Тихо, малыш спит. | Jim, chaqaloq uxlayapti.
+Healthy food makes us strong. | Здоровая пища делает нас сильными. | Sog‘lom ovqat bizni kuchli qiladi.
+His speech lasted ten minutes. | Его речь длилась десять минут. | Uning nutqi o‘n daqiqa davom etdi.
+What is the reason for your anger? | В чём причина твоего гнева? | Jahling chiqishining sababi nima?
+She is a famous writer. | Она известная писательница. | U mashhur yozuvchi.
+The result of the test was good. | Результат теста был хорошим. | Testning natijasi yaxshi bo‘ldi.
+What are your plans for the future? | Какие у тебя планы на будущее? | Kelajak uchun rejalaring qanday?
+Let's meet at the theatre. | Давай встретимся у театра. | Kel, teatr oldida uchrashamiz.
+She has a good memory. | У неё хорошая память. | Uning xotirasi yaxshi.
+Add a little salt to the soup. | Добавь немного соли в суп. | Sho‘rvaga ozgina tuz qo‘sh.
+Repeat the new words every day. | Повторяй новые слова каждый день. | Yangi so‘zlarni har kuni takrorla.
+He fell and hurt his knee. | Он упал и ушиб колено. | U yiqilib, tizzasini urib oldi.
+The bottle is empty. | Бутылка пустая. | Shisha bo‘sh.
+She wears a gold ring. | Она носит золотое кольцо. | U oltin uzuk taqadi.
+They were poor but happy. | Они были бедными, но счастливыми. | Ular kambag‘al, lekin baxtli edi.
+The museum is closed on Monday. | Музей закрыт в понедельник. | Muzey dushanba kuni yopiq.
+Don't judge a book by its cover. | Не суди о книге по обложке. | Kitobga muqovasiga qarab baho berma.
+This is a thick dictionary. | Это толстый словарь. | Bu qalin lug‘at.
+I am learning two foreign languages. | Я учу два иностранных языка. | Men ikkita chet tilini o‘rganyapman.
+Science helps people live better. | Наука помогает людям жить лучше. | Fan odamlarga yaxshiroq yashashga yordam beradi.
+It was an important event in history. | Это было важное событие в истории. | Bu tarixdagi muhim voqea edi.
+The girl has a pink bicycle. | У девочки розовый велосипед. | Qizchaning pushti velosipedi bor.
+The king lived in a palace. | Король жил во дворце. | Qirol saroyda yashagan.
+I ate half of the cake. | Я съел половину торта. | Tortning yarmini yedim.
+We need more information. | Нам нужно больше информации. | Bizga ko‘proq ma’lumot kerak.
+The grass is wet after the rain. | Трава мокрая после дождя. | Yomg‘irdan keyin o‘t nam.
+A rich man bought this building. | Богатый человек купил это здание. | Bu binoni boy odam sotib oldi.
+The giraffe has a long neck. | У жирафа длинная шея. | Jirafaning bo‘yni uzun.
+You must know the rules of the game. | Ты должен знать правила игры. | O‘yin qoidalarini bilishing kerak.
+I watch this program every Friday. | Я смотрю эту программу каждую пятницу. | Men bu dasturni har juma ko‘raman.
+He played the main role in the film. | Он сыграл главную роль в фильме. | U filmda bosh rolni o‘ynadi.
+Our team won the match. | Наша команда выиграла матч. | Bizning jamoamiz o‘yinda yutdi.
+I love the smell of fresh bread. | Я люблю запах свежего хлеба. | Men yangi non hidini yaxshi ko‘raman.
+A yellow leaf fell from the tree. | Жёлтый лист упал с дерева. | Daraxtdan sariq barg tushdi.
+Our teacher is strict but fair. | Наш учитель строгий, но справедливый. | O‘qituvchimiz qattiqqo‘l, lekin adolatli.
+The toys are on the floor. | Игрушки на полу. | O‘yinchoqlar polda.
+Breathe deeply. | Дыши глубоко. | Chuqur nafas ol.
+Choose any book you like. | Выбери любую книгу, какая нравится. | O‘zingga yoqqan kitobni tanla.
+Give me one example. | Приведи мне один пример. | Menga bitta misol keltir.
+Look at the map of the city. | Посмотри на карту города. | Shahar xaritasiga qara.
+Don't be rude to people. | Не будь грубым с людьми. | Odamlarga qo‘pol bo‘lma.
+My uncle works in a factory. | Мой дядя работает на фабрике. | Amakim fabrikada ishlaydi.
+The cat can't catch the mouse. | Кошка не может поймать мышь. | Mushuk sichqonni tuta olmayapti.
+How high can you jump? | Как высоко ты умеешь прыгать? | Qanchalik baland sakray olasan?
+I read an interesting article about space. | Я прочитал интересную статью о космосе. | Kosmos haqida qiziqarli maqola o‘qidim.
+Draw a circle on the board. | Нарисуй круг на доске. | Doskaga doira chiz.
+They want to build a new school. | Они хотят построить новую школу. | Ular yangi maktab qurmoqchi.
+At your age I was already working. | В твоём возрасте я уже работал. | Sening yoshingda men allaqachon ishlardim.
+My brother has brown eyes. | У моего брата карие глаза. | Akamning ko‘zlari jigarrang.
+Read the sign on the door. | Прочитай знак на двери. | Eshikdagi belgini o‘qi.
+The brain needs rest. | Мозгу нужен отдых. | Miyaga dam kerak.
+Guess how old I am. | Угадай, сколько мне лет. | Yoshim nechadaligini top.
+This building has ten floors. | В этом здании десять этажей. | Bu binoda o‘n qavat bor.
+The ship is in the sea. | Корабль в море. | Kema dengizda.
+I finished an English course. | Я закончил курс английского. | Men ingliz tili kursini tugatdim.
+Would you like a piece of cake? | Хочешь кусок торта? | Bir bo‘lak tort xohlaysanmi?
+Mathematics is my favourite subject. | Математика мой любимый предмет. | Matematika mening sevimli fanim.
+My grandmother makes good jam. | Моя бабушка делает хорошее варенье. | Buvim yaxshi murabbo qiladi.
+Few people live on this island. | На этом острове живёт мало людей. | Bu orolda kam odam yashaydi.
+Cotton grows in Uzbekistan. | В Узбекистане растёт хлопок. | O‘zbekistonda paxta o‘sadi.
+Cut the meat with a knife. | Разрежь мясо ножом. | Go‘shtni pichoq bilan kes.
+I spend little money on food. | Я трачу мало денег на еду. | Men ovqatga kam pul sarflayman.
+I am glad to see you. | Я рад тебя видеть. | Seni ko‘rganimdan xursandman.
+My cousin is an engineer. | Мой двоюродный брат инженер. | Amakivachcham muhandis.
+Send me your address. | Пришли мне свой адрес. | Menga manzilingni yubor.
+We have lunch at one o'clock. | Мы обедаем в час дня. | Biz soat birda tushlik qilamiz.
+I am interested in the culture of the East. | Меня интересует культура Востока. | Meni Sharq madaniyati qiziqtiradi.
+The cat likes to hide under the sofa. | Кошка любит прятаться под диваном. | Mushuk divan ostiga yashirinishni yoqtiradi.
+It was a wonderful evening. | Это был чудесный вечер. | Bu ajoyib oqshom edi.
+Open the book at page twenty. | Откройте книгу на странице двадцать. | Kitobning yigirmanchi sahifasini oching.
+My aunt teaches music. | Моя тётя преподаёт музыку. | Xolam musiqadan dars beradi.
+My brother is tall. | Мой брат высокий. | Akamning bo‘yi baland.
+Birds fly south in autumn. | Осенью птицы летят на юг. | Kuzda qushlar janubga uchadi.
+We crossed the river by boat. | Мы переплыли реку на лодке. | Biz daryodan qayiqda o‘tdik.
+The bridge is very old. | Мост очень старый. | Ko‘prik juda eski.
+I can't swim. | Я не умею плавать. | Men suza olmayman.
+The workers are building a road. | Рабочие строят дорогу. | Ishchilar yo‘l qurmoqda.
+We had dinner in a restaurant. | Мы ужинали в ресторане. | Biz restoranda kechki ovqat yedik.
+Write a list of new words. | Напиши список новых слов. | Yangi so‘zlar ro‘yxatini yoz.
+Put some butter on the bread. | Намажь масло на хлеб. | Nonga sariyog‘ surt.
+The dog found a bone. | Собака нашла кость. | It suyak topdi.
+Horses are running in the field. | Лошади бегут по полю. | Dalada otlar chopyapti.
+The glasses are on the top shelf. | Очки на верхней полке. | Ko‘zoynak yuqori javonda.
+A car has four wheels. | У машины четыре колеса. | Mashinaning to‘rtta g‘ildiragi bor.
+Describe your room. | Опиши свою комнату. | Xonangni tasvirla.
+I like orange juice. | Я люблю апельсиновый сок. | Men apelsin sharbatini yoqtiraman.
+This lesson is boring. | Этот урок скучный. | Bu dars zerikarli.
+This bag is heavy. | Эта сумка тяжёлая. | Bu sumka og‘ir.
+He bought black trousers. | Он купил чёрные брюки. | U qora shim sotib oldi.
+We stayed in a cheap hotel. | Мы остановились в дешёвой гостинице. | Biz arzon mehmonxonada turdik.
+August is the last month of summer. | Август последний месяц лета. | Avgust yozning oxirgi oyi.
+I have a lesson on Wednesday. | В среду у меня урок. | Chorshanba kuni darsim bor.
+It often rains in October. | В октябре часто идёт дождь. | Oktabrda tez-tez yomg‘ir yog‘adi.
+There is not a single cloud in the sky. | На небе ни одного облака. | Osmonda birorta ham bulut yo‘q.
+I got a message from my sister. | Я получил сообщение от сестры. | Opamdan xabar oldim.
+Let's discuss this problem. | Давайте обсудим эту проблему. | Keling, bu muammoni muhokama qilamiz.
+He is my favourite actor. | Он мой любимый актёр. | U mening sevimli aktyorim.
+Put on your jacket, it is cold. | Надень куртку, холодно. | Kurtkangni kiy, havo sovuq.
+September first is the start of school. | Первое сентября начало учёбы. | Birinchi sentabr o‘qishning boshlanishi.
+The boy likes to draw. | Мальчик любит рисовать. | Bola rasm chizishni yoqtiradi.
+The monkey is eating a banana. | Обезьяна ест банан. | Maymun banan yeyapti.
+Push the door, don't pull it. | Толкай дверь, не тяни. | Eshikni itar, tortma.
+Who will win today? | Кто сегодня победит? | Bugun kim yutadi?
+Reading is a good habit. | Чтение хорошая привычка. | Kitob o‘qish yaxshi odat.
+Our village is behind that hill. | Наша деревня за тем холмом. | Qishlog‘imiz anavi tepalik ortida.
+Don't be lazy, do your homework. | Не ленись, делай уроки. | Dangasalik qilma, uy vazifangni bajar.
+The bear sleeps all winter. | Медведь спит всю зиму. | Ayiq butun qish uxlaydi.
+I took this book from the library. | Я взял эту книгу в библиотеке. | Bu kitobni kutubxonadan oldim.
+Help me carry this box. | Помоги мне нести эту коробку. | Bu qutini ko‘tarishga yordam ber.
+My mother was born in November. | Моя мама родилась в ноябре. | Onam noyabrda tug‘ilgan.
+The boy kicked the ball. | Мальчик ударил по мячу. | Bola to‘pni tepdi.
+December is the last month of the year. | Декабрь последний месяц года. | Dekabr yilning oxirgi oyi.
+School ends in June. | Школа заканчивается в июне. | Maktab iyunda tugaydi.
+Navruz is celebrated in March. | Навруз празднуют в марте. | Navro‘z martda nishonlanadi.
+We went to a concert last week. | На прошлой неделе мы ходили на концерт. | O‘tgan hafta konsertga bordik.
+Press this button. | Нажми эту кнопку. | Shu tugmani bos.
+The rose is the queen of flowers. | Роза королева цветов. | Atirgul gullarning malikasi.
+July is the hottest month. | Июль самый жаркий месяц. | Iyul eng issiq oy.
+New Year is on the first of January. | Новый год первого января. | Yangi yil birinchi yanvarda.
+I eat eggs and bread for breakfast. | На завтрак я ем яйца и хлеб. | Nonushtaga tuxum va non yeyman.
+She is angry with me. | Она злится на меня. | U mendan jahli chiqqan.
+On Sunday we visit our grandparents. | В воскресенье мы навещаем бабушку и дедушку. | Yakshanba kuni buvim va bobomni ko‘rgani boramiz.
+Let's take a taxi. | Давай возьмём такси. | Kel, taksiga chiqamiz.
+The musician plays the guitar. | Музыкант играет на гитаре. | Musiqachi gitara chalyapti.
+On Saturday I don't work. | В субботу я не работаю. | Shanba kuni ishlamayman.
+What size do you need? | Какой размер вам нужен? | Sizga qaysi o‘lcham kerak?
+There is a snake in the grass. | В траве змея. | O‘t orasida ilon bor.
+My bedroom is on the second floor. | Моя спальня на втором этаже. | Yotoqxonam ikkinchi qavatda.
+I took money from the bank. | Я взял деньги в банке. | Men bankdan pul oldim.
+We were at the airport at night. | Ночью мы были в аэропорту. | Kechasi aeroportda edik.
+There is a hole in my sock. | У меня дырка в носке. | Paypog‘imda teshik bor.
+February is a short month. | Февраль короткий месяц. | Fevral qisqa oy.
+Modern technology changes our life. | Современные технологии меняют нашу жизнь. | Zamonaviy texnologiya hayotimizni o‘zgartiradi.
+There is a cup of tea on the table. | На столе чашка чая. | Stol ustida bir piyola choy bor.
+Brush your teeth every morning. | Чисти зубы каждое утро. | Har kuni ertalab tishingni yuv.
+What is today's date? | Какая сегодня дата? | Bugun qaysi sana?
+Read this sentence aloud. | Прочитай это предложение вслух. | Bu gapni ovoz chiqarib o‘qi.
+The flag of our country is beautiful. | Флаг нашей страны красивый. | Mamlakatimiz bayrog‘i chiroyli.
+The lion is the king of animals. | Лев царь зверей. | Sher hayvonlarning shohi.
+I go to school by bicycle. | Я езжу в школу на велосипеде. | Men maktabga velosipedda boraman.
+She is a shy girl. | Она застенчивая девочка. | U uyatchan qiz.
+On Monday we have a test. | В понедельник у нас тест. | Dushanba kuni testimiz bor.
+The girl is playing with a doll. | Девочка играет с куклой. | Qizcha qo‘g‘irchoq o‘ynayapti.
+Don't talk during the lesson. | Не разговаривай на уроке. | Dars paytida gaplashma.
+A butterfly sat on the flower. | Бабочка села на цветок. | Kapalak gulga qo‘ndi.
+My goal is to know three languages. | Моя цель знать три языка. | Maqsadim uchta tilni bilish.
+The tiger lives in the forest. | Тигр живёт в лесу. | Yo‘lbars o‘rmonda yashaydi.
+The sheep are eating grass. | Овцы едят траву. | Qo‘ylar o‘t yeyapti.
+I like bread with cheese. | Я люблю хлеб с сыром. | Men pishloqli nonni yoqtiraman.
+My favourite singer has a new song. | У моего любимого певца новая песня. | Sevimli xonandamning yangi qo‘shig‘i chiqdi.
+I believe you. | Я тебе верю. | Men senga ishonaman.
+The nurse helps the doctor. | Медсестра помогает врачу. | Hamshira shifokorga yordam beradi.
+He feels lonely in the big city. | Он чувствует себя одиноким в большом городе. | Katta shaharda u o‘zini yolg‘iz his qiladi.
+My brother collects old coins. | Мой брат собирает старые монеты. | Akam eski tangalar yig‘adi.
+The chicken is in the oven. | Курица в духовке. | Tovuq duxovkada.
+We celebrate this holiday every year. | Мы празднуем этот праздник каждый год. | Biz bu bayramni har yili nishonlaymiz.
+Look for this word in the dictionary. | Найди это слово в словаре. | Bu so‘zni lug‘atdan qidir.
+I agree with you. | Я согласен с тобой. | Men sen bilan roziman.
+She is wearing a warm coat. | На ней тёплое пальто. | U issiq palto kiygan.
+The frog jumped into the water. | Лягушка прыгнула в воду. | Qurbaqa suvga sakradi.
+Try to solve this problem yourself. | Попробуй решить эту задачу сам. | Bu masalani o‘zing yechishga harakat qil.
+I bought tomatoes and potatoes. | Я купил помидоры и картофель. | Pomidor va kartoshka sotib oldim.
+The school bell is ringing. | Звенит школьный звонок. | Maktab qo‘ng‘irog‘i chalinyapti.
+Uzbek plov is delicious. | Узбекский плов вкусный. | O‘zbek palovi mazali.
+Make a salad, please. | Сделай салат, пожалуйста. | Iltimos, salat tayyorla.
+On Thursday the shop is closed. | В четверг магазин закрыт. | Payshanba kuni do‘kon yopiq.
+The child has a fever. | У ребёнка температура. | Bolaning isitmasi bor.
+Children love chocolate. | Дети любят шоколад. | Bolalar shokoladni yaxshi ko‘radi.
+I bought a new camera for the trip. | Я купил новую камеру для поездки. | Safar uchun yangi kamera sotib oldim.
+The farmer gets up very early. | Фермер встаёт очень рано. | Fermer juda erta turadi.
+On Tuesday I go to the gym. | Во вторник я хожу в спортзал. | Seshanba kuni sport zaliga boraman.
+The bee makes honey. | Пчела делает мёд. | Asalari asal qiladi.
+He told a funny story. | Он рассказал смешную историю. | U kulgili voqeani aytib berdi.
+Welcome to our city! | Добро пожаловать в наш город! | Shahrimizga xush kelibsiz!
+My hobby is photography. | Моё хобби фотография. | Mening sevimli mashg‘ulotim fotografiya.
+It is cool in the evening. | Вечером прохладно. | Kechqurun havo salqin.
+My father has his own business. | У моего отца свой бизнес. | Otamning o‘z biznesi bor.
+She plays the piano every evening. | Она играет на пианино каждый вечер. | U har oqshom pianino chaladi.
+You are very lucky. | Ты очень везучий. | Sen juda omadlisan.
+Can I borrow your pen? | Можно взять твою ручку? | Ruchkangni vaqtincha olsam bo‘ladimi?
+We swim in the pool on Sundays. | По воскресеньям мы плаваем в бассейне. | Yakshanba kunlari hovuzda suzamiz.
+It was an exciting game. | Это была захватывающая игра. | Bu hayajonli o‘yin edi.
+Good luck in the exam! | Удачи на экзамене! | Imtihonda omad!
+He studies at a college. | Он учится в колледже. | U kollejda o‘qiydi.
+My brother is a clever boy. | Мой брат умный мальчик. | Ukam aqlli bola.
+What a lovely day! | Какой прекрасный день! | Qanday ajoyib kun!
+We keep sheep on the farm. | Мы держим овец на ферме. | Fermada qo‘y boqamiz.
+Let's watch a movie tonight. | Давай посмотрим фильм сегодня вечером. | Kel, bugun kechqurun kino ko‘ramiz.
+Turn right after the bridge. | После моста поверни направо. | Ko‘prikdan keyin o‘ngga buril.
+Don't put your feet on the seat. | Не клади ноги на сиденье. | O‘rindiqqa oyog‘ingni qo‘yma.
+The guests are from another country. | Гости из другой страны. | Mehmonlar boshqa mamlakatdan.
+There is too much salt in the soup. | В супе слишком много соли. | Sho‘rvada tuz juda ko‘p.
+I don't understand this rule. | Я не понимаю это правило. | Men bu qoidani tushunmayapman.
+Don't stand in the rain. | Не стой под дождём. | Yomg‘irda turma.
+I often lose my keys. | Я часто теряю ключи. | Men kalitlarimni tez-tez yo‘qotaman.
+Call me in the evening. | Позвони мне вечером. | Kechqurun menga qo‘ng‘iroq qil.
+Don't cry, everything will be fine. | Не плачь, всё будет хорошо. | Yig‘lama, hammasi yaxshi bo‘ladi.
+My sister learned to drive a car. | Моя сестра научилась водить машину. | Opam mashina haydashni o‘rgandi.
+Send me the photos, please. | Отправь мне фотографии, пожалуйста. | Iltimos, menga suratlarni yubor.
+Try this apple, it is sweet. | Попробуй это яблоко, оно сладкое. | Bu olmani tatib ko‘r, u shirin.
+The chair is too low. | Стул слишком низкий. | Stul juda past.
+These shoes are cheap but good. | Эти туфли дешёвые, но хорошие. | Bu poyabzal arzon, lekin yaxshi.
+He is weak after the illness. | Он слабый после болезни. | U kasallikdan keyin kuchsiz.
+The box was empty. | Коробка была пустой. | Quti bo‘sh edi.
+The earth goes around the sun. | Земля вращается вокруг солнца. | Yer quyosh atrofida aylanadi.
+The mountain air is clean. | Горный воздух чистый. | Tog‘ havosi toza.
+My grandparents live in a village. | Мои бабушка и дедушка живут в деревне. | Buvim va bobom qishloqda yashaydi.
+Uzbekistan is a beautiful country. | Узбекистан красивая страна. | O‘zbekiston go‘zal mamlakat.
+The road to the city is long. | Дорога до города длинная. | Shaharga boradigan yo‘l uzun.
+She studies at the university. | Она учится в университете. | U universitetda o‘qiydi.
+We buy fruit at the market. | Мы покупаем фрукты на рынке. | Biz mevani bozordan olamiz.
+People fought for their freedom. | Люди боролись за свою свободу. | Odamlar o‘z ozodligi uchun kurashgan.
+Money does not bring happiness. | Деньги не приносят счастья. | Pul baxt keltirmaydi.
+The beginning of the book is boring. | Начало книги скучное. | Kitobning boshlanishi zerikarli.
+It is necessary to drink water. | Необходимо пить воду. | Suv ichish zarur.
+She has a beautiful voice. | У неё красивый голос. | Uning ovozi chiroyli.
+I get up early in the morning. | Я рано встаю утром. | Men ertalab erta turaman.
+It is hard to decide. | Трудно решить. | Qaror qilish qiyin.
+We spent the whole day at home. | Мы провели весь день дома. | Butun kunni uyda o‘tkazdik.
+The fish is still alive. | Рыба ещё живая. | Baliq hali tirik.
+This is a simple question. | Это простой вопрос. | Bu oddiy savol.
+We will continue the lesson tomorrow. | Мы продолжим урок завтра. | Darsni ertaga davom ettiramiz.
+A strange thought came to me. | Мне пришла странная мысль. | Menga g‘alati fikr keldi.
+The river is wide and deep. | Река широкая и глубокая. | Daryo keng va chuqur.
+The cloud has the shape of a heart. | Облако имеет форму сердца. | Bulut yurak shaklida.
+Don't throw paper on the floor. | Не бросай бумагу на пол. | Qog‘ozni polga tashlama.
+My boss is a strict man. | Мой начальник строгий человек. | Boshlig‘im qattiqqo‘l odam.
+The soldier returned home. | Солдат вернулся домой. | Askar uyiga qaytdi.
+There is blood on your shirt. | На твоей рубашке кровь. | Ko‘ylagingda qon bor.
+Take one step forward. | Сделай один шаг вперёд. | Oldinga bir qadam tashla.
+Pay attention to this word. | Обрати внимание на это слово. | Bu so‘zga e’tibor ber.
+The captain is on the ship. | Капитан на корабле. | Kapitan kemada.
+Cats can climb trees. | Кошки умеют лазать по деревьям. | Mushuklar daraxtga chiqa oladi.
+How do you pronounce this word? | Как ты произносишь это слово? | Bu so‘zni qanday talaffuz qilasan?
+Explain it to me again. | Объясни мне это ещё раз. | Buni menga yana bir marta tushuntir.
+Flowers die without water. | Цветы погибают без воды. | Gullar suvsiz nobud bo‘ladi.
+All people are equal before the law. | Все люди равны перед законом. | Qonun oldida hamma teng.
+We live in a modern city. | Мы живём в современном городе. | Biz zamonaviy shaharda yashaymiz.
+This castle was built in the last century. | Этот замок построили в прошлом веке. | Bu qal’a o‘tgan asrda qurilgan.
+The sun goes down in the west. | Солнце садится на западе. | Quyosh g‘arbda botadi.
+My phone disappeared from the table. | Мой телефон исчез со стола. | Telefonim stoldan g‘oyib bo‘ldi.
+Fear makes people weak. | Страх делает людей слабыми. | Qo‘rquv odamlarni kuchsiz qiladi.
+We can create something new. | Мы можем создать что-то новое. | Biz yangi narsa yarata olamiz.
+The pillow is very soft. | Подушка очень мягкая. | Yostiq juda yumshoq.
+We sat at a wooden table. | Мы сидели за деревянным столом. | Biz yog‘och stol atrofida o‘tirdik.
+What was the cause of the fire? | Какова была причина пожара? | Yong‘inning sababi nima edi?
+The square is in the center of the city. | Площадь находится в центре города. | Maydon shahar markazida.
+Everything is possible if you try. | Всё возможно, если стараться. | Harakat qilsang, hamma narsa mumkin.
+He is a national hero. | Он национальный герой. | U milliy qahramon.
+The wolf is a wild animal. | Волк дикое животное. | Bo‘ri yovvoyi hayvon.
+She works for a big company. | Она работает в большой компании. | U katta kompaniyada ishlaydi.
+Who is the author of this book? | Кто автор этой книги? | Bu kitobning muallifi kim?
+It is dangerous to swim here. | Здесь опасно плавать. | Bu yerda suzish xavfli.
+In the north the winters are long. | На севере зимы длинные. | Shimolda qish uzoq davom etadi.
+This is an international airport. | Это международный аэропорт. | Bu xalqaro aeroport.
+The quality of this shirt is good. | Качество этой рубашки хорошее. | Bu ko‘ylakning sifati yaxshi.
+Don't disturb me, I'm working. | Не мешай мне, я работаю. | Menga xalaqit berma, ishlayapman.
+My father gave me good advice. | Отец дал мне хороший совет. | Otam menga yaxshi maslahat berdi.
+My English level is still low. | Мой уровень английского пока низкий. | Ingliz tilim darajasi hali past.
+The situation is getting better. | Ситуация улучшается. | Vaziyat yaxshilanyapti.
+The young generation loves technology. | Молодое поколение любит технологии. | Yosh avlod texnologiyani yaxshi ko‘radi.
+What do you suggest? | Что ты предлагаешь? | Nima taklif qilasan?
+There was a big crowd on the square. | На площади была большая толпа. | Maydonda katta olomon bor edi.
+I heard the sound of the sea. | Я услышал звук моря. | Men dengiz tovushini eshitdim.
+She is reading a long novel. | Она читает длинный роман. | U uzun roman o‘qiyapti.
+We must protect nature. | Мы должны беречь природу. | Biz tabiatni asrashimiz kerak.
+The director is in a meeting. | Директор на совещании. | Direktor majlisda.
+Hurry, or we will be late. | Поторопись, а то мы опоздаем. | Shoshil, bo‘lmasa kechikamiz.
+My uncle has a lot of experience. | У моего дяди большой опыт. | Amakimning tajribasi katta.
+Everyone has their own opinion. | У каждого своё мнение. | Har kimning o‘z fikri bor.
+This sofa is very comfortable. | Этот диван очень удобный. | Bu divan juda qulay.
+This dictionary is useful for students. | Этот словарь полезен студентам. | Bu lug‘at talabalar uchun foydali.
+We rested in the shadow of a tree. | Мы отдыхали в тени дерева. | Daraxt soyasida dam oldik.
+She is a citizen of Uzbekistan. | Она гражданка Узбекистана. | U O‘zbekiston fuqarosi.
+A cat is sitting on the roof. | На крыше сидит кошка. | Tomda mushuk o‘tiribdi.
+She has a silver ring. | У неё серебряное кольцо. | Uning kumush uzugi bor.
+This fact surprised everyone. | Этот факт всех удивил. | Bu fakt hammani hayron qoldirdi.
+These books belong to me. | Эти книги принадлежат мне. | Bu kitoblar menga tegishli.
+This task is not difficult. | Это задание нетрудное. | Bu vazifa qiyin emas.
+They invited us to the wedding. | Они пригласили нас на свадьбу. | Ular bizni to‘yga taklif qildi.
+The village is five kilometres from here. | Деревня в пяти километрах отсюда. | Qishloq bu yerdan besh kilometr uzoqda.
+There was silence in the room. | В комнате стояла тишина. | Xonada sukunat hukm surardi.
+She kissed the baby on the cheek. | Она поцеловала малыша в щёку. | U chaqaloqning yuzidan o‘pdi.
+We must prepare for the exam. | Мы должны подготовиться к экзамену. | Biz imtihonga tayyorlanishimiz kerak.
+Raise your hand if you know the answer. | Подними руку, если знаешь ответ. | Javobni bilsang, qo‘lingni ko‘tar.
+They want to marry in spring. | Они хотят пожениться весной. | Ular bahorda turmush qurmoqchi.
+I need a new notebook. | Мне нужна новая тетрадь. | Menga yangi daftar kerak.
+My stomach hurts. | У меня болит живот. | Qornim og‘riyapti.
+I spent my childhood in a village. | Я провёл детство в деревне. | Bolaligimni qishloqda o‘tkazdim.
+What is the meaning of this word? | Каково значение этого слова? | Bu so‘zning ma’nosi nima?
+This is a good method of learning words. | Это хороший метод изучения слов. | Bu so‘z yodlashning yaxshi usuli.
+A big wave hit the boat. | Большая волна ударила лодку. | Katta to‘lqin qayiqqa urildi.
+Success comes to those who work. | Успех приходит к тем, кто работает. | Muvaffaqiyat ishlaganlarga keladi.
+The population of the city is growing. | Население города растёт. | Shahar aholisi o‘sib boryapti.
+There is dust on the shelf. | На полке пыль. | Javonda chang bor.
+Knowledge is power. | Знание сила. | Bilim — kuch.
+Everyone makes mistakes. | Все делают ошибки. | Hamma xato qiladi.
+Tashkent is the capital of Uzbekistan. | Ташкент столица Узбекистана. | Toshkent — O‘zbekiston poytaxti.
+My grandfather was a wise man. | Мой дедушка был мудрым человеком. | Bobom dono odam edi.
+A good education opens many doors. | Хорошее образование открывает много дверей. | Yaxshi ta’lim ko‘p eshiklarni ochadi.
+The speed of the train is very high. | Скорость поезда очень высокая. | Poyezdning tezligi juda baland.
+You can achieve your goal. | Ты можешь достичь своей цели. | Sen maqsadingga erisha olasan.
+Read the text and answer the questions. | Прочитайте текст и ответьте на вопросы. | Matnni o‘qing va savollarga javob bering.
+She is in a good mood today. | Сегодня у неё хорошее настроение. | Bugun uning kayfiyati yaxshi.
+The sun rises in the east. | Солнце встаёт на востоке. | Quyosh sharqdan chiqadi.
+Everybody laughed at his joke. | Все смеялись над его шуткой. | Uning haziliga hamma kuldi.
+Check your work before you give it. | Проверь свою работу, прежде чем сдать. | Ishingni topshirishdan oldin tekshir.
+The museum opens at ten. | Музей открывается в десять. | Muzey soat o‘nda ochiladi.
+Our planet is called the Earth. | Наша планета называется Земля. | Sayyoramiz Yer deb ataladi.
+The danger is over. | Опасность миновала. | Xavf o‘tib ketdi.
+She has the ability to learn quickly. | У неё есть способность быстро учиться. | Uning tez o‘rganish qobiliyati bor.
+The beauty of the mountains surprised us. | Красота гор нас поразила. | Tog‘lar go‘zalligi bizni hayratga soldi.
+We swam in the lake. | Мы плавали в озере. | Biz ko‘lda suzdik.
+It is impossible to live without water. | Невозможно жить без воды. | Suvsiz yashash mumkin emas.
+Follow me, I know the way. | Иди за мной, я знаю дорогу. | Ortimdan yur, men yo‘lni bilaman.
+My suitcase is too heavy. | Мой чемодан слишком тяжёлый. | Chamadonim juda og‘ir.
+Call the police! | Вызовите полицию! | Politsiyani chaqiring!
+He earns good money. | Он зарабатывает хорошие деньги. | U yaxshi pul ishlab topadi.
+Someone stole my bag. | Кто-то украл мою сумку. | Kimdir sumkamni o‘g‘irladi.
+I prefer tea to coffee. | Я предпочитаю чай, а не кофе. | Men qahvadan ko‘ra choyni afzal ko‘raman.
+She wants to lose weight. | Она хочет сбросить вес. | U vazn tashlamoqchi.
+The dog jumped over the fence. | Собака перепрыгнула через забор. | It devordan sakrab o‘tdi.
+The plates are in the cupboard. | Тарелки в шкафу. | Likopchalar shkafda.
+My father can repair the car himself. | Мой отец сам может починить машину. | Otam mashinani o‘zi tuzata oladi.
+We have to replace the old lamp. | Нам нужно заменить старую лампу. | Eski chiroqni almashtirishimiz kerak.
+You have a difficult choice. | У тебя трудный выбор. | Oldingda qiyin tanlov bor.
+The temperature will drop at night. | Ночью температура упадёт. | Kechasi harorat tushadi.
+He wears a brown belt. | Он носит коричневый ремень. | U jigarrang kamar taqadi.
+We found mushrooms in the forest. | Мы нашли грибы в лесу. | Biz o‘rmondan qo‘ziqorin topdik.
+The tree has deep roots. | У дерева глубокие корни. | Daraxtning ildizlari chuqur.
+Cross the street carefully. | Переходи улицу осторожно. | Ko‘chani ehtiyot bo‘lib kesib o‘t.
+My phone battery is dead. | Батарея моего телефона села. | Telefonimning batareyasi tugadi.
+Be polite with older people. | Будь вежлив со старшими. | Kattalarga odobli bo‘l.
+Put the plate on the table. | Поставь тарелку на стол. | Likopchani stolga qo‘y.
+He is not afraid of death. | Он не боится смерти. | U o‘limdan qo‘rqmaydi.
+Give me a warm blanket. | Дай мне тёплое одеяло. | Menga issiq ko‘rpa ber.
+The passengers got on the bus. | Пассажиры сели в автобус. | Yo‘lovchilar avtobusga chiqdi.
+It is safe here. | Здесь безопасно. | Bu yer xavfsiz.
+My sister is married. | Моя сестра замужем. | Opam turmushga chiqqan.
+He has a talent for music. | У него талант к музыке. | Uning musiqaga iste’dodi bor.
+Our friendship is very strong. | Наша дружба очень крепкая. | Do‘stligimiz juda mustahkam.
+The earthquake destroyed many houses. | Землетрясение разрушило много домов. | Zilzila ko‘p uylarni vayron qildi.
+I wish you happiness. | Я желаю тебе счастья. | Senga baxt tilayman.
+Our flight is at midnight. | Наш рейс в полночь. | Reysimiz yarim tunda.
+The lamp on the table is on. | Лампа на столе горит. | Stoldagi lampa yonib turibdi.
+The heat is terrible today. | Сегодня ужасная жара. | Bugun jazirama dahshatli.
+It is a tradition of our people. | Это традиция нашего народа. | Bu xalqimizning an’anasi.
+The police caught the thief. | Полиция поймала вора. | Politsiya o‘g‘rini tutdi.
+Gold is an expensive metal. | Золото дорогой металл. | Oltin qimmat metall.
+The brave boy saved the child. | Смелый мальчик спас ребёнка. | Jasur bola go‘dakni qutqardi.
+She sewed a new dress. | Она сшила новое платье. | U yangi ko‘ylak tikdi.
+Give me one more chance. | Дай мне ещё один шанс. | Menga yana bir imkoniyat ber.
+I eat soup with a spoon. | Я ем суп ложкой. | Men sho‘rvani qoshiqda ichaman.
+Cut the onion and the carrot. | Нарежь лук и морковь. | Piyoz va sabzini to‘g‘ra.
+The fisherman caught a big fish. | Рыбак поймал большую рыбу. | Baliqchi katta baliq tutdi.
+I am always nervous before an exam. | Я всегда волнуюсь перед экзаменом. | Imtihon oldidan doim hayajonlanaman.
+His grandson is two years old. | Его внуку два года. | Uning nabirasi ikki yoshda.
+The towel is wet. | Полотенце мокрое. | Sochiq ho‘l.
+The entrance is on the left. | Вход слева. | Kirish chap tomonda.
+Thirty people came to the wedding. | На свадьбу пришло тридцать человек. | To‘yga o‘ttiz kishi keldi.
+Camels live in the desert. | Верблюды живут в пустыне. | Tuyalar cho‘lda yashaydi.
+We sat on a bench in the park. | Мы сидели на скамейке в парке. | Biz parkda skameykada o‘tirdik.
+The price of bread will increase. | Цена на хлеб увеличится. | Non narxi oshadi.
+We drink tea on the balcony. | Мы пьём чай на балконе. | Balkonda choy ichamiz.
+Boil the water for tea. | Вскипяти воду для чая. | Choy uchun suv qaynat.
+We went to an art exhibition. | Мы ходили на выставку искусства. | Biz san’at ko‘rgazmasiga bordik.
+Avoid bad friends. | Избегай плохих друзей. | Yomon do‘stlardan qoch.
+This spoon is made of metal. | Эта ложка сделана из металла. | Bu qoshiq metalldan yasalgan.
+I can't find my second sock. | Не могу найти второй носок. | Ikkinchi paypog‘imni topa olmayapman.
+Many tourists come to Samarkand. | Много туристов приезжает в Самарканд. | Samarqandga ko‘p sayyohlar keladi.
+Wash your hands with soap. | Мой руки с мылом. | Qo‘lingni sovun bilan yuv.
+We went on a big adventure. | Мы отправились в большое приключение. | Biz katta sarguzashtga otlandik.
+There is a river in the valley. | В долине есть река. | Vodiyda daryo bor.
+We bought new furniture for the kitchen. | Мы купили новую мебель для кухни. | Oshxona uchun yangi mebel oldik.
+The elephant is the biggest land animal. | Слон самое большое наземное животное. | Fil quruqlikdagi eng katta hayvon.
+She writes in her diary every day. | Она пишет в дневнике каждый день. | U har kuni kundaligiga yozadi.
+Our ancestors lived here. | Наши предки жили здесь. | Ajdodlarimiz shu yerda yashagan.
+There was no letter in the envelope. | В конверте не было письма. | Konvertda xat yo‘q edi.
+Pour me some tea. | Налей мне чаю. | Menga choy quy.
+The dove is a symbol of peace. | Голубь символ мира. | Kabutar — tinchlik ramzi.
+Don't compare yourself with others. | Не сравнивай себя с другими. | O‘zingni boshqalar bilan solishtirma.
+The milk is in the refrigerator. | Молоко в холодильнике. | Sut muzlatgichda.
+Every nation has its own customs. | У каждого народа свои обычаи. | Har bir xalqning o‘z urf-odatlari bor.
+I lost one glove. | Я потерял одну перчатку. | Bitta qo‘lqopimni yo‘qotdim.
+He is a patient teacher. | Он терпеливый учитель. | U sabrli o‘qituvchi.
+The basket is full of apples. | Корзина полна яблок. | Savat olmalarga to‘la.
+Who invented the telephone? | Кто изобрёл телефон? | Telefonni kim ixtiro qilgan?
+Open your textbooks, please. | Откройте учебники, пожалуйста. | Iltimos, darsliklaringizni oching.
+My little sister can count to ten. | Моя сестрёнка умеет считать до десяти. | Singlim o‘ngacha sanay oladi.
+The pilot spoke to the passengers. | Пилот обратился к пассажирам. | Uchuvchi yo‘lovchilarga murojaat qildi.
+The storm lasted all night. | Буря длилась всю ночь. | Bo‘ron tun bo‘yi davom etdi.
+The winner got a prize. | Победитель получил приз. | G‘olib sovrin oldi.
+Don't open the door to a stranger. | Не открывай дверь незнакомцу. | Notanish odamga eshikni ochma.
+We walked in the forest. | Мы гуляли в лесу. | Biz o‘rmonda sayr qildik.
+It is very noisy in the street. | На улице очень шумно. | Ko‘cha juda shovqinli.
+My mother sews dresses. | Моя мама шьёт платья. | Onam ko‘ylak tikadi.
+Our apartment is on the third floor. | Наша квартира на третьем этаже. | Kvartiramiz uchinchi qavatda.
+The guitar is my favourite instrument. | Гитара мой любимый инструмент. | Gitara mening sevimli cholg‘u asbobim.
+The manager is not here today. | Менеджера сегодня нет. | Menejer bugun yo‘q.
+I add honey to my tea. | Я добавляю мёд в чай. | Choyimga asal qo‘shaman.
+The ball hit the window. | Мяч попал в окно. | To‘p derazaga tegdi.
+She combs her hair in front of the mirror. | Она расчёсывает волосы перед зеркалом. | U oyna oldida sochini taraydi.
+The country celebrates independence. | Страна празднует независимость. | Mamlakat mustaqillikni nishonlaydi.
+It was a pleasant surprise. | Это был приятный сюрприз. | Bu yoqimli kutilmagan sovg‘a bo‘ldi.
+The harvest was rich this year. | В этом году урожай был богатым. | Bu yil hosil mo‘l bo‘ldi.
+Thousands of people came to the stadium. | На стадион пришли тысячи людей. | Stadionga minglab odam keldi.
+The pear is sweeter than the apple. | Груша слаще яблока. | Nok olmadan shirinroq.
+There was an accident on the road. | На дороге произошла авария. | Yo‘lda avariya bo‘ldi.
+There is a statue in the square. | На площади стоит статуя. | Maydonda haykal bor.
+I drink tea with lemon. | Я пью чай с лимоном. | Men choyni limon bilan ichaman.
+She has a rich imagination. | У неё богатое воображение. | Uning tasavvuri boy.
+We came home at midnight. | Мы вернулись домой в полночь. | Uyga yarim tunda qaytdik.
+This bag is made of leather. | Эта сумка из кожи. | Bu sumka charmdan.
+Don't worry about me. | Не беспокойся обо мне. | Men haqimda xavotir olma.
+Print this page, please. | Распечатай эту страницу, пожалуйста. | Iltimos, shu sahifani chop et.
+They found an old treasure. | Они нашли старое сокровище. | Ular qadimiy xazina topdi.
+We play chess on Sundays. | По воскресеньям мы играем в шахматы. | Yakshanba kunlari shaxmat o‘ynaymiz.
+Someone is standing at the gate. | Кто-то стоит у ворот. | Darvoza oldida kimdir turibdi.
+Do this exercise at home. | Сделай это упражнение дома. | Bu mashqni uyda bajar.
+I left my wallet at home. | Я оставил кошелёк дома. | Hamyonimni uyda qoldiribman.
+I want to improve my English. | Я хочу улучшить свой английский. | Ingliz tilimni yaxshilamoqchiman.
+Because of the fog we saw nothing. | Из-за тумана мы ничего не видели. | Tuman tufayli hech narsa ko‘rmadik.
+The planet has many mysteries. | У планеты много тайн. | Sayyoraning sirlari ko‘p.
+I need a new calendar. | Мне нужен новый календарь. | Menga yangi kalendar kerak.
+The ant is a small insect. | Муравей маленькое насекомое. | Chumoli kichkina hasharot.
+The shop has many customers. | У магазина много покупателей. | Do‘konning xaridorlari ko‘p.
+Bukhara is an ancient city. | Бухара древний город. | Buxoro qadimiy shahar.
+Asia is the biggest continent. | Азия самый большой континент. | Osiyo eng katta qit’a.
+She tied a scarf around her neck. | Она повязала шарф на шею. | U bo‘yniga sharf o‘rab oldi.
+Cut the paper with scissors. | Разрежь бумагу ножницами. | Qog‘ozni qaychi bilan qirq.
+I received your letter. | Я получил твоё письмо. | Xatingni oldim.
+The car is in the garage. | Машина в гараже. | Mashina garajda.
+Tomorrow we have an English exam. | Завтра у нас экзамен по английскому. | Ertaga ingliz tilidan imtihonimiz bor.
+We found a solution to the problem. | Мы нашли решение проблемы. | Muammoning yechimini topdik.
+He wore a black suit. | На нём был чёрный костюм. | U qora kostyum kiygan edi.
+The elevator does not work. | Лифт не работает. | Lift ishlamayapti.
+A teenager needs support. | Подростку нужна поддержка. | O‘smirga qo‘llab-quvvatlash kerak.
+Health is the greatest wealth. | Здоровье самое большое богатство. | Sog‘liq — eng katta boylik.
+Look in the mirror. | Посмотри в зеркало. | Oynaga qara.
+Add some garlic to the salad. | Добавь немного чеснока в салат. | Salatga ozgina sarimsoq qo‘sh.
+Buy two kilograms of rice. | Купи два килограмма риса. | Ikki kilogramm guruch ol.
+There is a melon on the table. | На столе лежит дыня. | Stol ustida qovun bor.
+This sweater is made of wool. | Этот свитер из шерсти. | Bu sviter jundan.
+Pour some oil into the pan. | Налей немного масла на сковороду. | Tovaga ozgina yog‘ quy.
+Put a fork next to the plate. | Положи вилку рядом с тарелкой. | Likopcha yoniga vilka qo‘y.
+The rabbit is eating a carrot. | Кролик ест морковь. | Quyon sabzi yeyapti.
+Take this pill after food. | Примите эту таблетку после еды. | Bu tabletkani ovqatdan keyin iching.
+Learn ten verbs a day. | Учи по десять глаголов в день. | Kuniga o‘nta fe’l yodla.
+The bread is in the oven. | Хлеб в духовке. | Non duxovkada.
+I appreciate your work. | Я ценю твою работу. | Men mehnatingni qadrlayman.
+Laziness is the enemy of success. | Лень враг успеха. | Dangasalik — muvaffaqiyat dushmani.
+Pupils wear a school uniform. | Ученики носят школьную форму. | O‘quvchilar maktab formasini kiyadi.
+Your pronunciation is very good. | У тебя очень хорошее произношение. | Talaffuzing juda yaxshi.
+This app helps me learn vocabulary. | Это приложение помогает мне учить лексику. | Bu ilova menga so‘z boyligimni oshirishga yordam beradi.
+You must be confident in yourself. | Ты должен быть уверен в себе. | O‘zingga ishonchli bo‘lishing kerak.
+We don't have enough strength. | У нас не хватает сил. | Kuchimiz yetmayapti.
+Look at the train schedule. | Посмотри расписание поездов. | Poyezdlar jadvaliga qara.
+Mud stuck to my shoes. | К моим ботинкам прилипла грязь. | Poyabzalimga loy yopishdi.
+Mud covered the road after the rain. | После дождя дорогу покрыла грязь. | Yomg‘irdan keyin yo‘lni balchiq qopladi.
+The bird built a nest. | Птица свила гнездо. | Qush in qurdi.
+The feather is very light. | Перо очень лёгкое. | Pat juda yengil.
+We need your permission. | Нам нужно твоё разрешение. | Bizga ruxsating kerak.
+He gave a detailed explanation. | Он дал подробное объяснение. | U batafsil tushuntirish berdi.
+Repeat after me. | Повторяйте за мной. | Mendan keyin takrorlang.
+The queen lived in this castle. | Королева жила в этом замке. | Qirolicha shu qal’ada yashagan.
+We discovered a new cafe. | Мы открыли для себя новое кафе. | Biz yangi kafeni kashf qildik.
+Relax and listen to music. | Расслабься и послушай музыку. | Bo‘shash va musiqa tingla.
+He lives in the countryside. | Он живёт за городом. | U shahar tashqarisida yashaydi.
+The game ended in a draw. | Игра закончилась вничью. | O‘yin durang bilan tugadi.
+I often dream about travel. | Я часто мечтаю о путешествиях. | Men ko‘pincha sayohat haqida orzu qilaman.
+Books are my best friends. | Книги мои лучшие друзья. | Kitoblar mening eng yaxshi do‘stlarim.
+He answered all the questions. | Он ответил на все вопросы. | U hamma savollarga javob berdi.
+The exam consists of three parts. | Экзамен состоит из трёх частей. | Imtihon uch qismdan iborat.
+Smoke is coming from the window. | Из окна идёт дым. | Derazadan tutun chiqyapti.
+The experiment ended with success. | Эксперимент закончился успехом. | Tajriba muvaffaqiyat bilan tugadi.
+The spider made a web. | Паук сплёл паутину. | O‘rgimchak to‘r to‘qidi.
+My grandmother has a garden with pears. | У моей бабушки сад с грушами. | Buvimning nok bog‘i bor.
+The snow is melting in the mountains. | В горах тает снег. | Tog‘larda qor eriyapti.

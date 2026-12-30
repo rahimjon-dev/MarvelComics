@@ -47,12 +47,13 @@ h2 { font-size: 1.125rem; font-weight: 800; line-height: 1.35; overflow-wrap: an
 
 .field { display: grid; gap: 6px; }
 .field > span, .field > label, legend { font-weight: 750; padding: 0; }
-input:not([type='radio']), select { width: 100%; min-width: 0; min-height: 50px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); }
-input::placeholder { color: var(--muted); opacity: 1; }
-input:not([type='radio']):focus-visible, select:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(47 111 228 / 0.2); }
+input:not([type='radio']), select, textarea { width: 100%; min-width: 0; min-height: 50px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); }
+textarea { display: block; padding: 14px; line-height: 1.45; resize: vertical; font: inherit; color: inherit; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+input:not([type='radio']):focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(47 111 228 / 0.2); }
 input[type='search']::-webkit-search-cancel-button { display: none; }
 .with-btn { position: relative; }
-.with-btn input { padding-right: 54px; }
+.with-btn :is(input, textarea) { padding-right: 54px; }
 .with-btn .icon-btn { position: absolute; right: 3px; top: 3px; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
@@ -207,7 +208,7 @@ progress::-moz-progress-bar { background: var(--blue); }
 .stats dt { color: var(--muted); font-size: 0.875rem; }
 .sources { display: grid; gap: 8px; color: var(--muted); overflow-wrap: anywhere; }
 
-.toast-area { position: fixed; z-index: 3; inset: auto 16px calc(100px + env(safe-area-inset-bottom)); display: grid; justify-items: center; pointer-events: none; }
+.toast-area { position: fixed; z-index: 4; inset: auto 16px calc(100px + env(safe-area-inset-bottom)); display: grid; justify-items: center; pointer-events: none; }
 .toast { max-width: 420px; padding: 12px 20px; border-radius: 22px; background: var(--ink); color: #fff; font-weight: 700; }
 .toast.bad { background: var(--red); }
 
@@ -238,6 +239,7 @@ progress::-moz-progress-bar { background: var(--blue); }
   .tab-icon { width: auto; height: auto; }
   .home { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
   .home > * { grid-column: 1 / -1; }
+  .home > .row-link { order: 1; }
   .home > .today { grid-column: 1; margin-top: 16px; min-height: 340px; }
   .home > .tiles { grid-column: 2; margin-top: 16px; }
   .shell:has(.home) .top { padding-bottom: 76px; }
@@ -261,6 +263,10 @@ progress::-moz-progress-bar { background: var(--blue); }
   .page.leaving { animation: page-out 0.18s ease-in both; pointer-events: none; }
   .question, .card, .finish { animation: slide-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .reveal, .online .entries, .toast, .install ol { animation: rise 0.35s ease-out both; }
+  .word-page { animation: enter-word 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .word-page.leaving { animation: leave-word 0.18s ease-in both; pointer-events: none; }
+  @keyframes enter-word { from { opacity: 0; transform: translateX(60px); } }
+  @keyframes leave-word { to { opacity: 0; transform: translateX(60px); } }
   .entry.leaving { animation: learned 0.32s ease-in both; }
   @keyframes page-in { from { opacity: 0; transform: translateY(26px); } }
   @keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
@@ -277,6 +283,35 @@ progress::-moz-progress-bar { background: var(--blue); }
   .save svg { transition: fill 0.3s; }
   progress::-webkit-progress-value { transition: inline-size 0.45s ease-out; }
 }
+
+/* A word on its own page, over the page it was opened from */
+.entry { position: relative; }
+.entry h3 a, .today-word a { color: inherit; text-decoration: none; }
+.entry h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } /* the whole card opens it */
+.entry .icon-btn, .entry > .btn { position: relative; z-index: 1; }
+.covered { overflow: hidden; }
+.word-page { position: fixed; inset: 0; z-index: 3; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); outline: none; }
+.word-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: max(8px, env(safe-area-inset-top)) 12px 8px 16px; background: var(--blue); color: #fff; }
+.word-top .link, .word-top .icon-btn { color: #fff; }
+.word-top .icon-btn:hover { background: var(--blue-dark); }
+.word-body { max-width: 640px; margin: 0 auto; padding: 20px 16px calc(40px + env(safe-area-inset-bottom)); display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+.word-card { min-height: 0; }
+.word-card .tr { width: 100%; padding-top: 14px; border-top: 1.5px solid var(--line); }
+.icon-btn.big { width: 60px; height: 60px; background: var(--blue); color: #fff; }
+.icon-btn.big:hover { background: var(--blue-dark); }
+.examples { display: grid; gap: 12px; }
+.examples ul { display: grid; gap: 10px; }
+.examples li { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; padding: 14px 8px 14px 18px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+.ex-text { font-size: 1.0625rem; font-weight: 650; overflow-wrap: anywhere; }
+.ex-text b { font-weight: 850; color: var(--blue); }
+.ex-tr { margin-top: 3px; color: var(--muted); }
+.examples .link { font-size: 0.9375rem; text-align: left; }
+
+/* Translator */
+.direction { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
+.direction b { font-weight: 800; }
+.direction b::first-letter { text-transform: uppercase; }
+.translated { font-size: 1.25rem; font-weight: 700; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Words missed in the quiz */
 .row-link { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }

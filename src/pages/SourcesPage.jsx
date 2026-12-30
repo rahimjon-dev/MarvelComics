@@ -11,6 +11,7 @@ const SOURCES = [
   ['Wiktionary', 'https://github.com/Vuizur/Wiktionary-Dictionaries', 'CC BY-SA 3.0'],
   ['CEFR-J Wordlist 1.5 (Yukio Tono, TUFS)', 'https://github.com/openlanguageprofiles/olp-en-cefrj', 'A1–B2'],
   ['Octanove Vocabulary Profile', 'https://github.com/openlanguageprofiles/olp-en-cefrj', 'C1–C2, CC BY-SA 4.0'],
+  ['Tatoeba', 'https://tatoeba.org', 'CC BY 2.0'],
 ];
 
 export function SourcesPage() {
