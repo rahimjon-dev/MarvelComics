@@ -1,18 +1,19 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Copy, Gamepad2, GraduationCap, Heart, Layers, Search, Share2, X } from 'lucide-react';
+import { ChevronRight, Copy, Gamepad2, GraduationCap, Heart, Languages, Layers, Search, Share2, X } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANG_NAMES, LANGS } from '../i18n.js';
 import { InstallCard } from '../install.jsx';
 import { search, wordOfDay } from '../dict.js';
+import { answerLang } from '../quiz.js';
 import { Online } from '../add-word.jsx';
-import { Entry, Save, Speak, Translations } from '../ui.jsx';
+import { Entry, Save, Speak, Translations, WordLink } from '../ui.jsx';
 
 const STEP = 15;
 const inAddress = () => new URLSearchParams(window.location.search).get('q') || '';
 
 export function SearchPage() {
-  const { t, user, words, fail, setLanguages } = useApp();
+  const { t, ui, user, words, fail, setLanguages } = useApp();
   // The box keeps its own text and only copies it to the address. Reading it back
   // from the router, which is late on slow phones, would lose letters.
   const { key } = useLocation();
@@ -25,6 +26,12 @@ export function SearchPage() {
     visit.current = key; // a link or the back button
     setQ(inAddress());
   }, [key]);
+  useEffect(() => {
+    // Back from a word that was opened before the app was reloaded.
+    const read = () => window.location.pathname === '/' && setQ(inAddress());
+    window.addEventListener('popstate', read);
+    return () => window.removeEventListener('popstate', read);
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -88,6 +95,11 @@ export function SearchPage() {
         <>
           <InstallCard closable />
           <WordOfDay key={user.learn} />
+          <Link to="/translate" className="row-link">
+            <span className="row-icon"><Languages size={24} aria-hidden /></span>
+            <span className="grow"><b>{t('translate')}</b><small>{t(`langs.${user.learn}`)} ⇄ {t(`langs.${answerLang(user.learn, ui)}`)}</small></span>
+            <ChevronRight size={22} aria-hidden />
+          </Link>
           <nav className="tiles" aria-label={t('home')}>
             <Tile to="/quiz" icon={Gamepad2} title={t('quiz')} text={t('tileQuiz')} />
             <Tile to="/learn" icon={Layers} title={t('tabLearn')} text={due ? t('reviewCount', { n: due }) : t('tileLearn')} />
@@ -158,7 +170,7 @@ function WordOfDay() {
     <section className="today">
       <h2 className="ribbon">{t('wordOfDay')}</h2>
       <p className="today-word" lang={entry.lang}>
-        {entry.accent || entry.word} <Speak text={entry.word} lang={entry.lang} />
+        <WordLink entry={entry}>{entry.accent || entry.word}</WordLink> <Speak text={entry.word} lang={entry.lang} />
       </p>
       <p className="pos">{t(`pos.${entry.pos}`)}</p>
       <Translations tr={entry.tr} />

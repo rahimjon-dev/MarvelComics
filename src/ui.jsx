@@ -1,4 +1,5 @@
 import { Heart, Volume2 } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { useApp } from './app-context.jsx';
 import { LANG_NAMES, LANGS } from './i18n.js';
 import { LEVELS, wordKey } from './dict.js';
@@ -43,20 +44,21 @@ export function LearnSwitch() {
   );
 }
 
-export function Speak({ text, lang }) {
+export function Speak({ text, lang, big = false }) {
   const { t } = useApp();
   if (!canSpeak(lang)) return null;
   return (
-    <button type="button" className="icon-btn" aria-label={`${t('listen')}: ${text}`} onClick={() => speak(text, lang)}>
-      <Volume2 size={20} aria-hidden />
+    <button type="button" className={big ? 'icon-btn big' : 'icon-btn'} aria-label={`${t('listen')}: ${text}`} onClick={() => speak(text, lang)}>
+      <Volume2 size={big ? 28 : 20} aria-hidden />
     </button>
   );
 }
 
-/** Translations, with the interface language first. */
+/** Translations: the interface language first, then the one being learned. */
 export function Translations({ tr }) {
-  const { ui } = useApp();
-  const langs = LANGS.filter((l) => tr[l]).sort((a, b) => (b === ui) - (a === ui));
+  const { ui, user } = useApp();
+  const place = (l) => (l === ui ? 0 : l === user.learn ? 1 : 2);
+  const langs = LANGS.filter((l) => tr[l]).sort((a, b) => place(a) - place(b));
   return (
     <dl className="tr">
       {langs.map((l) => (
@@ -97,12 +99,24 @@ export function Save({ entry }) {
   );
 }
 
+/** Opens the word over the current page, which stays as it is underneath. */
+export function WordLink({ entry, children, ...rest }) {
+  const here = useLocation();
+  const from = here.state?.from || { ...here, search: window.location.search };
+  const { lang, word, pos, accent, tr } = entry;
+  return (
+    <Link to={`/word/${lang}/${encodeURIComponent(word)}`} state={{ from, entry: { lang, word, pos, accent, tr } }} {...rest}>
+      {children}
+    </Link>
+  );
+}
+
 export function Entry({ entry, children, action, heart = true, className = '' }) {
   const { t } = useApp();
   return (
     <li className={`entry ${className}`} data-lang={entry.lang}>
       <div className="entry-head">
-        <h3 lang={entry.lang}>{entry.accent || entry.word}</h3>
+        <h3 lang={entry.lang}><WordLink entry={entry}>{entry.accent || entry.word}</WordLink></h3>
         {entry.pos && t(`pos.${entry.pos}`) && <span className="pos">{t(`pos.${entry.pos}`)}</span>}
         {children}
         <span className="grow" />

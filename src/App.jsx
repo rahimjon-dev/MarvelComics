@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { Gamepad2, GraduationCap, Heart, House, UserRound } from 'lucide-react';
 import { useApp } from './app-context.jsx';
@@ -9,6 +9,8 @@ import { SearchPage } from './pages/SearchPage.jsx';
 import { LevelsPage } from './pages/LevelsPage.jsx';
 import { QuizPage } from './pages/QuizPage.jsx';
 import { MistakesPage } from './pages/MistakesPage.jsx';
+import { TranslatePage } from './pages/TranslatePage.jsx';
+import { WordPage } from './pages/WordPage.jsx';
 import { LearnPage } from './pages/LearnPage.jsx';
 import { WordsPage } from './pages/WordsPage.jsx';
 import { ProfilePage } from './pages/ProfilePage.jsx';
@@ -26,7 +28,7 @@ const TABS = [
 
 export function App() {
   const { user, failed, start, t } = useApp();
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
 
   if (pathname === '/sources') return <SourcesPage />;
   if (pathname === '/privacy') return <PrivacyPage />;
@@ -66,7 +68,7 @@ export function App() {
           <Logo />
           <nav className="tabs">
             {TABS.map(({ to, key, icon: Icon, end }) => (
-              <NavLink key={to} to={to} end={end}>
+              <NavLink key={to} to={to} end={end} className={({ isActive }) => (isActive || (pathname.startsWith('/word/') && under(state, to)) ? 'active' : undefined)}>
                 <span className="tab-icon"><Icon size={22} aria-hidden /></span>
                 {t(key)}
               </NavLink>
@@ -80,10 +82,15 @@ export function App() {
   );
 }
 
+const WORD = /^\/word\/(en|ru|uz)\/([^/]+)$/;
+const under = (state, to) => (state?.from?.pathname || '/') === to;
+
 /** The old page fades out, then the new one slides in. */
 function Pages() {
   const { user } = useApp();
-  const now = useLocation();
+  const real = useLocation();
+  // A word lies over the page it was opened from; that page keeps its place and state.
+  const now = useMemo(() => (WORD.test(real.pathname) ? real.state?.from || { ...real, pathname: '/', search: '' } : real), [real]);
   const [shown, setShown] = useState(now);
   const leaving = shown.pathname !== now.pathname;
 
@@ -100,18 +107,38 @@ function Pages() {
     return () => clearTimeout(timer);
   }, [shown, now]);
 
+  const word = WORD.exec(real.pathname) ? real : null;
+  const [open, setOpen] = useState(word);
+  useEffect(() => {
+    if (word) {
+      setOpen(word);
+      return undefined;
+    }
+    const timer = setTimeout(() => setOpen(null), PAGE_MS());
+    return () => clearTimeout(timer);
+  }, [word]);
+
   return (
-      <main className={`page${shown.pathname === '/' ? ' home' : ''}${leaving ? ' leaving' : ''}`} key={shown.pathname}>
+    <>
+      <main inert={Boolean(word)} className={`page${shown.pathname === '/' ? ' home' : ''}${leaving ? ' leaving' : ''}`} key={shown.pathname}>
         <Routes location={shown}>
           <Route path="/" element={<SearchPage />} />
           <Route path="/levels" element={<LevelsPage key={user.learn} />} />
           <Route path="/quiz" element={<QuizPage key={user.learn} />} />
           <Route path="/quiz/mistakes" element={<MistakesPage />} />
+          <Route path="/translate" element={<TranslatePage key={user.learn} />} />
           <Route path="/learn" element={<LearnPage key={user.learn} />} />
           <Route path="/words" element={<WordsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      {open && <Word key={open.pathname} at={open} leaving={!word} />}
+    </>
   );
+}
+
+function Word({ at, leaving }) {
+  const [, lang, word] = WORD.exec(at.pathname);
+  return <WordPage lang={lang} word={decodeURIComponent(word)} given={at.state?.entry} direct={!at.state?.from} leaving={leaving} />;
 }
