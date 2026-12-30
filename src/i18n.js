@@ -2,8 +2,8 @@ export const LANGS = ['en', 'ru', 'uz'];
 export const LANG_NAMES = { en: 'English', ru: 'Русский', uz: 'O‘zbekcha' };
 
 const uz = {
-  privacy: 'Maxfiylik siyosati', deleteAccount: 'Hisobni o‘chirish', deleteText: 'Uchtil hisobingiz, saqlangan so‘zlar va quiz natijalari butunlay o‘chadi. Ularni qaytarib bo‘lmaydi. Tasdiqlash uchun nom va parolni yozing.', deleteForever: 'Butunlay o‘chirish', deleteDone: 'Hisobingiz va undagi barcha ma’lumotlar o‘chirildi.',
-  serverDown: 'Server vaqtincha javob bermayapti. Saqlangan ma’lumot ko‘rsatilmoqda.', openChrome: 'Chrome’da ochish', openChromeText: 'Bu oynadan o‘rnatib bo‘lmaydi. Sahifani Chrome’da oching. Tugma ishlamasa: ⋮ menyu → «Открыть в…» yoki «Open in browser».', shareApp: 'Do‘stlarga ulashish', shareAppText: 'Uchtil: inglizcha, ruscha va o‘zbekcha bepul lug‘at. Telefonga o‘rnatsa bo‘ladi.',
+  privacy: 'Maxfiylik siyosati', deleteAccount: 'Hisobni o‘chirish', deleteText: 'Uchtil hisobingiz, saqlangan so‘zlar, quiz xatolari va natijalari butunlay o‘chadi. Ularni qaytarib bo‘lmaydi. Tasdiqlash uchun nom va parolni yozing.', deleteForever: 'Butunlay o‘chirish', deleteDone: 'Hisobingiz va undagi barcha ma’lumotlar o‘chirildi.',
+  serverDown: 'Server vaqtincha javob bermayapti. Saqlangan ma’lumot ko‘rsatilmoqda.', openChrome: 'Chrome’da ochish', openChromeText: 'Bu oynadan o‘rnatib bo‘lmaydi. Sahifani Chrome’da oching. Tugma ishlamasa: ⋮ menyu → «Открыть в…» yoki «Open in browser».',
   installTitle: 'Uchtil’ni telefonga o‘rnating', installText: 'Belgisi ekranda turadi, internetsiz ham ochiladi.', install: 'Ilovani o‘rnatish', close: 'Yopish', offline: 'Internet yo‘q. Saqlangan ma’lumot ko‘rsatilmoqda.',
   installApple: 'Shu sahifani Safari’da oching | «Ulashish» belgisini bosing (kvadrat va yuqoriga strelka) | «На экран “Домой”» yoki «Add to Home Screen» ni tanlang | «Добавить» yoki «Add» ni bosing',
   installAndroid: 'Shu sahifani Chrome’da oching | O‘ng tepadagi ⋮ menyuni bosing | «Установить приложение», «Добавить на главный экран» yoki «Install app» ni tanlang | «Установить» yoki «Install» ni bosing',
@@ -14,6 +14,7 @@ const uz = {
   chooseGame: 'O‘yin turi', modeChoice: 'Tarjimani top', modeLetter: 'Harfni top', modeMix: 'Aralash', startQuiz: 'Quizni boshlash',
   askChoice: 'To‘g‘ri tarjimasini tanlang', askLetter: 'Tushib qolgan harfni tanlang', hint: 'Yordam', hintsLeft: 'Qolgan yordam: {n}', next: 'Keyingi', result: 'Natija', right: 'To‘g‘ri!', wrong: 'Noto‘g‘ri. To‘g‘ri javob: {a}',
   score: '{k} / {n}', scoreGreat: 'Zo‘r natija!', scoreGood: 'Yaxshi! Yana ozgina qoldi.', scoreLow: 'Hechqisi yo‘q, yana urinib ko‘ring.', mistakes: 'Xato qilingan so‘zlar', saveMistakes: 'Hammasini saqlash', playAgain: 'Yana o‘ynash', otherLevel: 'Boshqa daraja',
+  missed: 'Topa olmagan so‘zlarim', missedCount: '{n} ta so‘z yodlanishini kutmoqda', missedText: 'Quizda topa olmagan so‘zlaringiz. Yodlab olganingizni ro‘yxatdan chiqaring.', missedEmpty: 'Bu yer bo‘sh', missedEmptyText: 'Quizda topa olmagan so‘zlaringiz shu yerga tushadi.', missedSaved: 'Bu so‘zlar «Topa olmagan so‘zlarim» bo‘limiga qo‘shildi.', open: 'Ochish', learned: 'Yodladim',
   tagline: 'Inglizcha, ruscha va o‘zbekcha so‘zlar bir joyda. Qidiring, saqlang, yodlang.',
   login: 'Kirish', register: 'Ro‘yxatdan o‘tish', logout: 'Chiqish',
   username: 'Foydalanuvchi nomi', usernameHint: '3–24 ta belgi: lotin harflari, raqam, nuqta yoki _',
@@ -29,7 +30,7 @@ const uz = {
   online: 'Internetdan tarjima qilish', onlineFrom: 'Qaysi tilda yozdingiz?', onlineNote: 'Matn MyMemory xizmatiga yuboriladi. Tarjimani dastur qiladi, xato bo‘lishi mumkin.',
   onlineEmpty: 'Internetda ham tarjima topilmadi. Tarjimasini bilsangiz, o‘zingiz qo‘shing.',
   save: 'Saqlash', saved: 'Saqlangan', remove: 'O‘chirish', listen: 'Tinglash', showMore: 'Yana ko‘rsatish',
-  addWord: 'So‘z qo‘shish', word: 'So‘z', translation: 'Tarjimasi', wordLang: 'So‘z tili', trLang: 'Tarjima tili', add: 'Qo‘shish', cancel: 'Bekor qilish',
+  addWord: 'So‘z qo‘shish', translation: 'Tarjimasi', trLang: 'Tarjima tili', add: 'Qo‘shish', added: 'Qo‘shildi', anyWord: 'So‘zni istalgan tilda yozing', anyWordHint: 'Inglizcha, ruscha yoki o‘zbekcha yozing. Tarjimasini ilova o‘zi topadi.', cancel: 'Bekor qilish',
   myEmpty: 'Hali so‘z saqlamagansiz', myEmptyText: 'So‘z yonidagi yurakchani bosing yoki o‘zingiz qo‘shing.', filter: 'Saqlanganlardan qidirish', noMatch: 'Mos so‘z yo‘q.',
   allLangs: 'Hammasi', own: 'o‘zim qo‘shgan',
   reviewTitle: 'Takrorlash', reviewCount: '{n} ta so‘z kutmoqda', reviewNone: 'Bugun takrorlaydigan so‘z yo‘q. Yangi so‘zlarni oling.', newTitle: 'Yangi so‘zlar', newText: 'Tanlangan darajadan 10 ta so‘z',
@@ -41,13 +42,13 @@ const uz = {
   loading: 'Yuklanmoqda…', retry: 'Qayta urinish', pageError: 'Serverga ulanib bo‘lmadi.',
   errors: {
     BAD_INPUT: 'Maydonlarni to‘g‘ri to‘ldiring.', USERNAME_TAKEN: 'Bu nom band. Boshqasini tanlang.', WRONG_LOGIN: 'Nom yoki parol noto‘g‘ri.', TOO_MANY: 'Urinishlar ko‘payib ketdi. Birozdan keyin qayta urinib ko‘ring.',
-    WORD_EXISTS: 'Bu so‘z ro‘yxatingizda bor.', TOO_MANY_WORDS: 'Ro‘yxat to‘ldi (5000 ta so‘z).', TRANSLATE_FAILED: 'Onlayn tarjima hozir ishlamayapti. Keyinroq urinib ko‘ring.', TRANSLATE_LIMIT: 'Bugungi bepul onlayn tarjima limiti tugadi. Ertaga urinib ko‘ring yoki so‘zni o‘zingiz qo‘shing.', LOGIN_REQUIRED: 'Qaytadan kiring.', NETWORK: 'Internet aloqasini tekshiring.', OTHER: 'Xatolik yuz berdi. Qayta urinib ko‘ring.',
+    WORD_EXISTS: 'Bu so‘z ro‘yxatingizda bor.', TOO_MANY_WORDS: 'Ro‘yxat to‘ldi (5000 ta so‘z).', TRANSLATE_FAILED: 'Onlayn tarjima hozir ishlamayapti. Keyinroq urinib ko‘ring.', TRANSLATE_LIMIT: 'Bugungi bepul onlayn tarjima limiti tugadi. Ertaga urinib ko‘ring yoki so‘zni o‘zingiz qo‘shing.', LOGIN_REQUIRED: 'Qaytadan kiring.', OTHER_ACCOUNT: 'Bu qurilmada boshqa hisobga kirilgan.', NETWORK: 'Internet aloqasini tekshiring.', OTHER: 'Xatolik yuz berdi. Qayta urinib ko‘ring.',
   },
 };
 
 const ru = {
-  privacy: 'Политика конфиденциальности', deleteAccount: 'Удалить аккаунт', deleteText: 'Ваш аккаунт Uchtil, сохранённые слова и результаты квиза будут удалены навсегда. Вернуть их нельзя. Для подтверждения введите имя и пароль.', deleteForever: 'Удалить навсегда', deleteDone: 'Ваш аккаунт и все его данные удалены.',
-  serverDown: 'Сервер временно не отвечает. Показаны сохранённые данные.', openChrome: 'Открыть в Chrome', openChromeText: 'Из этого окна установить нельзя. Откройте страницу в Chrome. Если кнопка не сработала: меню ⋮ → «Открыть в…».', shareApp: 'Поделиться с друзьями', shareAppText: 'Uchtil: бесплатный словарь, английский, русский и узбекский. Можно установить на телефон.',
+  privacy: 'Политика конфиденциальности', deleteAccount: 'Удалить аккаунт', deleteText: 'Ваш аккаунт Uchtil, сохранённые слова, ошибки и результаты квиза будут удалены навсегда. Вернуть их нельзя. Для подтверждения введите имя и пароль.', deleteForever: 'Удалить навсегда', deleteDone: 'Ваш аккаунт и все его данные удалены.',
+  serverDown: 'Сервер временно не отвечает. Показаны сохранённые данные.', openChrome: 'Открыть в Chrome', openChromeText: 'Из этого окна установить нельзя. Откройте страницу в Chrome. Если кнопка не сработала: меню ⋮ → «Открыть в…».',
   installTitle: 'Установите Uchtil на телефон', installText: 'Значок на экране, открывается и без интернета.', install: 'Установить приложение', close: 'Закрыть', offline: 'Нет интернета. Показаны сохранённые данные.',
   installApple: 'Откройте эту страницу в Safari | Нажмите «Поделиться» (квадрат со стрелкой вверх) | Выберите «На экран “Домой”» | Нажмите «Добавить»',
   installAndroid: 'Откройте эту страницу в Chrome | Нажмите меню ⋮ справа вверху | Выберите «Установить приложение» или «Добавить на главный экран» | Нажмите «Установить»',
@@ -58,6 +59,7 @@ const ru = {
   chooseGame: 'Вид игры', modeChoice: 'Найди перевод', modeLetter: 'Найди букву', modeMix: 'Вперемешку', startQuiz: 'Начать квиз',
   askChoice: 'Выберите правильный перевод', askLetter: 'Выберите пропущенную букву', hint: 'Подсказка', hintsLeft: 'Осталось подсказок: {n}', next: 'Дальше', result: 'Результат', right: 'Верно!', wrong: 'Неверно. Правильный ответ: {a}',
   score: '{k} / {n}', scoreGreat: 'Отличный результат!', scoreGood: 'Хорошо! Осталось чуть-чуть.', scoreLow: 'Ничего страшного, попробуйте ещё раз.', mistakes: 'Слова с ошибками', saveMistakes: 'Сохранить все', playAgain: 'Сыграть ещё', otherLevel: 'Другой уровень',
+  missed: 'Ошибки из квиза', missedCount: 'Ждут изучения: {n}', missedText: 'Слова, на которых вы ошиблись в квизе. Выучили слово — уберите его из списка.', missedEmpty: 'Здесь пусто', missedEmptyText: 'Сюда попадут слова, на которых вы ошибётесь в квизе.', missedSaved: 'Эти слова добавлены в раздел «Ошибки из квиза».', open: 'Открыть', learned: 'Выучено',
   tagline: 'Английские, русские и узбекские слова в одном месте. Ищите, сохраняйте, запоминайте.',
   login: 'Войти', register: 'Регистрация', logout: 'Выйти',
   username: 'Имя пользователя', usernameHint: '3–24 символа: латинские буквы, цифры, точка или _',
@@ -73,7 +75,7 @@ const ru = {
   online: 'Перевести через интернет', onlineFrom: 'На каком языке вы написали?', onlineNote: 'Текст отправляется в сервис MyMemory. Перевод машинный, возможны ошибки.',
   onlineEmpty: 'В интернете перевод тоже не нашёлся. Если знаете его, добавьте сами.',
   save: 'Сохранить', saved: 'Сохранено', remove: 'Удалить', listen: 'Прослушать', showMore: 'Показать ещё',
-  addWord: 'Добавить слово', word: 'Слово', translation: 'Перевод', wordLang: 'Язык слова', trLang: 'Язык перевода', add: 'Добавить', cancel: 'Отмена',
+  addWord: 'Добавить слово', translation: 'Перевод', trLang: 'Язык перевода', add: 'Добавить', added: 'Добавлено', anyWord: 'Введите слово на любом языке', anyWordHint: 'По-английски, по-русски или по-узбекски. Перевод найдётся сам.', cancel: 'Отмена',
   myEmpty: 'Вы ещё не сохранили ни одного слова', myEmptyText: 'Нажмите сердечко рядом со словом или добавьте своё.', filter: 'Искать в сохранённых', noMatch: 'Ничего не найдено.',
   allLangs: 'Все', own: 'своё слово',
   reviewTitle: 'Повторение', reviewCount: 'Ждут повторения: {n}', reviewNone: 'На сегодня повторять нечего. Возьмите новые слова.', newTitle: 'Новые слова', newText: '10 слов выбранного уровня',
@@ -85,13 +87,13 @@ const ru = {
   loading: 'Загрузка…', retry: 'Повторить', pageError: 'Не удалось связаться с сервером.',
   errors: {
     BAD_INPUT: 'Проверьте поля.', USERNAME_TAKEN: 'Это имя занято. Выберите другое.', WRONG_LOGIN: 'Неверное имя или пароль.', TOO_MANY: 'Слишком много попыток. Попробуйте чуть позже.',
-    WORD_EXISTS: 'Это слово уже в вашем списке.', TOO_MANY_WORDS: 'Список заполнен (5000 слов).', TRANSLATE_FAILED: 'Онлайн-перевод сейчас не работает. Попробуйте позже.', TRANSLATE_LIMIT: 'Бесплатный лимит онлайн-перевода на сегодня исчерпан. Попробуйте завтра или добавьте слово сами.', LOGIN_REQUIRED: 'Войдите снова.', NETWORK: 'Проверьте интернет.', OTHER: 'Произошла ошибка. Попробуйте ещё раз.',
+    WORD_EXISTS: 'Это слово уже в вашем списке.', TOO_MANY_WORDS: 'Список заполнен (5000 слов).', TRANSLATE_FAILED: 'Онлайн-перевод сейчас не работает. Попробуйте позже.', TRANSLATE_LIMIT: 'Бесплатный лимит онлайн-перевода на сегодня исчерпан. Попробуйте завтра или добавьте слово сами.', LOGIN_REQUIRED: 'Войдите снова.', OTHER_ACCOUNT: 'На этом устройстве открыт другой аккаунт.', NETWORK: 'Проверьте интернет.', OTHER: 'Произошла ошибка. Попробуйте ещё раз.',
   },
 };
 
 const en = {
-  privacy: 'Privacy policy', deleteAccount: 'Delete account', deleteText: 'Your Uchtil account, saved words and quiz scores will be deleted for good. They cannot be restored. Enter your username and password to confirm.', deleteForever: 'Delete forever', deleteDone: 'Your account and all of its data have been deleted.',
-  serverDown: 'The server is not answering right now. Showing saved data.', openChrome: 'Open in Chrome', openChromeText: 'You can’t install from this window. Open the page in Chrome. If the button doesn’t work: ⋮ menu → “Open in browser”.', shareApp: 'Share with friends', shareAppText: 'Uchtil: a free English, Russian and Uzbek dictionary you can install on your phone.',
+  privacy: 'Privacy policy', deleteAccount: 'Delete account', deleteText: 'Your Uchtil account, saved words, quiz mistakes and scores will be deleted for good. They cannot be restored. Enter your username and password to confirm.', deleteForever: 'Delete forever', deleteDone: 'Your account and all of its data have been deleted.',
+  serverDown: 'The server is not answering right now. Showing saved data.', openChrome: 'Open in Chrome', openChromeText: 'You can’t install from this window. Open the page in Chrome. If the button doesn’t work: ⋮ menu → “Open in browser”.',
   installTitle: 'Install Uchtil on your phone', installText: 'An icon on your screen, and it opens offline too.', install: 'Install the app', close: 'Close', offline: 'You are offline. Showing saved data.',
   installApple: 'Open this page in Safari | Tap Share (a square with an arrow up) | Choose “Add to Home Screen” | Tap “Add”',
   installAndroid: 'Open this page in Chrome | Tap the ⋮ menu at the top right | Choose “Install app” or “Add to Home screen” | Tap “Install”',
@@ -102,6 +104,7 @@ const en = {
   chooseGame: 'Game', modeChoice: 'Find the translation', modeLetter: 'Find the letter', modeMix: 'Mixed', startQuiz: 'Start the quiz',
   askChoice: 'Choose the correct translation', askLetter: 'Choose the missing letter', hint: 'Hint', hintsLeft: 'Hints left: {n}', next: 'Next', result: 'Result', right: 'Correct!', wrong: 'Not quite. Correct answer: {a}',
   score: '{k} / {n}', scoreGreat: 'Excellent result!', scoreGood: 'Good! Almost there.', scoreLow: 'No worries, try again.', mistakes: 'Words you missed', saveMistakes: 'Save all', playAgain: 'Play again', otherLevel: 'Another level',
+  missed: 'Words I missed', missedCount: 'Words to learn: {n}', missedText: 'Words you got wrong in the quiz. Take a word off the list once you know it.', missedEmpty: 'Nothing here', missedEmptyText: 'Words you get wrong in the quiz will appear here.', missedSaved: 'These words were added to “Words I missed”.', open: 'Open', learned: 'Learned it',
   tagline: 'English, Russian and Uzbek words in one place. Search, save, remember.',
   login: 'Log in', register: 'Sign up', logout: 'Log out',
   username: 'Username', usernameHint: '3–24 characters: Latin letters, digits, a dot or _',
@@ -117,7 +120,7 @@ const en = {
   online: 'Translate online', onlineFrom: 'Which language did you type?', onlineNote: 'The text is sent to MyMemory. It is a machine translation and may be wrong.',
   onlineEmpty: 'No online translation either. If you know it, add it yourself.',
   save: 'Save', saved: 'Saved', remove: 'Delete', listen: 'Listen', showMore: 'Show more',
-  addWord: 'Add a word', word: 'Word', translation: 'Translation', wordLang: 'Word language', trLang: 'Translation language', add: 'Add', cancel: 'Cancel',
+  addWord: 'Add a word', translation: 'Translation', trLang: 'Translation language', add: 'Add', added: 'Added', anyWord: 'Type the word in any language', anyWordHint: 'English, Russian or Uzbek. The translations are found for you.', cancel: 'Cancel',
   myEmpty: 'You have not saved any words yet', myEmptyText: 'Press the heart next to a word, or add your own.', filter: 'Search saved words', noMatch: 'No matching words.',
   allLangs: 'All', own: 'added by me',
   reviewTitle: 'Review', reviewCount: 'Words waiting: {n}', reviewNone: 'Nothing to review today. Pick some new words.', newTitle: 'New words', newText: '10 words of the chosen level',
@@ -129,7 +132,7 @@ const en = {
   loading: 'Loading…', retry: 'Try again', pageError: 'Could not reach the server.',
   errors: {
     BAD_INPUT: 'Please check the fields.', USERNAME_TAKEN: 'This username is taken. Choose another.', WRONG_LOGIN: 'Wrong username or password.', TOO_MANY: 'Too many attempts. Try again a little later.',
-    WORD_EXISTS: 'This word is already in your list.', TOO_MANY_WORDS: 'Your list is full (5000 words).', TRANSLATE_FAILED: 'Online translation is not working right now. Try later.', TRANSLATE_LIMIT: 'Today’s free online translation limit is used up. Try tomorrow or add the word yourself.', LOGIN_REQUIRED: 'Please log in again.', NETWORK: 'Check your internet connection.', OTHER: 'Something went wrong. Please try again.',
+    WORD_EXISTS: 'This word is already in your list.', TOO_MANY_WORDS: 'Your list is full (5000 words).', TRANSLATE_FAILED: 'Online translation is not working right now. Try later.', TRANSLATE_LIMIT: 'Today’s free online translation limit is used up. Try tomorrow or add the word yourself.', LOGIN_REQUIRED: 'Please log in again.', OTHER_ACCOUNT: 'Another account is signed in on this device.', NETWORK: 'Check your internet connection.', OTHER: 'Something went wrong. Please try again.',
   },
 };
 

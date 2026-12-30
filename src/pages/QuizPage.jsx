@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Check, Languages, Lightbulb, Shuffle, SpellCheck, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BookX, Check, ChevronRight, Languages, Lightbulb, Shuffle, SpellCheck, X } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { levelWords, shuffle, wordKey } from '../dict.js';
 import { answerLang, makeQuiz } from '../quiz.js';
@@ -14,7 +15,7 @@ const MODES = [
 ];
 
 export function QuizPage() {
-  const { t, ui, user, level, saveScore, fail } = useApp();
+  const { t, ui, user, level, saveScore, mistakes, addMistake, fail } = useApp();
   const [mode, setMode] = useState('mix');
   const [game, setGame] = useState(null); // { questions, i, picked, hidden, hints, wrong }
   const [busy, setBusy] = useState(false);
@@ -33,8 +34,12 @@ export function QuizPage() {
 
   const q = game?.questions[game.i];
 
-  const pick = (option) =>
-    setGame((g) => (g.picked !== null ? g : { ...g, picked: option, wrong: option === q.answer ? g.wrong : [...g.wrong, q.entry] }));
+  const pick = (option) => {
+    if (game.picked !== null) return;
+    const missed = option !== q.answer;
+    setGame((g) => ({ ...g, picked: option, wrong: missed ? [...g.wrong, q.entry] : g.wrong }));
+    if (missed) addMistake(q.entry).catch(fail);
+  };
   const next = () => {
     if (game.i + 1 === game.questions.length) {
       saveScore({ lang: user.learn, level, score: game.questions.length - game.wrong.length }).catch(fail);
@@ -56,9 +61,18 @@ export function QuizPage() {
   });
 
   if (!game) {
+    const missed = mistakes?.filter((m) => m.lang === user.learn).length || 0;
+    const missedLink = (
+      <Link to="/quiz/mistakes" className="row-link">
+        <span className="row-icon"><BookX size={24} aria-hidden /></span>
+        <span className="grow"><b>{t('missed')}</b><small>{missed ? t('missedCount', { n: missed }) : t('missedEmptyText')}</small></span>
+        <ChevronRight size={22} aria-hidden />
+      </Link>
+    );
     return (
       <>
         <h1>{t('quiz')}: {t(`learning.${user.learn}`)}</h1>
+        {missed > 0 && missedLink}
         <section className="panel">
           <h2>{t('chooseLevel')}</h2>
           <LevelPicker scores />
@@ -74,6 +88,7 @@ export function QuizPage() {
           </div>
           <button type="button" className="btn wide" disabled={busy} onClick={start}>{t('startQuiz')}</button>
         </section>
+        {missed === 0 && missedLink}
       </>
     );
   }
@@ -152,6 +167,7 @@ function Result({ game, onAgain, onBack }) {
             <h2>{t('mistakes')}</h2>
             {unsaved.length > 0 && <button type="button" className="link" disabled={busy} onClick={saveAll}>{t('saveMistakes')}</button>}
           </div>
+          <p className="muted">{t('missedSaved')} <Link to="/quiz/mistakes">{t('open')}</Link></p>
           <ul className="entries">{game.wrong.map((e) => <Entry key={e.word} entry={e} />)}</ul>
         </section>
       )}

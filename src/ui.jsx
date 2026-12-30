@@ -97,19 +97,20 @@ export function Save({ entry }) {
   );
 }
 
-export function Entry({ entry, children }) {
+export function Entry({ entry, children, action, heart = true, className = '' }) {
   const { t } = useApp();
   return (
-    <li className="entry" data-lang={entry.lang}>
+    <li className={`entry ${className}`} data-lang={entry.lang}>
       <div className="entry-head">
         <h3 lang={entry.lang}>{entry.accent || entry.word}</h3>
         {entry.pos && t(`pos.${entry.pos}`) && <span className="pos">{t(`pos.${entry.pos}`)}</span>}
         {children}
         <span className="grow" />
         <Speak text={entry.word} lang={entry.lang} />
-        <Save entry={entry} />
+        {heart && <Save entry={entry} />}
       </div>
       <Translations tr={entry.tr} />
+      {action}
     </li>
   );
 }

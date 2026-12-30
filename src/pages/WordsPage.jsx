@@ -1,70 +1,9 @@
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANG_NAMES, LANGS } from '../i18n.js';
 import { norm } from '../dict.js';
-import { Entry, LangSelect } from '../ui.jsx';
-
-export function AddWord({ word: initial = '', lang: initialLang }) {
-  const { t, ui, user, addWord, notify, errorText } = useApp();
-  const [open, setOpen] = useState(false);
-  const [lang, setLang] = useState(initialLang || user.learn);
-  const [to, setTo] = useState(ui);
-  const [word, setWord] = useState(initial);
-  const [tr, setTr] = useState('');
-  const [error, setError] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const targets = LANGS.filter((l) => l !== lang);
-  const target = targets.includes(to) ? to : targets[0];
-
-  if (!open) {
-    return (
-      <button type="button" className="btn quiet wide" onClick={() => setOpen(true)}>
-        <Plus size={18} aria-hidden /> {t('addWord')}
-      </button>
-    );
-  }
-
-  const submit = async (e) => {
-    e.preventDefault();
-    if (!word.trim() || !tr.trim()) return setError({ code: 'BAD_INPUT' });
-    setBusy(true);
-    setError(null);
-    try {
-      await addWord({ lang, word: word.trim(), tr: { [target]: tr.trim() } }, { own: true });
-      notify(t('saved'));
-      setWord('');
-      setTr('');
-      setOpen(false);
-    } catch (err) {
-      setError(err);
-    }
-    setBusy(false);
-  };
-
-  return (
-    <form className="panel" onSubmit={submit}>
-      <h2>{t('addWord')}</h2>
-      <div className="two">
-        <LangSelect label={t('wordLang')} value={lang} onChange={setLang} />
-        <LangSelect label={t('trLang')} value={target} options={targets} onChange={setTo} />
-      </div>
-      <label className="field">
-        <span>{t('word')}</span>
-        <input value={word} maxLength={80} required autoCapitalize="none" onChange={(e) => setWord(e.target.value)} />
-      </label>
-      <label className="field">
-        <span>{t('translation')}</span>
-        <input value={tr} maxLength={300} required autoCapitalize="none" onChange={(e) => setTr(e.target.value)} />
-      </label>
-      {error && <p className="error" role="alert">{errorText(error)}</p>}
-      <div className="two">
-        <button type="button" className="btn quiet" onClick={() => setOpen(false)}>{t('cancel')}</button>
-        <button className="btn" disabled={busy}>{t('add')}</button>
-      </div>
-    </form>
-  );
-}
+import { AddWord } from '../add-word.jsx';
+import { Entry } from '../ui.jsx';
 
 export function WordsPage() {
   const { t, words } = useApp();

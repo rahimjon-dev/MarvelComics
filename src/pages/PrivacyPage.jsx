@@ -6,7 +6,7 @@ import { UiLanguage } from '../ui.jsx';
 const TEXT = {
   uz: [
     ['Qisqasi', 'Uchtil bepul lug‘at. Reklama yo‘q, kuzatuv yo‘q, ma’lumotlaringiz sotilmaydi. Ism, telefon raqam va email so‘ralmaydi.'],
-    ['Nimalar saqlanadi', 'Foydalanuvchi nomi; parolning shifrlangan izi (parolning o‘zi emas); tanlangan tillar; saqlagan va o‘zingiz qo‘shgan so‘zlaringiz, ularni yodlash holati; quizdagi eng yaxshi natijalar. Bular hisobingiz har bir qurilmada ishlashi uchun kerak.'],
+    ['Nimalar saqlanadi', 'Foydalanuvchi nomi; parolning shifrlangan izi (parolning o‘zi emas); tanlangan tillar; saqlagan va o‘zingiz qo‘shgan so‘zlaringiz, ularni yodlash holati; quizdagi eng yaxshi natijalar va topa olmagan so‘zlaringiz. Bular hisobingiz har bir qurilmada ishlashi uchun kerak.'],
     ['IP manzil', 'Parolni tanlab topishga urinish va soxta hisoblardan himoya uchun kirish urinishlari IP manzil bilan yozib boriladi. Bir kundan eski yozuvlar keyingi kirish urinishida o‘chiriladi. Hosting xizmatlari ham odatdagi texnik jurnallarni yuritadi.'],
     ['Telefoningizda', 'Kirish holatini saqlaydigan bitta cookie (180 kun), til va daraja tanlovi hamda internetsiz ishlash uchun so‘zlar nusxasi turadi. Hisobdan chiqsangiz, hisob ma’lumoti telefondan o‘chadi.'],
     ['Boshqa xizmatlar', 'Sayt Vercel’da, baza Neon’da joylashgan. So‘z lug‘atda topilmay, onlayn tarjima ishlatilsa, o‘sha matn MyMemory xizmatiga yuboriladi: u yerga shaxsiy ma’lumot yozmang. So‘zni qurilmangizdagi ovoz xizmati o‘qiydi.'],
@@ -16,7 +16,7 @@ const TEXT = {
   ],
   ru: [
     ['Коротко', 'Uchtil — бесплатный словарь. Без рекламы и слежки, ваши данные не продаются. Имя, телефон и email не спрашиваются.'],
-    ['Что хранится', 'Имя пользователя; зашифрованный отпечаток пароля (не сам пароль); выбранные языки; сохранённые и добавленные вами слова и ход их изучения; лучшие результаты квиза. Это нужно, чтобы аккаунт работал на любом устройстве.'],
+    ['Что хранится', 'Имя пользователя; зашифрованный отпечаток пароля (не сам пароль); выбранные языки; сохранённые и добавленные вами слова и ход их изучения; лучшие результаты квиза и слова, на которых вы ошиблись. Это нужно, чтобы аккаунт работал на любом устройстве.'],
     ['IP-адрес', 'Для защиты от подбора пароля и поддельных аккаунтов попытки входа записываются вместе с IP-адресом. Записи старше суток удаляются при следующей попытке входа. Хостинг также ведёт обычные технические журналы.'],
     ['На вашем телефоне', 'Один cookie для входа (180 дней), выбор языка и уровня и копия слов для работы без интернета. При выходе данные аккаунта удаляются с телефона.'],
     ['Другие сервисы', 'Сайт размещён на Vercel, база данных — на Neon. Если слова нет в словаре и используется онлайн-перевод, этот текст отправляется в сервис MyMemory: не вводите туда личные данные. Слова озвучивает голосовой сервис вашего устройства.'],
@@ -26,7 +26,7 @@ const TEXT = {
   ],
   en: [
     ['In short', 'Uchtil is a free dictionary. No ads, no tracking, and your data is not sold. It does not ask for your name, phone number or email.'],
-    ['What is stored', 'Your username; a one-way hash of your password (never the password itself); your chosen languages; the words you save or add and how well you know them; your best quiz scores. This lets your account work on any device.'],
+    ['What is stored', 'Your username; a one-way hash of your password (never the password itself); your chosen languages; the words you save or add and how well you know them; your best quiz scores and the words you missed. This lets your account work on any device.'],
     ['IP address', 'To stop password guessing and fake accounts, sign-in attempts are recorded with the IP address. Records older than a day are deleted at the next sign-in attempt. The hosting services also keep ordinary technical logs.'],
     ['On your phone', 'One sign-in cookie (180 days), your language and level choice, and a copy of your words for offline use. Logging out removes the account data from the phone.'],
     ['Other services', 'The site is hosted on Vercel and the database on Neon. If a word is not in the dictionary and online translation is used, that text is sent to the MyMemory service, so do not type personal data there. Words are read aloud by your device’s own speech service.'],
@@ -50,7 +50,7 @@ export function PrivacyPage() {
             <p>{text}</p>
           </div>
         ))}
-        <p className="hint">29.12.2026</p>
+        <p className="hint">30.12.2026</p>
       </section>
       <Link to="/delete-account" className="link">{t('deleteAccount')}</Link>
     </main>

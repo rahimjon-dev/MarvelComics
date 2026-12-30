@@ -1,13 +1,12 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Copy, Gamepad2, Globe, GraduationCap, Heart, Layers, Search, Share2, X } from 'lucide-react';
+import { Copy, Gamepad2, GraduationCap, Heart, Layers, Search, Share2, X } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANG_NAMES, LANGS } from '../i18n.js';
 import { InstallCard } from '../install.jsx';
-import { search, searchLanguages, wordOfDay } from '../dict.js';
-import { translateOnline } from '../translate.js';
-import { AddWord } from './WordsPage.jsx';
-import { Entry, LangSelect, Save, Speak, Translations } from '../ui.jsx';
+import { search, wordOfDay } from '../dict.js';
+import { Online } from '../add-word.jsx';
+import { Entry, Save, Speak, Translations } from '../ui.jsx';
 
 const STEP = 15;
 const inAddress = () => new URLSearchParams(window.location.search).get('q') || '';
@@ -30,7 +29,7 @@ export function SearchPage() {
   useEffect(() => {
     let live = true;
     const write = () => {
-      if (inAddress() !== q) window.history.replaceState(window.history.state, '', q ? `/?${new URLSearchParams({ q })}` : '/');
+      if (window.location.pathname === '/' && inAddress() !== q) window.history.replaceState(window.history.state, '', q ? `/?${new URLSearchParams({ q })}` : '/');
     };
     if (!q.trim()) {
       setFound(null);
@@ -109,12 +108,10 @@ const Results = memo(function Results({ found }) {
   const [shown, setShown] = useState(STEP);
   return (
     <section>
-      {found.results.length > 0 ? (
+      {found.results.length > 0 && (
         <ul className="entries">
           {found.results.slice(0, shown).map((e, i) => <Entry key={`${e.lang}${e.word}${i}`} entry={e} />)}
         </ul>
-      ) : (
-        <h2>{t('nothing', { q: found.q })}</h2>
       )}
       {found.results.length > shown && (
         <button type="button" className="btn quiet wide" onClick={() => setShown(shown + STEP)}>{t('showMore')}</button>
@@ -125,7 +122,7 @@ const Results = memo(function Results({ found }) {
           <ul className="entries">{found.similar.map((e) => <Entry key={e.lang + e.word} entry={e} />)}</ul>
         </>
       )}
-      {!found.exact && <Online q={found.q} />}
+      {!found.exact && <div className="panel"><Online q={found.q} /></div>}
     </section>
   );
 });
@@ -171,42 +168,5 @@ function WordOfDay() {
         <Save entry={entry} />
       </div>
     </section>
-  );
-}
-
-function Online({ q }) {
-  const { t, user, errorText } = useApp();
-  const [from, setFrom] = useState(searchLanguages(q, user.learn)[0]);
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState(null);
-  const [busy, setBusy] = useState(false);
-
-  const run = async () => {
-    setBusy(true);
-    setError(null);
-    setResult(null);
-    try {
-      const tr = await translateOnline(q, from);
-      setResult({ lang: from, word: q.slice(0, 80), tr });
-    } catch (err) {
-      setError(err);
-    }
-    setBusy(false);
-  };
-
-  return (
-    <div className="panel">
-      {!/[а-яё]/i.test(q) && (
-        <LangSelect label={t('onlineFrom')} value={from} options={LANGS.filter((l) => l !== 'ru')} onChange={(l) => { setFrom(l); setResult(null); }} />
-      )}
-      <button type="button" className="btn wide" disabled={busy} onClick={run}>
-        <Globe size={18} aria-hidden /> {busy ? t('loading') : t('online')}
-      </button>
-      <p className="hint">{t('onlineNote')}</p>
-      {error && <p className="error" role="alert">{errorText(error)}</p>}
-      {result && Object.keys(result.tr).length > 0 && <ul className="entries"><Entry entry={result} /></ul>}
-      {result && Object.keys(result.tr).length === 0 && <p>{t('onlineEmpty')}</p>}
-      <AddWord word={q.slice(0, 80)} lang={from} />
-    </div>
   );
 }

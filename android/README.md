@@ -10,3 +10,4 @@ UCHTIL_KEYSTORE=/yo‘l/uchtil-upload.jks UCHTIL_KEY_PASSWORD=... gradle :app:bu
 
 - Kalit repozitoriyga qo‘shilmaydi. Har yangi yuklashdan oldin `versionCode` oshiriladi.
 - `public/.well-known/assetlinks.json` da yuklash kaliti va Google Play imzolash kalitining SHA-256 izlari turadi. Ular bo‘lmasa, ilova tepasida brauzer qatori ko‘rinadi.
+- `-Psinov` bilan yig‘ilgan APK ochilishda xato bo‘lsa, matnini ko‘rsatadi (faqat sinov uchun, Google Play’ga yuklanmaydi).

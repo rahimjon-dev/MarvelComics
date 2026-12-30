@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANGS } from '../i18n.js';
-import { InstallCard, ShareApp } from '../install.jsx';
+import { InstallCard } from '../install.jsx';
 import { UiLanguage } from '../ui.jsx';
 
 export function ProfilePage() {
@@ -22,7 +22,6 @@ export function ProfilePage() {
         </dl>
       )}
       <InstallCard />
-      <ShareApp />
       <section className="panel">
         <h2>{t('learnQuestion')}</h2>
         <div className="choices">
