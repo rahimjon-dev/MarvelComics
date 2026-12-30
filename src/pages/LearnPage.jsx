@@ -8,36 +8,33 @@ const REVIEW_COUNT = 20;
 
 export function LearnPage() {
   const { t, user, level, words, saved, addWord, reviewWord, fail } = useApp();
-  const [deck, setDeck] = useState(null); // { kind: 'review' | 'new', cards, i, open, yes }
-  const [busy, setBusy] = useState(false);
+  const [deck, setDeck] = useState(null); // { id, kind: 'review' | 'new', cards, i, open, yes }
   const due = (words || []).filter((w) => w.due && w.lang === user.learn);
 
-  const startReview = () => setDeck({ kind: 'review', cards: shuffle(due).slice(0, REVIEW_COUNT), i: 0, open: false, yes: 0 });
+  const startReview = () => setDeck({ id: Date.now(), kind: 'review', cards: shuffle(due).slice(0, REVIEW_COUNT), i: 0, open: false, yes: 0 });
   const startNew = async () => {
     try {
       const list = await levelWords(user.learn, level);
       const cards = list.filter((e) => !saved.has(wordKey(e.lang, e.word))).slice(0, NEW_COUNT);
-      setDeck({ kind: 'new', cards, i: 0, open: false, yes: 0 });
+      setDeck({ id: Date.now(), kind: 'new', cards, i: 0, open: false, yes: 0 });
     } catch {
       fail({ code: 'NETWORK' });
     }
   };
 
+  // The next card comes at once; a card the server did not take returns at the end.
   const answer = async (yes) => {
     const card = deck.cards[deck.i];
-    setBusy(true);
+    const id = deck.id;
+    setDeck((d) => ({ ...d, i: d.i + 1, open: false, yes: d.yes + (yes ? 1 : 0) }));
     try {
-      if (deck.kind === 'review') await reviewWord(card.id, yes);
+      if (deck.kind === 'review') await reviewWord(card, yes);
       else await addWord(card, { known: !yes }); // for new words, "yes" is "I'll learn it"
     } catch (err) {
-      if (err.code !== 'WORD_EXISTS' && err.code !== 'NOT_FOUND') {
-        fail(err);
-        setBusy(false);
-        return;
-      }
+      if (err.code === 'WORD_EXISTS' || err.code === 'NOT_FOUND') return;
+      fail(err);
+      setDeck((d) => (d?.id === id ? { ...d, cards: [...d.cards, card], yes: d.yes - (yes ? 1 : 0) } : d));
     }
-    setBusy(false);
-    setDeck((d) => d && { ...d, i: d.i + 1, open: false, yes: d.yes + (yes ? 1 : 0) });
   };
 
   if (!deck) {
@@ -87,8 +84,8 @@ export function LearnPage() {
       </div>
       {deck.open ? (
         <div className="two">
-          <button type="button" className="btn quiet" disabled={busy} onClick={() => answer(false)}>{isNew ? t('know') : t('dontKnow')}</button>
-          <button type="button" className="btn" disabled={busy} onClick={() => answer(true)}>{isNew ? t('learnIt') : t('know')}</button>
+          <button type="button" className="btn quiet" onClick={() => answer(false)}>{isNew ? t('know') : t('dontKnow')}</button>
+          <button type="button" className="btn" onClick={() => answer(true)}>{isNew ? t('learnIt') : t('know')}</button>
         </div>
       ) : (
         <button type="button" className="btn wide" onClick={() => setDeck({ ...deck, open: true })}>{t('flip')}</button>

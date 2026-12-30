@@ -41,6 +41,13 @@ function near(a, b) {
   );
 }
 
+// Every word of a list in its searchable form, worked out once per list.
+const normed = new WeakMap();
+function normedWords(list) {
+  if (!normed.has(list)) normed.set(list, list.map((row) => norm(row[0])));
+  return normed.get(list);
+}
+
 /** Exact match first, then words that start with the query, most frequent first. */
 export async function search(query, learn, limit = 60) {
   const q = norm(query);
@@ -50,15 +57,21 @@ export async function search(query, learn, limit = 60) {
   const exact = [], prefix = [], similar = [];
   lists.forEach((list, i) => {
     let n = 0;
-    for (const row of list) {
-      const w = norm(row[0]);
-      if (w === q) exact.push(toEntry(langs[i], row));
+    normedWords(list).forEach((w, k) => {
+      if (w === q) exact.push(toEntry(langs[i], list[k]));
       else if (n < limit && w.startsWith(q)) {
         n++;
-        prefix.push({ n, e: toEntry(langs[i], row) });
-      } else if (q.length > 3 && similar.length < 6 && near(w, q)) similar.push(toEntry(langs[i], row));
-    }
+        prefix.push({ n, e: toEntry(langs[i], list[k]) });
+      }
+    });
   });
+  // Shown only when nothing else is found.
+  if (q.length > 3 && !exact.length && !prefix.length) {
+    lists.forEach((list, i) => {
+      const words = normedWords(list);
+      for (let k = 0; k < list.length && similar.length < 6; k++) if (near(words[k], q)) similar.push(toEntry(langs[i], list[k]));
+    });
+  }
   prefix.sort((a, b) => a.n - b.n); // interleave the two languages
   return { results: [...exact, ...prefix.map((p) => p.e)].slice(0, limit), similar, exact: exact.length > 0 };
 }

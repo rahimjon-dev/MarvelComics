@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { memo, useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Copy, Gamepad2, Globe, GraduationCap, Heart, Layers, Search, Share2, X } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { LANG_NAMES, LANGS } from '../i18n.js';
@@ -10,24 +10,35 @@ import { AddWord } from './WordsPage.jsx';
 import { Entry, LangSelect, Save, Speak, Translations } from '../ui.jsx';
 
 const STEP = 15;
+const inAddress = () => new URLSearchParams(window.location.search).get('q') || '';
 
 export function SearchPage() {
   const { t, user, words, fail, setLanguages } = useApp();
-  const [params, setParams] = useSearchParams();
-  const q = params.get('q') || '';
+  // The box keeps its own text and only copies it to the address. Reading it back
+  // from the router, which is late on slow phones, would lose letters.
+  const { key } = useLocation();
+  const [q, setQ] = useState(inAddress);
+  const visit = useRef(key);
   const [found, setFound] = useState(null);
-  const [shown, setShown] = useState(STEP);
 
-  const setQ = (value) => setParams(value ? { q: value } : {}, { replace: true });
+  useEffect(() => {
+    if (visit.current === key) return;
+    visit.current = key; // a link or the back button
+    setQ(inAddress());
+  }, [key]);
 
   useEffect(() => {
     let live = true;
-    setShown(STEP);
+    const write = () => {
+      if (inAddress() !== q) window.history.replaceState(window.history.state, '', q ? `/?${new URLSearchParams({ q })}` : '/');
+    };
     if (!q.trim()) {
       setFound(null);
+      write();
       return undefined;
     }
     const timer = setTimeout(() => {
+      write();
       search(q, user.learn)
         .then((r) => live && setFound({ ...r, q: q.trim() }))
         .catch(() => live && fail({ code: 'NETWORK' }));
@@ -87,30 +98,37 @@ export function SearchPage() {
         </>
       )}
 
-      {q.trim() && found && (
-        <section>
-          {found.results.length > 0 ? (
-            <ul className="entries">
-              {found.results.slice(0, shown).map((e, i) => <Entry key={`${e.lang}${e.word}${i}`} entry={e} />)}
-            </ul>
-          ) : (
-            <h2>{t('nothing', { q: found.q })}</h2>
-          )}
-          {found.results.length > shown && (
-            <button type="button" className="btn quiet wide" onClick={() => setShown(shown + STEP)}>{t('showMore')}</button>
-          )}
-          {found.results.length === 0 && found.similar.length > 0 && (
-            <>
-              <p className="muted">{t('similar')}</p>
-              <ul className="entries">{found.similar.map((e) => <Entry key={e.lang + e.word} entry={e} />)}</ul>
-            </>
-          )}
-          {!found.exact && <Online key={found.q} q={found.q} />}
-        </section>
-      )}
+      {q.trim() && found && <Results key={found.q} found={found} />}
     </>
   );
 }
+
+// Kept apart from the search box, so typing does not redraw the list.
+const Results = memo(function Results({ found }) {
+  const { t } = useApp();
+  const [shown, setShown] = useState(STEP);
+  return (
+    <section>
+      {found.results.length > 0 ? (
+        <ul className="entries">
+          {found.results.slice(0, shown).map((e, i) => <Entry key={`${e.lang}${e.word}${i}`} entry={e} />)}
+        </ul>
+      ) : (
+        <h2>{t('nothing', { q: found.q })}</h2>
+      )}
+      {found.results.length > shown && (
+        <button type="button" className="btn quiet wide" onClick={() => setShown(shown + STEP)}>{t('showMore')}</button>
+      )}
+      {found.results.length === 0 && found.similar.length > 0 && (
+        <>
+          <p className="muted">{t('similar')}</p>
+          <ul className="entries">{found.similar.map((e) => <Entry key={e.lang + e.word} entry={e} />)}</ul>
+        </>
+      )}
+      {!found.exact && <Online q={found.q} />}
+    </section>
+  );
+});
 
 function Tile({ to, icon: Icon, title, text }) {
   return (

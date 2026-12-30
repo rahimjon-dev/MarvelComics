@@ -1,17 +1,22 @@
 // Lets the installed app open and work without a connection.
-// The page comes from the network first, so a new version shows up at once;
-// word files come from the cache first and are refreshed in the background.
+// Everything saved is shown at once and refreshed in the background, so the app
+// never waits for a slow connection. A new version appears at the next start.
 const SHELL = 'shell-1';
 const WORDS = 'words-1';
+const WEEK = 7 * 86_400_000;
 const LEVELS = ['en', 'ru', 'uz'].flatMap((l) => ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].map((v) => `/dict/levels/${l}-${v}.json`));
 
-/** Stores the page with the scripts, styles and fonts it uses, and drops those of older versions. */
+const filesOf = (html) => [...html.matchAll(/(?:src|href)="(\/(?:assets|icons)\/[^"]+|\/icon\.svg|\/manifest\.webmanifest)"/g)].map((m) => m[1]);
+
+/** Stores the page with the scripts, styles and fonts it uses. The files of the version
+    before it stay too, because a page that is still opening may ask for them. */
 async function saveShell(response) {
   const cache = await caches.open(SHELL);
   const html = await response.clone().text();
   const old = await cache.match('/');
-  if (old && (await old.text()) === html) return;
-  const files = [...html.matchAll(/(?:src|href)="(\/(?:assets|icons)\/[^"]+|\/icon\.svg|\/manifest\.webmanifest)"/g)].map((m) => m[1]);
+  const oldHtml = old ? await old.text() : '';
+  if (oldHtml === html) return;
+  const files = filesOf(html);
   files.push('/icons/icon-192.png'); // shown on the install card
   for (const css of files.filter((f) => f.endsWith('.css'))) {
     const text = await (await fetch(css)).text();
@@ -21,7 +26,7 @@ async function saveShell(response) {
   await cache.put('/', response); // last: the page is saved only when everything it needs is
   for (const request of await cache.keys()) {
     const { pathname } = new URL(request.url);
-    if (pathname.startsWith('/assets/') && !files.includes(pathname)) await cache.delete(request);
+    if (pathname.startsWith('/assets/') && !files.includes(pathname) && !filesOf(oldHtml).includes(pathname)) await cache.delete(request);
   }
 }
 
@@ -51,23 +56,20 @@ self.addEventListener('message', (event) => {
 });
 
 async function page(event) {
-  const saved = () => caches.match('/');
+  const saved = await caches.match('/');
   const network = fetch(event.request).then((res) => {
     if (res.ok) event.waitUntil(saveShell(res.clone()).catch(() => {}));
     return res;
   });
-  // On a very slow connection the saved page is shown after four seconds.
-  const slow = new Promise((resolve) => setTimeout(resolve, 4000)).then(saved);
-  try {
-    return (await Promise.race([network, slow])) || (await network);
-  } catch {
-    return (await saved()) || Response.error();
-  }
+  if (!saved) return network;
+  event.waitUntil(network.catch(() => {}));
+  return saved;
 }
 
 async function words(event) {
   const cache = await caches.open(WORDS);
   const saved = await cache.match(event.request);
+  if (saved && Date.now() - Date.parse(saved.headers.get('date')) < WEEK) return saved;
   const network = fetch(event.request).then(async (res) => {
     if (res.ok) await cache.put(event.request, res.clone());
     return res;
