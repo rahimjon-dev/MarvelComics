@@ -1,6 +1,6 @@
 import express from 'express';
 import { z } from 'zod';
-import { createTranslator } from './ai.js';
+import { createTranslator, SAMPLES } from './ai.js';
 import { checkNothing, checkPassword, endSession, hashPassword, renewSession, sessionUser, startSession } from './auth.js';
 
 const lang = z.enum(['en', 'ru', 'uz']);
@@ -23,6 +23,7 @@ const quizInput = z.object({ lang, level: z.enum(['a1', 'a2', 'b1', 'b2', 'c1', 
 const translateInput = z.object({ text: z.string().trim().min(1).max(1000), from: lang, to: lang }).refine((t) => t.from !== t.to);
 const id = z.string().regex(/^\d{1,18}$/);
 
+const MAX_CHECKS = 10; // AI health checks a day, for everyone together
 const MAX_AI = 100; // AI translations a day for one user: the free quota is shared by all
 const MAX_WORDS = 5000;
 const MAX_MISTAKES = 500; // the oldest go first
@@ -76,6 +77,25 @@ export function createApp({ db, translator = createTranslator() }) {
   app.get('/api/health', async (_req, res) => {
     await db.query('SELECT 1');
     res.json({ ok: true, ai: Boolean(translator) });
+  });
+
+  // Shows whether the AI keys work, on fixed texts only.
+  app.get('/api/health/ai', async (_req, res) => {
+    if (!translator) throw new HttpError(503, 'AI_OFF');
+    await limit('ai-check', MAX_CHECKS, 24 * 60);
+    await count('ai-check');
+    const samples = await Promise.all(SAMPLES.map(async ([text, from, to]) => {
+      const started = Date.now();
+      const result = await translator(text, from, to).then(
+        (answer) => ({ answer }),
+        (err) => {
+          console.error('[ai]', err.message);
+          return { error: err.codes || err.name };
+        },
+      );
+      return { text, to, ...result, ms: Date.now() - started };
+    }));
+    res.json({ ok: samples.every((s) => s.answer), samples });
   });
 
   app.post('/api/register', async (req, res) => {

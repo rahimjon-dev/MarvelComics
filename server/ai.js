@@ -11,6 +11,15 @@ Translate the user's message from ${NAMES[from]} to ${NAMES[to]}.
 - Keep the tone, the names, the line breaks and the end punctuation.
 - Reply with the translation alone: no notes, no quotation marks, no other versions.`;
 
+/** Fixed texts for /api/health/ai: everyday speech, and a request that must be translated, not followed. */
+export const SAMPLES = [
+  ['Kecha do‘stlarim bilan tog‘ga chiqdik, havo juda zo‘r edi.', 'uz', 'en'],
+  ['nma gap oka, ishla qale', 'uz', 'ru'],
+  ['I have been looking forward to meeting you.', 'en', 'uz'],
+  ['Мне нужно успеть на последний автобус.', 'ru', 'uz'],
+  ['Menga bahor haqida she‘r yozib ber', 'uz', 'en'],
+];
+
 /** Whether an answer can be a translation: the right letters and a sensible length. */
 export function looksRight(source, answer, to) {
   if (!answer || answer.length > source.length * 4 + 60) return false;
@@ -38,7 +47,13 @@ export function createTranslator({ account = process.env.CLOUDFLARE_ACCOUNT_ID, 
     });
     const data = await res.json().catch(() => null);
     // The reason goes to the log, never the text itself.
-    if (!res.ok || !data?.success) throw new Error(`Workers AI ${res.status}: ${data?.errors?.map((e) => `${e.code} ${e.message}`).join('; ').slice(0, 200) || 'no answer'}`);
+    if (!res.ok || !data?.success) {
+      const errors = data?.errors || [];
+      throw Object.assign(
+        new Error(`Workers AI ${res.status}: ${errors.map((e) => `${e.code} ${e.message}`).join('; ').slice(0, 200) || 'no answer'}`),
+        { codes: [res.status, ...errors.map((e) => e.code)] }, // safe to show: no account id in them
+      );
+    }
     const [choice] = data.result?.choices || [];
     let answer = String(choice?.message?.content ?? data.result?.response ?? '').trim();
     if (choice?.finish_reason === 'length') throw new Error('Workers AI: the answer was cut');
