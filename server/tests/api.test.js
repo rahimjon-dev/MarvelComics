@@ -199,12 +199,13 @@ test('AI translation: signed-in users only, checked input, a daily limit, no det
   const body = { text: ' Bahor keldi ', from: 'uz', to: 'en' };
   assert.equal((await c('POST', '/translate', body)).status, 401);
   await c('POST', '/register', { ...ali, username: 'tarjimon' });
-  ai = async (...args) => args.join('|');
-  assert.equal((await c('POST', '/translate', body)).text, 'Bahor keldi|uz|en');
+  ai = async (text, from, to, { auto }) => ({ text: `${text}|${auto}`, from, to });
+  assert.deepEqual(await c('POST', '/translate', body), { status: 200, set: null, text: 'Bahor keldi|false', from: 'uz', to: 'en' });
+  assert.equal((await c('POST', '/translate', { ...body, auto: true })).text, 'Bahor keldi|true');
   for (const bad of [{ to: 'uz' }, { text: ' ' }, { text: 'a'.repeat(1001) }, { from: 'de' }]) assert.equal((await c('POST', '/translate', { ...body, ...bad })).status, 400);
   ai = async () => { throw new Error('secret reason'); };
   assert.deepEqual(await c('POST', '/translate', body), { status: 502, set: null, code: 'AI_FAILED' });
-  await db.query("INSERT INTO attempts (key) SELECT 'ai:' || id FROM users, generate_series(1, 100) WHERE username = 'tarjimon'");
+  await db.query("INSERT INTO attempts (key) SELECT 'ai:' || id FROM users, generate_series(1, 200) WHERE username = 'tarjimon'");
   assert.equal((await c('POST', '/translate', body)).status, 429);
 });
 
@@ -218,7 +219,7 @@ test('the AI request and what is accepted from it', async () => {
       return Response.json({ success: true, result: { choices: [{ message: { content }, finish_reason: 'stop', ...extra }] } });
     },
   });
-  assert.equal(await answer('“Men o\'qiyapman”')('I am reading', 'en', 'uz'), 'Men o‘qiyapman');
+  assert.equal((await answer('“Men o\'qiyapman”')('I am reading', 'en', 'uz')).text, 'Men o‘qiyapman');
   assert.match(sent.url, /accounts\/acc\/ai\/run\/@cf\//);
   assert.equal(sent.headers.Authorization, 'Bearer key');
   assert.deepEqual(sent.messages[1], { role: 'user', content: 'I am reading' });
@@ -226,21 +227,38 @@ test('the AI request and what is accepted from it', async () => {
   await assert.rejects(answer('I am reading')('Men o‘qiyapman', 'uz', 'ru'));
   await assert.rejects(answer('')('Men o‘qiyapman', 'uz', 'ru'));
   await assert.rejects(answer('Я', { finish_reason: 'length' })('Men', 'uz', 'ru'));
+  // The language it found, when it was asked to look for it.
+  assert.deepEqual(await answer('en>uz: Men o\'qiyapman')('I am reading', 'uz', 'en', { auto: true }), { text: 'Men o‘qiyapman', from: 'en', to: 'uz' });
+  assert.deepEqual(await answer('Men o‘qiyapman')('I am reading', 'en', 'uz', { auto: true }), { text: 'Men o‘qiyapman', from: 'en', to: 'uz' });
+  // The second model answers when the first fails.
+  const asked = [];
+  const second = createTranslator({
+    account: 'a',
+    token: 'b',
+    fetchImpl: async (url) => {
+      asked.push(url);
+      if (asked.length === 1) throw new DOMException('late', 'TimeoutError');
+      return Response.json({ success: true, result: { response: 'Hello' } });
+    },
+  });
+  assert.equal((await second('Salom', 'uz', 'en')).text, 'Hello');
+  assert.notEqual(asked[0], asked[1]);
   const refused = createTranslator({ account: 'a', token: 'b', fetchImpl: async () => Response.json({ success: false, errors: [{ code: 10000, message: 'Authentication error' }] }, { status: 401 }) });
   await assert.rejects(refused('Men', 'uz', 'ru'), /401: 10000 Authentication error/);
 });
 
 test('the AI health check uses fixed texts, hides details and is limited', async () => {
   const c = client();
-  ai = async (text) => `${text}!`;
+  ai = async (text, from, to) => ({ text: `${text}!`, from, to });
   const good = await c('GET', '/health/ai');
   assert.equal(good.ok, true);
   assert.equal(good.samples.length, 5);
+  assert.equal((await c('GET', '/health/ai?set=99')).status, 400);
   ai = async () => { throw Object.assign(new Error('/accounts/abc is wrong'), { codes: [401, 10000] }); };
   const bad = await c('GET', '/health/ai');
   assert.equal(bad.ok, false);
   assert.deepEqual(bad.samples[0].error, [401, 10000]);
   assert.doesNotMatch(JSON.stringify(bad), /abc/);
-  await db.query("INSERT INTO attempts (key) SELECT 'ai-check' FROM generate_series(1, 10)");
+  await db.query("INSERT INTO attempts (key) SELECT 'ai-check' FROM generate_series(1, 40)");
   assert.equal((await c('GET', '/health/ai')).status, 429);
 });

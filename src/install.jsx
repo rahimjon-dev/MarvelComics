@@ -89,8 +89,31 @@ export function InstallCard({ closable = false }) {
   );
 }
 
+const HOUR = 3_600_000;
+
+/** An app that is never closed gets the new version too: it is loaded while nobody looks at it. */
+function keepUpToDate() {
+  let checked = Date.now();
+  let fresh = false;
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data === 'new-version') fresh = true;
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      if (Date.now() - checked < HOUR) return;
+      checked = Date.now();
+      navigator.serviceWorker.controller?.postMessage('check-version');
+      return;
+    }
+    // Not in the middle of a quiz or of typing.
+    const typed = [...document.querySelectorAll('input, textarea')].some((el) => el.value);
+    if (fresh && !typed && !/^\/(quiz|learn)/.test(location.pathname)) location.reload();
+  });
+}
+
 export function startServiceWorker() {
   if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return;
+  keepUpToDate();
   window.addEventListener('load', async () => {
     try {
       await navigator.serviceWorker.register('/sw.js');

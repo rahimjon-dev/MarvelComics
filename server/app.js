@@ -1,6 +1,6 @@
 import express from 'express';
 import { z } from 'zod';
-import { createTranslator, SAMPLES } from './ai.js';
+import { createTranslator, MODELS, SAMPLES } from './ai.js';
 import { checkNothing, checkPassword, endSession, hashPassword, renewSession, sessionUser, startSession } from './auth.js';
 
 const lang = z.enum(['en', 'ru', 'uz']);
@@ -20,11 +20,11 @@ const wordInput = z.object({
   known: z.boolean().default(false),
 });
 const quizInput = z.object({ lang, level: z.enum(['a1', 'a2', 'b1', 'b2', 'c1', 'c2']), score: z.number().int().min(0).max(10) });
-const translateInput = z.object({ text: z.string().trim().min(1).max(1000), from: lang, to: lang }).refine((t) => t.from !== t.to);
+const translateInput = z.object({ text: z.string().trim().min(1).max(1000), from: lang, to: lang, auto: z.boolean().default(false) }).refine((t) => t.from !== t.to);
 const id = z.string().regex(/^\d{1,18}$/);
 
-const MAX_CHECKS = 10; // AI health checks a day, for everyone together
-const MAX_AI = 100; // AI translations a day for one user: the free quota is shared by all
+const MAX_CHECKS = 40; // AI health checks a day, for everyone together
+const MAX_AI = 200; // AI translations a day for one user: the free quota is shared by all
 const MAX_WORDS = 5000;
 const MAX_MISTAKES = 500; // the oldest go first
 // Days until a card returns, by how many times in a row it was known.
@@ -79,21 +79,23 @@ export function createApp({ db, translator = createTranslator() }) {
     res.json({ ok: true, ai: Boolean(translator) });
   });
 
-  // Shows whether the AI keys work, on fixed texts only.
-  app.get('/api/health/ai', async (_req, res) => {
+  // Shows whether the AI works and how well, on fixed texts only.
+  const checkInput = z.object({ set: z.coerce.number().int().min(0).max(SAMPLES.length - 1).default(0), model: z.coerce.number().int().min(0).max(MODELS.length - 1).optional() });
+  app.get('/api/health/ai', async (req, res) => {
     if (!translator) throw new HttpError(503, 'AI_OFF');
+    const { set, model } = checkInput.parse(req.query);
     await limit('ai-check', MAX_CHECKS, 24 * 60);
     await count('ai-check');
-    const samples = await Promise.all(SAMPLES.map(async ([text, from, to]) => {
+    const samples = await Promise.all(SAMPLES[set].map(async ([text, from, to, auto]) => {
       const started = Date.now();
-      const result = await translator(text, from, to).then(
-        (answer) => ({ answer }),
+      const result = await translator(text, from, to, { auto, model: MODELS[model] }).then(
+        (done) => ({ from: done.from, to: done.to, answer: done.text }),
         (err) => {
           console.error('[ai]', err.message);
           return { error: err.codes || err.name };
         },
       );
-      return { text, to, ...result, ms: Date.now() - started };
+      return { text, ...result, ms: Date.now() - started };
     }));
     res.json({ ok: samples.every((s) => s.answer), samples });
   });
@@ -203,12 +205,12 @@ export function createApp({ db, translator = createTranslator() }) {
   // The app falls back to another service on any failure here.
   app.post('/api/translate', auth, async (req, res) => {
     if (!translator) throw new HttpError(503, 'AI_OFF');
-    const { text: source, from, to } = translateInput.parse(req.body);
+    const { text: source, from, to, auto } = translateInput.parse(req.body);
     const key = `ai:${req.user.id}`;
     await limit(key, MAX_AI, 24 * 60);
     await count(key);
     try {
-      res.json({ text: await translator(source, from, to) });
+      res.json(await translator(source, from, to, { auto }));
     } catch (err) {
       console.error('[ai]', err.message);
       throw new HttpError(502, 'AI_FAILED');

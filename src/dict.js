@@ -42,7 +42,7 @@ export function guessLanguages(q, learn) {
 
 const COMMON = {
   en: 'the a an is are was were i you he she it we they my your his her our their this that and or not to of in on at for with do does did have has can will what where when how who why be am me him them there please want like go good'.split(' '),
-  uz: 'men sen u biz siz ular bu shu va yoki emas bilan uchun ham bor yoq edi ekan kerak mumkin nima qayerda qachon qanday kim nega iltimos juda yaxshi mening sening uning bizning sizning meni seni uni menga senga unga bir ikki kocha uyga uyda bugun ertaga kecha hozir'.split(' '),
+  uz: 'men sen man san ismim oka aka opa uka u biz siz ular bu shu va yoki emas bilan uchun ham bor yoq edi ekan kerak mumkin nima qayerda qachon qanday kim nega iltimos juda yaxshi mening sening uning bizning sizning meni seni uni menga senga unga bir ikki kocha uyga uyda bugun ertaga kecha hozir'.split(' '),
 };
 const UZ_ENDING = /(lar|larni|ning|dan|ga|da|ni|man|san|miz|siz|moq|yapti|yapman|yapsan|adi|ydi|gan|dim|ding|dik|mi|moqchi|imiz|ingiz)$/;
 

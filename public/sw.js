@@ -24,6 +24,7 @@ async function saveShell(response) {
   }
   await cache.addAll([...new Set(files)]);
   await cache.put('/', response); // last: the page is saved only when everything it needs is
+  if (oldHtml) for (const client of await self.clients.matchAll()) client.postMessage('new-version');
   for (const request of await cache.keys()) {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith('/assets/') && !files.includes(pathname) && !filesOf(oldHtml).includes(pathname)) await cache.delete(request);
@@ -46,6 +47,7 @@ self.addEventListener('activate', (event) => {
 
 // Sent by the page once it is idle: the level lists make quizzes and cards work offline.
 self.addEventListener('message', (event) => {
+  if (event.data === 'check-version') event.waitUntil(fetch('/', { cache: 'no-cache' }).then((res) => res.ok && saveShell(res)).catch(() => {}));
   if (event.data !== 'save-levels') return;
   event.waitUntil(
     (async () => {

@@ -2,24 +2,28 @@ import { useEffect, useState } from 'react';
 import { ArrowLeftRight, Copy, X } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
 import { forLearning, search } from '../dict.js';
-import { languageOf } from '../known.js';
+import { detect } from '../known.js';
 import { answerLang } from '../quiz.js';
+import { LANGS } from '../i18n.js';
 import { MAX_TEXT, translateFrom } from '../translate.js';
 import { Entry, Save, Speak } from '../ui.jsx';
 
-/** Between the language being learned and the user's own one; the direction follows what is typed. */
+/** Any of the three languages to any other; the one typed is found out unless it is chosen. */
 export function TranslatePage() {
   const { t, ui, user, errorText, notify } = useApp();
   const mine = answerLang(user.learn, ui);
-  const pair = [user.learn, mine];
+  const other = (l) => (l === user.learn ? mine : user.learn);
   const [text, setText] = useState('');
-  const [from, setFrom] = useState(user.learn);
-  const [chosen, setChosen] = useState(false); // the direction was set by hand
+  const [chosen, setChosen] = useState('auto'); // the language typed
+  const [found, setFound] = useState(null); // the language it seems to be
+  const [target, setTarget] = useState(null); // null: follows the language typed
   const [words, setWords] = useState([]);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
-  const to = pair.find((l) => l !== from);
+  const from = chosen === 'auto' ? found : chosen;
+  const targetFor = (source) => (target && target !== source ? target : other(source));
+  const to = from ? targetFor(from) : target || mine;
   const q = text.trim();
 
   useEffect(() => {
@@ -29,10 +33,9 @@ export function TranslatePage() {
     if (!q) return undefined;
     let live = true;
     const timer = setTimeout(async () => {
-      const source = chosen ? from : await languageOf(q, [user.learn, mine]).catch(() => from);
+      const source = chosen === 'auto' ? await Promise.resolve(detect(q, user.learn)).catch(() => user.learn) : chosen;
       if (!live) return;
-      setFrom(source);
-      // One word is in the dictionary: no need to go online.
+      setFound(source);
       if (q.length > 40) return;
       const { results, exact } = await search(q, user.learn).catch(() => ({ results: [], exact: 0 }));
       const list = await Promise.all(results.slice(0, exact).filter((e) => e.lang === source).slice(0, 3).map((e) => forLearning(e, user.learn)));
@@ -42,7 +45,7 @@ export function TranslatePage() {
       live = false;
       clearTimeout(timer);
     };
-  }, [q, chosen, from, user.learn, mine]);
+  }, [q, chosen, target, user.learn, mine]);
 
   const run = async (e) => {
     e.preventDefault();
@@ -50,39 +53,51 @@ export function TranslatePage() {
     setBusy(true);
     setError(null);
     try {
-      const source = chosen ? from : await languageOf(q, pair).catch(() => from);
-      const target = pair.find((l) => l !== source);
-      const done = await translateFrom(q, source, target);
-      setFrom(source);
-      setResult({ q, from: source, to: target, ...done });
+      const source = chosen === 'auto' ? await Promise.resolve(detect(q, user.learn)).catch(() => user.learn) : chosen;
+      const done = await translateFrom(q, source, targetFor(source), undefined, true); // a language chosen earlier may not be the one typed now
+      setResult({ q, ...done });
+      setFound(done.from);
     } catch (err) {
       setError(err);
     }
     setBusy(false);
   };
+  const choose = (l) => {
+    setChosen(l);
+    if (l === target) setTarget(null);
+  };
+  const chooseTarget = (l) => {
+    setTarget(l);
+    if (l === chosen) setChosen('auto');
+  };
   const swap = () => {
-    setChosen(true);
-    setFrom(to);
-    if (result) setText(result.text);
+    const [a, b] = answer ? [answer.from, answer.to] : [from || other(to), to];
+    setChosen(b);
+    setTarget(a);
+    if (answer) setText(answer.text);
   };
   const clear = () => {
     setText('');
-    setChosen(false);
-    setFrom(user.learn);
+    setFound(null);
   };
   const copy = () => navigator.clipboard.writeText(result.text).then(() => notify(t('copied'))).catch(() => {});
   const answer = result?.q === q ? result : null;
   // Short enough to learn: the heart keeps it among the saved words.
   const short = answer && !q.includes('\n') && q.length <= 80 && answer.text.length <= 80;
-  const phrase = short && (answer.from === user.learn ? { lang: answer.from, word: q, tr: { [answer.to]: answer.text } } : { lang: answer.to, word: answer.text, tr: { [answer.from]: q } });
+  const phrase = short && [answer.from, answer.to].includes(user.learn) && (answer.from === user.learn ? { lang: answer.from, word: q, tr: { [answer.to]: answer.text } } : { lang: answer.to, word: answer.text, tr: { [answer.from]: q } });
 
   return (
     <>
       <h1>{t('translate')}</h1>
       <div className="direction">
-        <b>{t(`langs.${from}`)}</b>
+        <select aria-label={t('fromLang')} value={chosen} onChange={(e) => choose(e.target.value)}>
+          <option value="auto">{chosen === 'auto' && found ? t('autoFound', { l: t(`langs.${found}`) }) : t('auto')}</option>
+          {LANGS.map((l) => <option key={l} value={l}>{t(`langs.${l}`)}</option>)}
+        </select>
         <button type="button" className="icon-btn" aria-label={t('swap')} onClick={swap}><ArrowLeftRight size={24} aria-hidden /></button>
-        <b>{t(`langs.${to}`)}</b>
+        <select aria-label={t('toLang')} value={to} onChange={(e) => chooseTarget(e.target.value)}>
+          {LANGS.map((l) => <option key={l} value={l}>{t(`langs.${l}`)}</option>)}
+        </select>
       </div>
       <form className="panel" onSubmit={run}>
         <div className="with-btn">
@@ -90,7 +105,7 @@ export function TranslatePage() {
             rows={4}
             maxLength={MAX_TEXT}
             aria-label={t('translateLabel')}
-            placeholder={t('translateHint', { a: t(`langs.${user.learn}`), b: t(`langs.${mine}`) })}
+            placeholder={t('translateHint')}
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
