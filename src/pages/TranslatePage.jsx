@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeftRight, Copy, X } from 'lucide-react';
 import { useApp } from '../app-context.jsx';
-import { forLearning, guessLanguage, search } from '../dict.js';
+import { forLearning, search } from '../dict.js';
+import { languageOf } from '../known.js';
 import { answerLang } from '../quiz.js';
 import { MAX_TEXT, translateText } from '../translate.js';
 import { Entry, Save, Speak } from '../ui.jsx';
@@ -28,7 +29,7 @@ export function TranslatePage() {
     if (!q) return undefined;
     let live = true;
     const timer = setTimeout(async () => {
-      const source = chosen ? from : await guessLanguage(q, [user.learn, mine]).catch(() => from);
+      const source = chosen ? from : await languageOf(q, [user.learn, mine]).catch(() => from);
       if (!live) return;
       setFrom(source);
       // One word is in the dictionary: no need to go online.
@@ -49,7 +50,7 @@ export function TranslatePage() {
     setBusy(true);
     setError(null);
     try {
-      const source = chosen ? from : await guessLanguage(q, pair).catch(() => from);
+      const source = chosen ? from : await languageOf(q, pair).catch(() => from);
       const target = pair.find((l) => l !== source);
       const done = await translateText(q, source, target);
       setFrom(source);

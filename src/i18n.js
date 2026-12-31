@@ -44,7 +44,7 @@ const uz = {
   loading: 'Yuklanmoqda…', retry: 'Qayta urinish', pageError: 'Serverga ulanib bo‘lmadi.',
   errors: {
     BAD_INPUT: 'Maydonlarni to‘g‘ri to‘ldiring.', USERNAME_TAKEN: 'Bu nom band. Boshqasini tanlang.', WRONG_LOGIN: 'Nom yoki parol noto‘g‘ri.', TOO_MANY: 'Urinishlar ko‘payib ketdi. Birozdan keyin qayta urinib ko‘ring.',
-    WORD_EXISTS: 'Bu so‘z ro‘yxatingizda bor.', TOO_MANY_WORDS: 'Ro‘yxat to‘ldi (5000 ta so‘z).', TRANSLATE_FAILED: 'Onlayn tarjima hozir ishlamayapti. Keyinroq urinib ko‘ring.', TRANSLATE_LIMIT: 'Bugungi bepul onlayn tarjima limiti tugadi. Ertaga urinib ko‘ring yoki so‘zni o‘zingiz qo‘shing.', LOGIN_REQUIRED: 'Qaytadan kiring.', OTHER_ACCOUNT: 'Bu qurilmada boshqa hisobga kirilgan.', NETWORK: 'Internet aloqasini tekshiring.', OTHER: 'Xatolik yuz berdi. Qayta urinib ko‘ring.',
+    WORD_EXISTS: 'Bu so‘z ro‘yxatingizda bor.', TOO_MANY_WORDS: 'Ro‘yxat to‘ldi (5000 ta so‘z).', TRANSLATE_FAILED: 'Onlayn tarjima hozir ishlamayapti. Keyinroq urinib ko‘ring.', TRANSLATE_UNKNOWN: 'Bunga ishonchli tarjima topilmadi. Boshqacha yozib ko‘ring.', TRANSLATE_LIMIT: 'Bugungi bepul onlayn tarjima limiti tugadi. Ertaga urinib ko‘ring yoki so‘zni o‘zingiz qo‘shing.', LOGIN_REQUIRED: 'Qaytadan kiring.', OTHER_ACCOUNT: 'Bu qurilmada boshqa hisobga kirilgan.', NETWORK: 'Internet aloqasini tekshiring.', OTHER: 'Xatolik yuz berdi. Qayta urinib ko‘ring.',
   },
 };
 
@@ -91,7 +91,7 @@ const ru = {
   loading: 'Загрузка…', retry: 'Повторить', pageError: 'Не удалось связаться с сервером.',
   errors: {
     BAD_INPUT: 'Проверьте поля.', USERNAME_TAKEN: 'Это имя занято. Выберите другое.', WRONG_LOGIN: 'Неверное имя или пароль.', TOO_MANY: 'Слишком много попыток. Попробуйте чуть позже.',
-    WORD_EXISTS: 'Это слово уже в вашем списке.', TOO_MANY_WORDS: 'Список заполнен (5000 слов).', TRANSLATE_FAILED: 'Онлайн-перевод сейчас не работает. Попробуйте позже.', TRANSLATE_LIMIT: 'Бесплатный лимит онлайн-перевода на сегодня исчерпан. Попробуйте завтра или добавьте слово сами.', LOGIN_REQUIRED: 'Войдите снова.', OTHER_ACCOUNT: 'На этом устройстве открыт другой аккаунт.', NETWORK: 'Проверьте интернет.', OTHER: 'Произошла ошибка. Попробуйте ещё раз.',
+    WORD_EXISTS: 'Это слово уже в вашем списке.', TOO_MANY_WORDS: 'Список заполнен (5000 слов).', TRANSLATE_FAILED: 'Онлайн-перевод сейчас не работает. Попробуйте позже.', TRANSLATE_UNKNOWN: 'Надёжный перевод не найден. Попробуйте написать иначе.', TRANSLATE_LIMIT: 'Бесплатный лимит онлайн-перевода на сегодня исчерпан. Попробуйте завтра или добавьте слово сами.', LOGIN_REQUIRED: 'Войдите снова.', OTHER_ACCOUNT: 'На этом устройстве открыт другой аккаунт.', NETWORK: 'Проверьте интернет.', OTHER: 'Произошла ошибка. Попробуйте ещё раз.',
   },
 };
 
@@ -138,7 +138,7 @@ const en = {
   loading: 'Loading…', retry: 'Try again', pageError: 'Could not reach the server.',
   errors: {
     BAD_INPUT: 'Please check the fields.', USERNAME_TAKEN: 'This username is taken. Choose another.', WRONG_LOGIN: 'Wrong username or password.', TOO_MANY: 'Too many attempts. Try again a little later.',
-    WORD_EXISTS: 'This word is already in your list.', TOO_MANY_WORDS: 'Your list is full (5000 words).', TRANSLATE_FAILED: 'Online translation is not working right now. Try later.', TRANSLATE_LIMIT: 'Today’s free online translation limit is used up. Try tomorrow or add the word yourself.', LOGIN_REQUIRED: 'Please log in again.', OTHER_ACCOUNT: 'Another account is signed in on this device.', NETWORK: 'Check your internet connection.', OTHER: 'Something went wrong. Please try again.',
+    WORD_EXISTS: 'This word is already in your list.', TOO_MANY_WORDS: 'Your list is full (5000 words).', TRANSLATE_FAILED: 'Online translation is not working right now. Try later.', TRANSLATE_UNKNOWN: 'No reliable translation was found. Try other words.', TRANSLATE_LIMIT: 'Today’s free online translation limit is used up. Try tomorrow or add the word yourself.', LOGIN_REQUIRED: 'Please log in again.', OTHER_ACCOUNT: 'Another account is signed in on this device.', NETWORK: 'Check your internet connection.', OTHER: 'Something went wrong. Please try again.',
   },
 };
 

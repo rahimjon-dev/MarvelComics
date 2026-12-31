@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { test } from 'node:test';
 import { splitText, translateOnline, translateText } from './translate.js';
 
@@ -34,5 +35,32 @@ test('a similar phrase of someone else is not taken for a translation', async ()
   const machine = { segment: 'I would like to learn.', translation: 'Men o\'rganmoqchiman.', match: 0.85, 'created-by': 'MT!' };
   assert.equal(await translateText('I would like to learn.', 'en', 'uz', answer([other, machine])), 'Men o‘rganmoqchiman.');
   const exact = { ...other, segment: 'I would like to learn', translation: 'O\'rganmoqchiman', match: 1 };
-  assert.equal(await translateText('I would like to learn!', 'en', 'uz', answer([other, machine, exact])), 'O‘rganmoqchiman');
+  assert.equal(await translateText('I would like to learn!', 'en', 'uz', answer([other, machine, exact])), 'Men o‘rganmoqchiman.');
+});
+
+test('everyday phrases and words need no online service', async () => {
+  const online = globalThis.fetch;
+  globalThis.fetch = async (path) => {
+    const file = `public${path.split('?')[0]}`;
+    return { ok: fs.existsSync(file), status: fs.existsSync(file) ? 200 : 404, headers: new Headers({ 'content-type': 'application/json' }), json: async () => JSON.parse(fs.readFileSync(file)) };
+  };
+  const no = () => assert.fail('must not go online');
+  const cases = [
+    ['Salom', 'uz', 'en', 'Hello'], ['salom', 'uz', 'ru', 'Привет'], ['Raxmat!', 'uz', 'en', 'Thank you!'],
+    ['Salom, qalaysan?', 'uz', 'en', 'Hello, how are you?'], ['salom, qalesan', 'uz', 'en', 'Hello, how are you?'], ['men seni yaxshi koraman', 'uz', 'en', 'I love you'],
+    ['Good morning', 'en', 'uz', 'Xayrli tong'], ["What's your name?", 'en', 'uz', 'Isming nima?'], ['kitob', 'uz', 'en', 'book'],
+    ['Как дела?', 'ru', 'uz', 'Qalaysan?'], ['men', 'uz', 'en', 'I'], ['Salom. Isming nima?', 'uz', 'ru', 'Привет. Как тебя зовут?'],
+  ];
+  for (const [q, from, to, want] of cases) assert.equal(await translateText(q, from, to, no), want);
+  // Only the unknown sentence goes online; a wrong answer typed by someone is refused.
+  const seen = [];
+  const service = (matches) => async (url) => {
+    seen.push(new URL(url).searchParams.get('q'));
+    return { ok: true, json: async () => ({ responseStatus: 200, responseData: { translatedText: 'x' }, matches }) };
+  };
+  assert.equal(await translateText('Salom! Kecha ko‘chada Karimni uchratdim.', 'uz', 'en', service([{ segment: 'x', translation: 'I met Karim in the street yesterday.', match: 0.85, 'created-by': 'MT!' }])), 'Hello! I met Karim in the street yesterday.');
+  assert.deepEqual(seen, ['Kecha ko‘chada Karimni uchratdim.']);
+  const bad = [{ segment: 'Salomlar bo‘lsin', translation: 'Man yaxshi man', match: 1, 'created-by': 'someone' }];
+  await assert.rejects(translateText('Salomlar bo‘lsin', 'uz', 'en', service(bad)), { code: 'TRANSLATE_UNKNOWN' });
+  globalThis.fetch = online;
 });
