@@ -229,3 +229,18 @@ test('the AI request and what is accepted from it', async () => {
   const refused = createTranslator({ account: 'a', token: 'b', fetchImpl: async () => Response.json({ success: false, errors: [{ code: 10000, message: 'Authentication error' }] }, { status: 401 }) });
   await assert.rejects(refused('Men', 'uz', 'ru'), /401: 10000 Authentication error/);
 });
+
+test('the AI health check uses fixed texts, hides details and is limited', async () => {
+  const c = client();
+  ai = async (text) => `${text}!`;
+  const good = await c('GET', '/health/ai');
+  assert.equal(good.ok, true);
+  assert.equal(good.samples.length, 5);
+  ai = async () => { throw Object.assign(new Error('/accounts/abc is wrong'), { codes: [401, 10000] }); };
+  const bad = await c('GET', '/health/ai');
+  assert.equal(bad.ok, false);
+  assert.deepEqual(bad.samples[0].error, [401, 10000]);
+  assert.doesNotMatch(JSON.stringify(bad), /abc/);
+  await db.query("INSERT INTO attempts (key) SELECT 'ai-check' FROM generate_series(1, 10)");
+  assert.equal((await c('GET', '/health/ai')).status, 429);
+});
