@@ -243,6 +243,20 @@ test('the AI request and what is accepted from it', async () => {
   });
   assert.equal((await second('Salom', 'uz', 'en')).text, 'Hello');
   assert.notEqual(asked[0], asked[1]);
+  // It also helps when the first is only slow, and is not asked when that one is quick.
+  const race = (ms) => createTranslator({
+    account: 'a',
+    token: 'b',
+    fetchImpl: async (url, { signal }) => {
+      asked.push(url);
+      if (url === asked[0]) await new Promise((resolve, reject) => { setTimeout(resolve, ms); signal.addEventListener('abort', () => reject(signal.reason)); });
+      return Response.json({ success: true, result: { response: url === asked[0] ? 'First' : 'Second' } });
+    },
+  });
+  assert.equal((await race(8000)('Salom', 'uz', 'en')).text, 'Second');
+  assert.equal(asked.length, 4);
+  assert.equal((await race(10)('Salom', 'uz', 'en')).text, 'First');
+  assert.equal(asked.length, 5);
   const refused = createTranslator({ account: 'a', token: 'b', fetchImpl: async () => Response.json({ success: false, errors: [{ code: 10000, message: 'Authentication error' }] }, { status: 401 }) });
   await assert.rejects(refused('Men', 'uz', 'ru'), /401: 10000 Authentication error/);
 });
