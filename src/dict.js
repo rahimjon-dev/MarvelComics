@@ -1,4 +1,5 @@
 import examplesVersion from './examples-version.js';
+import phrasesVersion from './phrases-version.js';
 
 // The dictionary is a set of static files, one per language and first letter
 // (built by scripts/build-dict.py), so searching costs the server nothing.
@@ -9,9 +10,10 @@ const cache = new Map();
 
 export const norm = (s) => s.trim().toLowerCase().replace(/ё/g, 'е').replace(/[‘’ʻʼ'`´-]/g, '').replace(/\s+/g, ' ');
 
-function load(path) {
+export function load(path) {
   if (!cache.has(path)) {
-    const p = fetch(`/dict/${path}.json${path.startsWith('ex/') ? `?v=${examplesVersion}` : ''}`).then((r) => {
+    const version = path === 'phrases' ? phrasesVersion : path.startsWith('ex/') && examplesVersion;
+    const p = fetch(`/dict/${path}.json${version ? `?v=${version}` : ''}`).then((r) => {
       if (r.ok && r.headers.get('content-type')?.includes('json')) return r.json();
       if (r.status === 404 || r.ok) return []; // no words start with this letter
       throw new Error('NETWORK');

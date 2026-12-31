@@ -1,0 +1,223 @@
+# Everyday phrases: english | russian | uzbek. Other ways to say the same follow after " / ";
+# the first one is shown as the translation. Used by build-phrases.py.
+Hello / Hi / Hey | Привет / Здравствуй | Salom / Salom alaykum / Allo salom / Slm
+Hello / Peace be upon you | Здравствуйте / Ассаляму алейкум / Салам алейкум | Assalomu alaykum / Assalomu aleykum / Assalom alaykum / Asalomu alaykum
+And peace be upon you too | И вам здравствуйте / Ваалейкум ассалям | Va alaykum assalom / Vaalaykum assalom / Valaykum assalom
+Good morning | Доброе утро | Xayrli tong / Hayrli tong / Xayrli ertalab
+Good afternoon / Good day | Добрый день | Xayrli kun / Hayrli kun
+Good evening | Добрый вечер | Xayrli kech / Xayrli oqshom
+Good night | Спокойной ночи / Доброй ночи | Xayrli tun / Yaxshi yotib turing / Yaxshi dam oling
+Goodbye / Bye / Bye bye | До свидания / Пока | Xayr / Hayr / Xayr sog‘ bo‘ling
+See you | Увидимся / До встречи | Ko‘rishguncha / Ko‘rishamiz
+See you tomorrow | До завтра / Увидимся завтра | Ertagacha / Ertaga ko‘rishamiz
+See you later / See you soon | До скорого / Увидимся позже | Keyin ko‘rishamiz / Tez orada ko‘rishamiz
+How are you / How are you doing / How do you do | Как дела / Как ты / Как у тебя дела | Qalaysan / Qalesan / Qalay / Ahvoling qalay / Ahvollaring qalay / Yaxshimisan / Ishlaring qalay / Qandaysan / Ahvol qalay
+How are you / How are you, sir | Как у вас дела / Как вы / Как поживаете | Qalaysiz / Qalesiz / Ahvolingiz qalay / Ahvollaringiz qalay / Yaxshimisiz / Ishlaringiz qalay / Qandaysiz / Yaxshi yuribsizmi
+What's up / What's new | Что нового / Как жизнь | Nima gap / Nima gaplar / Nma gap / Nima yangilik / Tinchlikmi
+I am fine / I'm fine / I am good / I'm good / I am well / I'm well | У меня всё хорошо / Я в порядке / У меня все хорошо / Всё хорошо | Yaxshiman / Men yaxshiman / Man yaxshiman / Yaxshi yuribman / Hammasi yaxshi
+I am fine, thank you / I'm fine, thank you / I'm fine thanks | Спасибо, хорошо / Хорошо, спасибо | Rahmat, yaxshiman / Yaxshi, rahmat / Yaxshiman, rahmat
+Not bad | Неплохо | Yomon emas / Chakki emas
+And you | А ты / А вы | O‘zing-chi / O‘zingiz-chi / Sen-chi / Siz-chi / O‘zing qalaysan / O‘zingiz qalaysiz
+Thank you / Thanks | Спасибо / Благодарю | Rahmat / Tashakkur
+Thank you very much / Thanks a lot / Thank you so much / Many thanks | Большое спасибо / Спасибо большое | Katta rahmat / Kottakon rahmat / Juda katta rahmat
+You are welcome / You're welcome / Don't mention it | Пожалуйста, не за что / Не за что | Arzimaydi / Marhamat, arzimaydi
+Please | Пожалуйста | Iltimos / Marhamat
+Excuse me / Sorry / I am sorry / I'm sorry | Извините / Простите / Прости / Извини | Kechirasiz / Uzr / Kechiring / Uzr so‘rayman / Kechir
+It's okay / No problem / It's all right / Never mind | Ничего страшного / Без проблем / Ничего | Hechqisi yo‘q / Zarari yo‘q / Muammo yo‘q
+Yes | Да | Ha
+No | Нет | Yo‘q
+Maybe | Может быть / Возможно | Balki / Ehtimol / Bo‘lishi mumkin
+Of course / Sure | Конечно | Albatta
+Okay / OK | Хорошо, ладно / Ладно / Окей | Xo‘p / Mayli / Bo‘pti / Hop
+What is your name / What's your name | Как тебя зовут / Как вас зовут | Isming nima / Ismingiz nima / Sening isming nima / Sizning ismingiz nima / Otingiz nima / Oting nima
+Nice to meet you / Pleased to meet you / Glad to meet you | Приятно познакомиться / Рад познакомиться / Рада познакомиться | Tanishganimdan xursandman / Tanishganimdan mamnunman / Siz bilan tanishganimdan xursandman
+How old are you | Сколько тебе лет / Сколько вам лет | Yoshing nechada / Yoshingiz nechada / Necha yoshdasan / Necha yoshdasiz / Yoshing nechchida / Yoshingiz nechchida
+Where are you from | Откуда ты / Откуда вы / Ты откуда / Вы откуда | Qayerdansan / Qayerdansiz / Qayerliksiz / Qayerliksan / Qaerdansan / Qaerdansiz
+I am from Uzbekistan / I'm from Uzbekistan | Я из Узбекистана | Men O‘zbekistondanman / O‘zbekistondanman / Man O‘zbekistondanman
+I am from Tashkent / I'm from Tashkent | Я из Ташкента | Men Toshkentdanman / Toshkentdanman
+Where do you live | Где ты живёшь / Где вы живёте | Qayerda yashaysan / Qayerda yashaysiz / Sen qayerda yashaysan / Siz qayerda yashaysiz
+I live in Tashkent | Я живу в Ташкенте | Men Toshkentda yashayman / Toshkentda yashayman
+What do you do / What is your job / What do you do for a living | Кем ты работаешь / Кем вы работаете / Кто ты по профессии | Nima ish qilasan / Nima ish qilasiz / Kasbing nima / Kasbingiz nima
+I am a student / I'm a student | Я студент / Я студентка | Men talabaman / Talabaman / Men studentman
+I am a teacher / I'm a teacher | Я учитель / Я учительница | Men o‘qituvchiman / O‘qituvchiman
+I am a doctor / I'm a doctor | Я врач | Men shifokorman / Men doktorman / Shifokorman
+I am a programmer / I'm a programmer | Я программист | Men dasturchiman / Dasturchiman
+Are you married | Вы женаты / Вы замужем / Ты женат / Ты замужем | Uylanganmisiz / Turmush qurganmisiz / Uylanganmisan / Oilalimisiz
+Do you have children | У вас есть дети / У тебя есть дети | Farzandlaringiz bormi / Bolalaringiz bormi / Bolalaring bormi
+I love you | Я тебя люблю / Я люблю тебя | Men seni sevaman / Seni sevaman / Men seni yaxshi ko‘raman / Seni yaxshi ko‘raman / Man seni sevaman / Man seni yaxshi ko‘raman
+I love you too | Я тебя тоже люблю / Я тоже тебя люблю | Men ham seni sevaman / Men ham seni yaxshi ko‘raman
+I miss you / I missed you | Я скучаю по тебе / Я соскучился / Я соскучилась | Seni sog‘indim / Men seni sog‘indim / Sog‘indim
+I like you | Ты мне нравишься | Menga yoqasan / Sen menga yoqasan
+I like it | Мне нравится / Мне это нравится | Menga yoqadi / Bu menga yoqadi / Yoqdi / Menga yoqdi
+I don't like it / I do not like it | Мне не нравится / Мне это не нравится | Menga yoqmaydi / Yoqmadi / Menga yoqmadi
+You are beautiful / You're beautiful | Ты красивая / Вы красивая | Sen chiroylisan / Siz chiroylisiz / Chiroylisan / Juda chiroylisan
+You are my friend | Ты мой друг | Sen mening do‘stimsan / Sen do‘stimsan
+He is my brother | Он мой брат | U mening akam / U mening ukam
+She is my sister | Она моя сестра | U mening opam / U mening singlim
+What are you doing | Что ты делаешь / Что делаешь / Что вы делаете | Nima qilyapsan / Nima qilayapsan / Nima qilyapsiz / Nma qilyapsan / Nima qilopsan / Nima qvossan
+Where are you | Где ты / Где вы / Ты где | Qayerdasan / Qayerdasiz / Qaerdasan / Sen qayerdasan
+Where are you going | Куда ты идёшь / Куда идёшь / Куда вы идёте | Qayerga ketyapsan / Qayerga ketyapsiz / Qayoqqa ketyapsan / Qayerga boryapsan
+What is this / What's this | Что это / Что это такое | Bu nima
+What is that | Что то такое / А то что | Anavi nima / U nima
+Who is this / Who's this | Кто это | Bu kim
+Who are you | Кто ты / Кто вы / Ты кто | Sen kimsan / Siz kimsiz / Kimsan / Kimsiz
+Why | Почему / Зачем | Nega / Nima uchun / Nimaga
+When | Когда | Qachon
+Where | Где | Qayerda / Qaerda
+Who | Кто | Kim
+What | Что | Nima
+How | Как | Qanday / Qanaqa qilib
+How much | Сколько | Qancha
+How many | Сколько штук / Сколько их | Nechta
+How much is it / How much does it cost / How much is this / What is the price | Сколько стоит / Сколько это стоит / Сколько стоит это / Почём | Qancha turadi / Bu qancha turadi / Necha pul / Bu necha pul / Narxi qancha / Qanchadan
+It is too expensive / That's too expensive / Too expensive | Слишком дорого / Это слишком дорого / Очень дорого | Juda qimmat / Bu juda qimmat
+Can you make it cheaper / Can you give me a discount | Можно дешевле / Сделаете скидку | Arzonroq qilib bering / Chegirma qilib berasizmi / Arzonroq bo‘ladimi
+I will take it / I'll take it | Я возьму это / Беру | Olaman / Men buni olaman / Shuni olaman
+I want to buy this | Я хочу это купить / Я хочу купить это | Men buni sotib olmoqchiman / Shuni olmoqchiman
+Can I pay by card | Можно оплатить картой / Можно картой | Karta bilan to‘lasam bo‘ladimi / Karta orqali to‘lasa bo‘ladimi / Kartadan to‘lasa bo‘ladimi
+What time is it / What's the time | Который час / Сколько времени | Soat necha / Soat nechi / Soat nechchi / Soat necha bo‘ldi
+What day is it today | Какой сегодня день | Bugun qaysi kun / Bugun nima kun
+Today | Сегодня | Bugun
+Tomorrow | Завтра | Ertaga
+Yesterday | Вчера | Kecha
+Now | Сейчас | Hozir
+Help / Help me | Помогите / Помоги / Помоги мне / Помогите мне | Yordam bering / Yordam ber / Menga yordam bering / Menga yordam ber
+Can you help me / Could you help me | Вы можете мне помочь / Можете мне помочь / Ты можешь мне помочь / Помогите мне, пожалуйста | Menga yordam bera olasizmi / Yordam bera olasizmi / Menga yordam bera olasanmi / Yordam berib yuboring
+Can I help you / How can I help you | Чем могу помочь / Вам помочь | Sizga yordam beraymi / Qanday yordam bera olaman / Yordam kerakmi
+I need help | Мне нужна помощь | Menga yordam kerak / Yordam kerak
+Call the police | Вызовите полицию | Politsiyani chaqiring / Politsiya chaqiring
+Call an ambulance | Вызовите скорую / Вызовите скорую помощь | Tez yordam chaqiring / Tez yordamni chaqiring
+I am ill / I'm sick / I am sick / I feel bad | Мне плохо / Я болею / Я заболел / Я заболела | Kasalman / Men kasalman / Mazam yo‘q / Ahvolim yomon
+My head hurts / I have a headache | У меня болит голова / Болит голова | Boshim og‘riyapti / Mening boshim og‘riyapti / Boshim og‘riyabdi
+My stomach hurts / I have a stomachache | У меня болит живот / Болит живот | Qornim og‘riyapti / Mening qornim og‘riyapti
+I have a temperature / I have a fever | У меня температура | Isitmam bor / Haroratim baland / Isitmam chiqyapti
+Where is the hospital | Где больница | Kasalxona qayerda / Shifoxona qayerda
+Where is the pharmacy | Где аптека | Dorixona qayerda / Apteka qayerda
+Where is the toilet / Where is the restroom / Where is the bathroom | Где туалет / Где здесь туалет | Hojatxona qayerda / Tualet qayerda
+Where is the station | Где вокзал | Vokzal qayerda
+Where is the bus stop | Где остановка / Где автобусная остановка | Avtobus bekati qayerda / Bekat qayerda
+Where is the airport | Где аэропорт | Aeroport qayerda
+Where is the metro / Where is the subway | Где метро / Где станция метро | Metro qayerda
+Go straight | Идите прямо / Иди прямо | To‘g‘riga yuring / To‘g‘ri yuring / To‘g‘riga yur
+Turn left | Поверните налево / Поверни налево | Chapga buriling / Chapga buril
+Turn right | Поверните направо / Поверни направо | O‘ngga buriling / O‘ngga buril
+Stop here / Stop here, please | Остановите здесь / Остановитесь здесь | Shu yerda to‘xtating / Shu yerda to‘xtang
+I am lost / I'm lost | Я заблудился / Я заблудилась / Я потерялся | Men adashib qoldim / Adashib qoldim
+I don't know / I do not know | Я не знаю / Не знаю | Bilmayman / Men bilmayman / Bilmadim / Man bilmayman
+I know | Я знаю / Знаю | Bilaman / Men bilaman
+I understand / I got it | Я понимаю / Понятно / Я понял / Я поняла | Tushundim / Tushunaman / Men tushundim / Tushunarli
+I don't understand / I do not understand | Я не понимаю / Не понимаю / Я не понял | Tushunmadim / Men tushunmadim / Tushunmayapman / Men tushunmayapman / Tushunmayman
+Do you understand / Do you understand me | Ты понимаешь / Вы понимаете / Понимаешь / Понятно ли | Tushundingmi / Tushundingizmi / Tushunyapsanmi / Tushunarlimi
+Please repeat / Repeat, please / Could you repeat that | Повторите, пожалуйста / Повторите / Повтори | Qaytaring, iltimos / Iltimos, qaytaring / Takrorlang / Qaytarib yuboring
+Speak slowly, please / Please speak slowly | Говорите медленнее, пожалуйста / Говорите медленнее | Sekinroq gapiring / Sekinroq gapiring, iltimos / Iltimos, sekinroq gapiring
+Do you speak English | Вы говорите по-английски / Ты говоришь по-английски | Inglizcha gapirasizmi / Ingliz tilida gapirasizmi / Inglizcha gapirasanmi / Inglizchani bilasizmi
+Do you speak Russian | Вы говорите по-русски / Ты говоришь по-русски | Ruscha gapirasizmi / Rus tilida gapirasizmi / Ruscha gapirasanmi / Ruschani bilasizmi
+Do you speak Uzbek | Вы говорите по-узбекски / Ты говоришь по-узбекски | O‘zbekcha gapirasizmi / O‘zbek tilida gapirasizmi / O‘zbekcha gapirasanmi
+I don't speak English / I do not speak English | Я не говорю по-английски | Men inglizcha gapirmayman / Men ingliz tilida gapirmayman / Inglizcha bilmayman
+I don't speak Russian / I do not speak Russian | Я не говорю по-русски | Men ruscha gapirmayman / Men rus tilida gapirmayman / Ruscha bilmayman
+I am learning English / I'm learning English | Я учу английский / Я изучаю английский / Я учу английский язык | Men ingliz tilini o‘rganyapman / Ingliz tilini o‘rganyapman / Men inglizcha o‘rganyapman
+I am learning Russian / I'm learning Russian | Я учу русский / Я изучаю русский / Я учу русский язык | Men rus tilini o‘rganyapman / Rus tilini o‘rganyapman / Men ruscha o‘rganyapman
+I want to learn English | Я хочу выучить английский / Я хочу учить английский | Men ingliz tilini o‘rganmoqchiman / Ingliz tilini o‘rganmoqchiman / Men inglizcha o‘rganmoqchiman
+I want to learn Russian | Я хочу выучить русский / Я хочу учить русский | Men rus tilini o‘rganmoqchiman / Rus tilini o‘rganmoqchiman / Men ruscha o‘rganmoqchiman
+How do you say this in English | Как это сказать по-английски / Как это будет по-английски | Bu inglizcha nima deyiladi / Bu inglizchada nima deyiladi
+How do you say this in Russian | Как это сказать по-русски / Как это будет по-русски | Bu ruscha nima deyiladi / Bu ruschada nima deyiladi
+What does this mean / What does it mean | Что это значит / Что это означает | Bu nimani anglatadi / Bu nima degani / Buning ma’nosi nima
+I am hungry / I'm hungry | Я голоден / Я голодна / Я хочу есть | Qornim och / Qornim ochdi / Mening qornim och / Men ochman
+I am thirsty / I'm thirsty | Я хочу пить / Хочу пить | Chanqadim / Men chanqadim / Suv ichgim kelyapti
+I am tired / I'm tired | Я устал / Я устала | Charchadim / Men charchadim / Charchaganman / Men charchaganman
+I am cold / I'm cold | Мне холодно | Sovqotdim / Men sovqotdim / Menga sovuq
+I am hot / I'm hot | Мне жарко | Isib ketdim / Men isib ketdim / Menga issiq
+I want to sleep | Я хочу спать / Хочу спать | Uxlagim kelyapti / Uyqum kelyapti / Mening uyqum kelyapti
+I want to eat | Я хочу поесть / Хочу есть | Ovqat yegim kelyapti / Men ovqat yemoqchiman
+Enjoy your meal / Bon appetit | Приятного аппетита | Yoqimli ishtaha / Osh bo‘lsin
+It is delicious / It's delicious / It is very tasty / Delicious | Очень вкусно / Вкусно | Juda mazali / Mazali ekan / Juda shirin ekan
+The bill, please / The check, please | Счёт, пожалуйста / Можно счёт | Hisobni bering / Hisobni keltiring / Hisob, iltimos
+Water, please | Воды, пожалуйста / Можно воды | Suv bering / Suv bering, iltimos / Iltimos, suv bering
+Tea, please | Чай, пожалуйста / Можно чай | Choy bering / Choy bering, iltimos
+I am happy / I'm happy | Я счастлив / Я счастлива / Я рад / Я рада | Men baxtliman / Baxtliman / Xursandman / Men xursandman
+I am sad / I'm sad | Мне грустно | Men xafaman / Xafaman
+I am busy / I'm busy | Я занят / Я занята | Men bandman / Bandman
+Are you busy | Ты занят / Ты занята / Вы заняты | Bandmisan / Bandmisiz
+I am ready / I'm ready | Я готов / Я готова | Tayyorman / Men tayyorman
+Are you ready | Ты готов / Вы готовы / Ты готова | Tayyormisan / Tayyormisiz
+I am at home / I'm at home | Я дома | Uydaman / Men uydaman
+I am at work / I'm at work | Я на работе | Ishdaman / Men ishdaman
+I am coming / I'm coming / I'm on my way | Я иду / Я уже иду / Я еду | Kelyapman / Men kelyapman / Boryapman / Men boryapman
+Wait / Wait a minute / Wait a moment / One moment, please | Подождите / Подожди / Подождите минуту / Одну минуту / Минутку | Kutib turing / Kutib tur / Bir daqiqa / Kuting / Shoshmang
+Come here | Иди сюда / Идите сюда / Подойди сюда | Bu yerga kel / Bu yerga keling / Beri kel / Kel bu yerga
+Come in / Please come in | Входите / Заходите / Проходите / Заходи | Kiring / Kir / Marhamat, kiring / Uyga kiring
+Sit down / Sit down, please / Have a seat | Садитесь / Садись / Присаживайтесь | O‘tiring / O‘tir / Marhamat, o‘tiring
+Let's go | Пойдём / Пошли / Поехали / Идём | Ketdik / Yuring / Yur / Yuringlar
+Go away | Уходи / Уйди | Ket / Ket bu yerdan / Keting
+Be careful / Careful | Осторожно / Будь осторожен / Будьте осторожны | Ehtiyot bo‘ling / Ehtiyot bo‘l
+Don't worry | Не волнуйся / Не волнуйтесь / Не беспокойся / Не переживай | Xavotir olma / Xavotir olmang / Xavotirlanma / Xavotirlanmang
+Don't be afraid | Не бойся / Не бойтесь | Qo‘rqma / Qo‘rqmang
+Good luck | Удачи / Желаю удачи | Omad / Omad tilayman / Omad yor bo‘lsin
+Congratulations | Поздравляю / Поздравляем | Tabriklayman / Tabriklaymiz / Qutlayman
+Happy birthday | С днём рождения | Tug‘ilgan kuning bilan / Tug‘ilgan kuningiz bilan / Tug‘ilgan kuningiz muborak / Tug‘ilgan kuning muborak / Tug‘ilgan kun bilan
+Happy New Year | С Новым годом | Yangi yilingiz bilan / Yangi yil bilan / Yangi yil muborak / Yangi yilingiz muborak bo‘lsin / Yangi yiling bilan
+Happy holiday / Happy holidays | С праздником | Bayramingiz bilan / Bayram bilan / Bayram muborak / Bayramingiz muborak bo‘lsin
+Welcome | Добро пожаловать | Xush kelibsiz / Xush kelibsan / Xush kelibsizlar
+Get well soon | Выздоравливай / Выздоравливайте | Tezroq tuzalib keting / Tezroq tuzalib ket / Sog‘ayib keting
+Take care / Take care of yourself | Береги себя / Берегите себя | O‘zingizni asrang / O‘zingni asra / O‘zingni ehtiyot qil
+Bless you | Будь здоров / Будьте здоровы | Sog‘ bo‘ling / Sog‘ bo‘l / Salomat bo‘ling
+Have a good day / Have a nice day | Хорошего дня / Удачного дня | Kuningiz yaxshi o‘tsin / Kuning yaxshi o‘tsin / Yaxshi kun tilayman
+Have a good trip / Have a nice trip / Bon voyage | Счастливого пути / Хорошей поездки | Oq yo‘l / Yo‘lingiz bexatar bo‘lsin
+Have a good rest | Хорошего отдыха / Хорошо отдохнуть | Yaxshi hordiq oling / Yaxshi dam ol
+I agree | Я согласен / Я согласна / Согласен | Roziman / Men roziman / Qo‘shilaman / Men qo‘shilaman
+I don't agree / I disagree | Я не согласен / Я не согласна / Не согласен | Rozi emasman / Men rozi emasman / Qo‘shilmayman
+You are right / You're right | Ты прав / Вы правы / Ты права | Sen haqsan / Siz haqsiz / Haqsiz / To‘g‘ri aytasiz / To‘g‘ri aytasan
+That is right / That's right / Correct | Правильно / Верно / Это правильно | To‘g‘ri / Bu to‘g‘ri / Shunday
+That is wrong / That's wrong | Неправильно / Это неправильно / Неверно | Noto‘g‘ri / Bu noto‘g‘ri
+It is true / That's true | Это правда / Правда | Bu rost / Rost
+Really | Правда ли / Серьёзно / Неужели | Rostdanmi / Rostdan ham / Nahotki / Yo‘g‘-e
+Very good | Очень хорошо | Juda yaxshi
+Great / Excellent / Wonderful | Отлично / Прекрасно / Замечательно / Супер | Zo‘r / A’lo / Ajoyib / Juda zo‘r
+Well done / Good job | Молодец / Молодцы | Barakalla / Balli / Ofarin / Yashang / Yasha
+I can | Я могу / Могу | Qila olaman / Men qila olaman
+I can't / I cannot | Я не могу / Не могу | Qila olmayman / Men qila olmayman
+I want | Я хочу / Хочу | Xohlayman / Men xohlayman
+I don't want / I don't want to / I do not want | Я не хочу / Не хочу | Xohlamayman / Men xohlamayman / Istamayman
+I need it | Мне это нужно / Мне нужно | Menga kerak / Bu menga kerak
+I don't need it / I do not need it | Мне это не нужно / Не нужно | Menga kerak emas / Kerak emas / Bu menga kerak emas
+I am waiting for you / I'm waiting for you | Я жду тебя / Я тебя жду / Я вас жду | Seni kutyapman / Men seni kutyapman / Sizni kutyapman / Men sizni kutyapman
+I forgot | Я забыл / Я забыла | Unutdim / Unutib qo‘ydim / Men unutdim / Esimdan chiqdi
+I remember | Я помню / Помню | Eslayman / Men eslayman / Esimda
+I am late / I'm late | Я опоздал / Я опоздала / Я опаздываю | Kechikdim / Men kechikdim / Kech qoldim / Kechikyapman
+Call me | Позвони мне / Позвоните мне | Menga qo‘ng‘iroq qil / Menga qo‘ng‘iroq qiling / Menga telefon qil / Qo‘ng‘iroq qiling
+I will call you / I'll call you | Я тебе позвоню / Я вам позвоню / Я позвоню | Senga qo‘ng‘iroq qilaman / Sizga qo‘ng‘iroq qilaman / Qo‘ng‘iroq qilaman
+Write to me / Text me | Напиши мне / Напишите мне | Menga yoz / Menga yozing
+What is your phone number / What's your phone number | Какой у тебя номер телефона / Какой у вас номер телефона | Telefon raqamingiz nechchi / Telefon raqaming nechchi / Telefon raqamingiz qanday / Raqamingiz nechchi
+How is the weather / What is the weather like / What's the weather like today | Какая погода / Какая сегодня погода | Ob-havo qanday / Bugun ob-havo qanday / Havo qanaqa
+It is cold today / It's cold today | Сегодня холодно | Bugun sovuq / Bugun havo sovuq
+It is hot today / It's hot today | Сегодня жарко | Bugun issiq / Bugun havo issiq
+It is raining / It's raining | Идёт дождь | Yomg‘ir yog‘yapti
+It is snowing / It's snowing | Идёт снег | Qor yog‘yapti
+I am going to school / I'm going to school | Я иду в школу | Men maktabga ketyapman / Maktabga ketyapman / Men maktabga boryapman
+I go to school | Я хожу в школу | Men maktabga boraman / Maktabga boraman
+I am going home / I'm going home | Я иду домой / Иду домой | Uyga ketyapman / Men uyga ketyapman
+I am going to work / I'm going to work | Я иду на работу | Ishga ketyapman / Men ishga ketyapman
+I work | Я работаю | Ishlayman / Men ishlayman
+I study | Я учусь | O‘qiyman / Men o‘qiyman
+What is your hobby / What do you like to do | Чем ты увлекаешься / Какое у тебя хобби | Nimaga qiziqasan / Nimaga qiziqasiz / Hobbing nima / Sevimli mashg‘ulotingiz nima
+Do you want tea / Would you like some tea | Хочешь чаю / Хотите чаю / Будешь чай | Choy ichasanmi / Choy ichasizmi
+Do you have it / Do you have this | У вас это есть / У вас есть это | Sizda bu bormi / Sizda bormi
+There is / There are | Есть / Имеется | Bor / Mavjud
+Nothing | Ничего нет / Ничто | Hech narsa / Hechnarsa
+Everything is fine / Everything is good / Everything is okay | Всё в порядке / Всё нормально | Hammasi joyida / Hammasi zo‘r
+How is your family | Как семья / Как ваша семья / Как твоя семья | Oilang yaxshimi / Oilangiz yaxshimi / Uydagilar yaxshimi / Uydagilar qalay
+Say hello to your family | Передавай привет семье / Передайте привет семье | Oilangizga salom ayting / Oilangga salom ayt / Uydagilarga salom ayting
+My friend | Мой друг | Mening do‘stim / Do‘stim
+Dear friends | Дорогие друзья | Aziz do‘stlar / Hurmatli do‘stlar
+Shut up / Be quiet | Замолчи / Молчи / Тихо | Jim bo‘l / Jim / Jim bo‘ling / Gapirma
+Leave me alone | Оставь меня в покое / Оставьте меня в покое | Meni tinch qo‘y / Meni tinch qo‘ying
+What happened / What's wrong / What is the matter | Что случилось / Что произошло | Nima bo‘ldi / Nima bo‘lyapti / Nma bo‘ldi
+What do you want | Что ты хочешь / Что вы хотите / Чего ты хочешь | Nima xohlaysan / Nima xohlaysiz / Nima istaysan / Nima kerak
+I will come tomorrow / I'll come tomorrow | Я приду завтра / Завтра приду | Men ertaga kelaman / Ertaga kelaman
+I won't go to work tomorrow / I'm not going to work tomorrow | Завтра я не пойду на работу / Я завтра не пойду на работу | Men ertaga ishga bormayman / Ertaga ishga bormayman
+Do you remember me | Ты меня помнишь / Вы меня помните | Meni eslaysanmi / Meni eslaysizmi
+Do you like it | Тебе нравится / Вам нравится | Senga yoqdimi / Sizga yoqdimi / Yoqdimi
+Can I come in / May I come in | Можно войти / Можно зайти | Kirsam maylimi / Kirsa bo‘ladimi / Mumkinmi kirsam
+May I / Can I | Можно | Mumkinmi / Maylimi / Bo‘ladimi
+You may | Можно, конечно / Тебе можно | Bo‘laveradi
+You can't / You must not | Нельзя | Mumkin emas / Bo‘lmaydi

@@ -41,6 +41,7 @@ Onlayn tarjimani MyMemory’ga foydalanuvchining brauzeri o‘zi yuboradi. Bepul
 | `scripts/core-words.txt` | Qo‘lda yozilgan asosiy so‘zlar. Yodlash shulardan boshlanadi |
 | `scripts/build-dict.py` | Lug‘atni manbalardan qayta yig‘adi |
 | `scripts/sentences.txt` | Uch tilda yozilgan misol gaplar |
+| `scripts/phrases.txt`, `scripts/build-phrases.py` | Tarjima bo‘limi internetsiz biladigan iboralar (`public/dict/phrases.json`) |
 | `scripts/build-examples.py` | Har bir so‘zga misol gap topadi (`public/dict/ex/`) |
 
 Testlar: `npm test`
