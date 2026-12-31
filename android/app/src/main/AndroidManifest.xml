@@ -6,6 +6,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:manageSpaceActivity="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
         android:theme="@style/Theme.Uchtil">
         <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
         <activity
@@ -34,6 +35,12 @@
             android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:exported="false" />
+        <!-- The library switches this on at every start; without it Android 16 stops the start. -->
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
+            android:exported="false">
+            <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL" android:value="https://uchtil.vercel.app/" />
+        </activity>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="app.vercel.uchtil.files"
