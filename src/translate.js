@@ -1,5 +1,6 @@
-// Online fallback for words that are not in the dictionary: MyMemory's free API.
-// Called from the browser because its daily limit is counted per IP address, and
+// Translation of what the dictionary does not have: first by the AI on our server
+// (server/ai.js), and when that is off or fails, by MyMemory's free API.
+// MyMemory is called from the browser because its daily limit is counted per IP address, and
 // a server's address would share one limit between all users.
 import { knownTranslation, plausible } from './known.js';
 
@@ -52,6 +53,25 @@ async function one(q, from, to, fetchImpl, max = 300) {
   return text.slice(0, max);
 }
 
+let aiOffUntil = 0;
+
+/** The AI's translation, or null when it is not available. */
+async function byAi(text, from, to) {
+  if (Date.now() < aiOffUntil) return null;
+  try {
+    const res = await fetch('/api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, from, to }),
+      signal: AbortSignal.timeout(12_000),
+    });
+    if (res.ok) return (await res.json()).text || null;
+    // Not set up, or out of quota: no use asking again for each text.
+    if ([429, 502, 503].includes(res.status)) aiOffUntil = Date.now() + (res.status === 502 ? 60_000 : 600_000);
+  } catch { /* no connection to our server */ }
+  return null;
+}
+
 const known = (text, from, to) => knownTranslation(text, from, to).catch(() => null); // without a connection
 
 /** Returns { [lang]: text } for the two other languages, without the ones not found. */
@@ -59,7 +79,7 @@ export async function translateOnline(q, from, fetchImpl = fetch, to = LANGS) {
   const targets = to.filter((l) => l !== from);
   const key = `${from}:${targets}:${q.toLowerCase()}`;
   if (cache.has(key)) return cache.get(key);
-  const done = await Promise.allSettled(targets.map(async (to) => (await known(q, from, to)) || one(q, from, to, fetchImpl)));
+  const done = await Promise.allSettled(targets.map(async (to) => (await known(q, from, to)) || (await byAi(q, from, to)) || one(q, from, to, fetchImpl)));
   if (done.every((d) => d.status === 'rejected')) throw done[0].reason;
   const tr = {};
   done.forEach((d, i) => {
@@ -90,28 +110,39 @@ export function splitText(text) {
   return parts;
 }
 
-/** A text of any length up to MAX_TEXT, from one language to another. */
-export async function translateText(text, from, to, fetchImpl = fetch) {
+/** A text of any length up to MAX_TEXT. Returns { text, by }: by is 'known', 'ai' or 'online'. */
+export async function translateFrom(text, from, to, fetchImpl = fetch) {
   const key = `text:${from}:${to}:${text}`;
   if (cache.has(key)) return cache.get(key);
-  // What is known goes no further; the sentences between go to the service together.
+  const keep = (result) => {
+    cache.set(key, result);
+    return result;
+  };
+  const whole = await known(text.trim(), from, to);
+  if (whole) return keep({ text: whole, by: 'known' });
+  // Sentence by sentence; what is not known goes to the service.
+  const pieces = [];
+  for (const piece of sentences(text)) pieces.push([piece, piece.trim() && (await known(piece.trim(), from, to))]);
+  let by = 'known';
+  if (pieces.some(([piece, answer]) => piece.trim() && !answer)) {
+    const ai = await byAi(text.trim(), from, to); // the whole text: it needs the context
+    if (ai) return keep({ text: ai, by: 'ai' });
+    by = 'online';
+  }
   const done = [];
   let rest = '';
   const online = async () => {
     for (const part of splitText(rest)) done.push(part.trim() ? (await one(part.trim(), from, to, fetchImpl, 2000)) + space(part) : part);
     rest = '';
   };
-  const whole = await known(text.trim(), from, to);
-  for (const piece of whole ? [] : sentences(text)) {
-    const answer = piece.trim() && (await known(piece.trim(), from, to));
+  for (const [piece, answer] of pieces) {
     if (answer) {
       await online();
       done.push(answer + space(piece));
     } else rest += piece;
   }
   await online();
-  if (whole) done.push(whole);
-  const result = done.join('').trim();
-  cache.set(key, result);
-  return result;
+  return keep({ text: done.join('').trim(), by });
 }
+
+export const translateText = async (...args) => (await translateFrom(...args)).text;

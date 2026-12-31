@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { createTranslator } from '../ai.js';
 import { createApp } from '../app.js';
 import { connect } from '../db.js';
 
 const db = connect(process.env.TEST_DATABASE_URL || '', { memory: true });
-const app = createApp({ db });
+let ai = async () => 'x';
+const app = createApp({ db, translator: (...args) => ai(...args) });
 let server, base;
 
 before(async () => {
@@ -190,4 +192,40 @@ test('mistakes: kept per user, once per word, until learned', async () => {
   assert.equal((await a('DELETE', `/mistakes/${mistake.id}`)).ok, true);
   assert.deepEqual((await a('GET', '/mistakes')).mistakes, []);
   assert.equal((await a('POST', '/mistakes', { ...word, tr: {} })).code, 'BAD_INPUT');
+});
+
+test('AI translation: signed-in users only, checked input, a daily limit, no details on failure', async () => {
+  const c = client();
+  const body = { text: ' Bahor keldi ', from: 'uz', to: 'en' };
+  assert.equal((await c('POST', '/translate', body)).status, 401);
+  await c('POST', '/register', { ...ali, username: 'tarjimon' });
+  ai = async (...args) => args.join('|');
+  assert.equal((await c('POST', '/translate', body)).text, 'Bahor keldi|uz|en');
+  for (const bad of [{ to: 'uz' }, { text: ' ' }, { text: 'a'.repeat(1001) }, { from: 'de' }]) assert.equal((await c('POST', '/translate', { ...body, ...bad })).status, 400);
+  ai = async () => { throw new Error('secret reason'); };
+  assert.deepEqual(await c('POST', '/translate', body), { status: 502, set: null, code: 'AI_FAILED' });
+  await db.query("INSERT INTO attempts (key) SELECT 'ai:' || id FROM users, generate_series(1, 100) WHERE username = 'tarjimon'");
+  assert.equal((await c('POST', '/translate', body)).status, 429);
+});
+
+test('the AI request and what is accepted from it', async () => {
+  assert.equal(createTranslator({ account: '', token: 'x' }), null);
+  let sent;
+  const answer = (content, extra = {}) => createTranslator({
+    account: ' acc ', token: ' key\n',
+    fetchImpl: async (url, options) => {
+      sent = { url, headers: options.headers, ...JSON.parse(options.body) };
+      return Response.json({ success: true, result: { choices: [{ message: { content }, finish_reason: 'stop', ...extra }] } });
+    },
+  });
+  assert.equal(await answer('“Men o\'qiyapman”')('I am reading', 'en', 'uz'), 'Men o‘qiyapman');
+  assert.match(sent.url, /accounts\/acc\/ai\/run\/@cf\//);
+  assert.equal(sent.headers.Authorization, 'Bearer key');
+  assert.deepEqual(sent.messages[1], { role: 'user', content: 'I am reading' });
+  assert.equal(sent.chat_template_kwargs.enable_thinking, false);
+  await assert.rejects(answer('I am reading')('Men o‘qiyapman', 'uz', 'ru'));
+  await assert.rejects(answer('')('Men o‘qiyapman', 'uz', 'ru'));
+  await assert.rejects(answer('Я', { finish_reason: 'length' })('Men', 'uz', 'ru'));
+  const refused = createTranslator({ account: 'a', token: 'b', fetchImpl: async () => Response.json({ success: false, errors: [{ code: 10000, message: 'Authentication error' }] }, { status: 401 }) });
+  await assert.rejects(refused('Men', 'uz', 'ru'), /401: 10000 Authentication error/);
 });

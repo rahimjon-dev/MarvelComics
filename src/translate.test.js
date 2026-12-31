@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { splitText, translateOnline, translateText } from './translate.js';
+import { splitText, translateFrom, translateOnline, translateText } from './translate.js';
 
 const reply = (fn) => async (url) => Response.json(fn(new URL(url).searchParams.get('langpair')));
 const ok = (translatedText) => ({ responseStatus: 200, responseData: { translatedText } });
@@ -63,4 +63,23 @@ test('everyday phrases and words need no online service', async () => {
   const bad = [{ segment: 'Salomlar bo‘lsin', translation: 'Man yaxshi man', match: 1, 'created-by': 'someone' }];
   await assert.rejects(translateText('Salomlar bo‘lsin', 'uz', 'en', service(bad)), { code: 'TRANSLATE_UNKNOWN' });
   globalThis.fetch = online;
+});
+
+test('the AI comes before the online service, which takes over when the AI fails', async () => {
+  const before = globalThis.fetch;
+  const asked = [];
+  let status = 200;
+  globalThis.fetch = async (path, options) => {
+    if (path !== '/api/translate') return { ok: false, status: 404, headers: new Headers() };
+    asked.push(JSON.parse(options.body).text);
+    return Response.json({ text: 'Spring came. All is well.' }, { status });
+  };
+  const other = async () => Response.json(ok('Another one'));
+  assert.deepEqual(await translateFrom('Bahor keldi. Hammasi durust.', 'uz', 'en', () => assert.fail('not needed')), { text: 'Spring came. All is well.', by: 'ai' });
+  assert.deepEqual(asked, ['Bahor keldi. Hammasi durust.']);
+  status = 503;
+  assert.deepEqual(await translateFrom('Kuz keldi', 'uz', 'en', other), { text: 'Another one', by: 'online' });
+  await translateFrom('Qish keldi', 'uz', 'en', other);
+  assert.equal(asked.length, 2); // it is off: not asked again at once
+  globalThis.fetch = before;
 });
