@@ -34,22 +34,22 @@ const QUESTION = /^(who|what|where|when|why|how|do|does|did|are|is|can|could|may
 const CAPITAL = /^(i|(mon|tues|wednes|thurs|fri|satur|sun)day|january|february|april|june|july|august|(septem|octo|novem|decem)ber|english|russian|uzbek)$/;
 const endOf = (s) => s.match(/[^\p{L}\d]*$/u)[0].trim();
 
-async function look(text, from, to) {
+async function look(text, from, to, words) {
   const row = (await phrases())[ORDER.indexOf(from)].get(phraseKey(text, from));
   if (row) return row[ORDER.indexOf(to)][0] + (QUESTION.test(row[0][0]) && !endOf(row[0][0]) ? '?' : '');
-  if (text.split(/\s+/).length > 3) return null;
+  if (!words || text.split(/\s+/).length > 3) return null;
   const word = (await exactEntry(from, text))?.tr[to]?.split('; ')[0];
   return to === 'en' && CAPITAL.test(word) ? word[0].toUpperCase() + word.slice(1) : word;
 }
 
-/** The translation of a whole phrase or sentence, or null when it is not known. */
-export async function knownTranslation(text, from, to) {
+/** The translation of a whole phrase or sentence, or null when it is not known. Without `words`, only of what was translated by hand. */
+export async function knownTranslation(text, from, to, words = true) {
   const bare = text.replace(EDGE, '');
   if (!bare) return null;
-  let found = await look(bare, from, to);
+  let found = await look(bare, from, to, words);
   if (!found && bare.includes(',')) {
     // "Salom, qalaysan?": each part on its own.
-    const parts = await Promise.all(bare.split(/\s*,\s*/).map((p) => look(p, from, to)));
+    const parts = await Promise.all(bare.split(/\s*,\s*/).map((p) => look(p, from, to, words)));
     if (parts.every(Boolean)) found = parts.map((p, i) => (i ? small(p) : p.replace(EDGE, ''))).join(', ');
   }
   if (!found) return null;
@@ -59,6 +59,13 @@ export async function knownTranslation(text, from, to) {
 }
 
 const small = (s) => (/^I\b/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
+
+/** Which of the three languages a text is in; the one being learned wins a tie. */
+export function detect(text, learn) {
+  if (/[ўқғҳ]/i.test(text)) return 'uz';
+  if (/[а-яё]/i.test(text)) return 'ru';
+  return languageOf(text, learn === 'ru' ? ['uz', 'en'] : ['en', 'uz']);
+}
 
 /** Which of the two languages a text is in: a known phrase tells it for sure. */
 export async function languageOf(text, pair) {

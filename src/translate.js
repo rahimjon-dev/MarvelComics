@@ -56,30 +56,35 @@ async function one(q, from, to, fetchImpl, max = 300) {
 let aiOffUntil = 0;
 
 /** The AI's translation, or null when it is not available. */
-async function byAi(text, from, to) {
+async function byAi(text, from, to, auto = false) {
   if (Date.now() < aiOffUntil) return null;
   try {
     const res = await fetch('/api/translate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, from, to }),
-      signal: AbortSignal.timeout(12_000),
+      body: JSON.stringify({ text, from, to, auto }),
+      signal: AbortSignal.timeout(15_000),
     });
-    if (res.ok) return (await res.json()).text || null;
-    // Not set up, or out of quota: no use asking again for each text.
-    if ([429, 502, 503].includes(res.status)) aiOffUntil = Date.now() + (res.status === 502 ? 60_000 : 600_000);
+    if (res.ok) {
+      const done = await res.json();
+      return done.text ? { from, to, ...done } : null;
+    }
+    // Not set up, or this user's daily share is used up: no use asking again for each text.
+    // After a single failure (502) the next text is tried as usual.
+    if ([429, 503].includes(res.status)) aiOffUntil = Date.now() + 600_000;
   } catch { /* no connection to our server */ }
   return null;
 }
 
-const known = (text, from, to) => knownTranslation(text, from, to).catch(() => null); // without a connection
+const known = (text, from, to, words) => knownTranslation(text, from, to, words).catch(() => null); // without a connection
+const byHand = (text, from, to) => known(text, from, to, false);
 
 /** Returns { [lang]: text } for the two other languages, without the ones not found. */
 export async function translateOnline(q, from, fetchImpl = fetch, to = LANGS) {
   const targets = to.filter((l) => l !== from);
   const key = `${from}:${targets}:${q.toLowerCase()}`;
   if (cache.has(key)) return cache.get(key);
-  const done = await Promise.allSettled(targets.map(async (to) => (await known(q, from, to)) || (await byAi(q, from, to)) || one(q, from, to, fetchImpl)));
+  const done = await Promise.allSettled(targets.map(async (to) => (await byHand(q, from, to)) || (await byAi(q, from, to))?.text || (await known(q, from, to)) || one(q, from, to, fetchImpl)));
   if (done.every((d) => d.status === 'rejected')) throw done[0].reason;
   const tr = {};
   done.forEach((d, i) => {
@@ -110,25 +115,26 @@ export function splitText(text) {
   return parts;
 }
 
-/** A text of any length up to MAX_TEXT. Returns { text, by }: by is 'known', 'ai' or 'online'. */
-export async function translateFrom(text, from, to, fetchImpl = fetch) {
-  const key = `text:${from}:${to}:${text}`;
+/**
+ * A text of any length up to MAX_TEXT. Returns { text, by, from, to }: by is 'known', 'ai' or 'online'.
+ * With `auto` the AI may find that the text is in another language than it seemed.
+ */
+export async function translateFrom(text, from, to, fetchImpl = fetch, auto = false) {
+  const key = `text:${from}:${to}:${auto}:${text}`;
   if (cache.has(key)) return cache.get(key);
   const keep = (result) => {
     cache.set(key, result);
     return result;
   };
-  const whole = await known(text.trim(), from, to);
-  if (whole) return keep({ text: whole, by: 'known' });
-  // Sentence by sentence; what is not known goes to the service.
+  const trimmed = text.trim();
+  const whole = await byHand(trimmed, from, to);
+  if (whole) return keep({ text: whole, by: 'known', from, to });
+  const ai = await byAi(trimmed, from, to, auto); // the whole text: it needs the context
+  if (ai) return keep({ text: ai.text, by: 'ai', from: ai.from, to: ai.to });
+  // Without the AI: sentence by sentence; what the dictionary does not know goes to the other service.
   const pieces = [];
   for (const piece of sentences(text)) pieces.push([piece, piece.trim() && (await known(piece.trim(), from, to))]);
-  let by = 'known';
-  if (pieces.some(([piece, answer]) => piece.trim() && !answer)) {
-    const ai = await byAi(text.trim(), from, to); // the whole text: it needs the context
-    if (ai) return keep({ text: ai, by: 'ai' });
-    by = 'online';
-  }
+  const by = pieces.some(([piece, answer]) => piece.trim() && !answer) ? 'online' : 'known';
   const done = [];
   let rest = '';
   const online = async () => {
@@ -142,7 +148,7 @@ export async function translateFrom(text, from, to, fetchImpl = fetch) {
     } else rest += piece;
   }
   await online();
-  return keep({ text: done.join('').trim(), by });
+  return { text: done.join('').trim(), by, from, to }; // not kept: the AI may do better next time
 }
 
 export const translateText = async (...args) => (await translateFrom(...args)).text;

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
+import { detect } from './known.js';
 import { splitText, translateFrom, translateOnline, translateText } from './translate.js';
 
 const reply = (fn) => async (url) => Response.json(fn(new URL(url).searchParams.get('langpair')));
@@ -75,11 +76,25 @@ test('the AI comes before the online service, which takes over when the AI fails
     return Response.json({ text: 'Spring came. All is well.' }, { status });
   };
   const other = async () => Response.json(ok('Another one'));
-  assert.deepEqual(await translateFrom('Bahor keldi. Hammasi durust.', 'uz', 'en', () => assert.fail('not needed')), { text: 'Spring came. All is well.', by: 'ai' });
+  assert.deepEqual(await translateFrom('Bahor keldi. Hammasi durust.', 'uz', 'en', () => assert.fail('not needed')), { text: 'Spring came. All is well.', by: 'ai', from: 'uz', to: 'en' });
   assert.deepEqual(asked, ['Bahor keldi. Hammasi durust.']);
+  status = 502; // one failure: the next text is tried again
+  assert.equal((await translateFrom('Yoz keldi', 'uz', 'en', other)).by, 'online');
+  assert.equal(asked.length, 2);
   status = 503;
-  assert.deepEqual(await translateFrom('Kuz keldi', 'uz', 'en', other), { text: 'Another one', by: 'online' });
+  assert.deepEqual(await translateFrom('Kuz keldi', 'uz', 'en', other), { text: 'Another one', by: 'online', from: 'uz', to: 'en' });
   await translateFrom('Qish keldi', 'uz', 'en', other);
-  assert.equal(asked.length, 2); // it is off: not asked again at once
+  assert.equal(asked.length, 3); // it is off: not asked again at once
+  globalThis.fetch = before;
+});
+
+test('finds out which of the three languages a text is in', async () => {
+  const before = globalThis.fetch;
+  globalThis.fetch = async (path) => {
+    const file = `public${path.split('?')[0]}`;
+    return { ok: fs.existsSync(file), status: fs.existsSync(file) ? 200 : 404, headers: new Headers({ 'content-type': 'application/json' }), json: async () => JSON.parse(fs.readFileSync(file)) };
+  };
+  const cases = [['Я иду домой', 'ru'], ['Мен сени яхши кўраман', 'uz'], ['ismim Rahim', 'uz'], ['man uyga ketvoman', 'uz'], ['I went home', 'en'], ['telefonim ishlamayapti', 'uz'], ['give me the book', 'en']];
+  for (const [text, want] of cases) for (const learn of ['en', 'ru']) assert.equal(await detect(text, learn), want, text);
   globalThis.fetch = before;
 });

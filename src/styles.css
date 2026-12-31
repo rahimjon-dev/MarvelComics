@@ -308,9 +308,8 @@ progress::-moz-progress-bar { background: var(--blue); }
 .examples .link { font-size: 0.9375rem; text-align: left; }
 
 /* Translator */
-.direction { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
-.direction b { font-weight: 800; }
-.direction b::first-letter { text-transform: uppercase; }
+.direction { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; padding: 6px 10px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
+.direction select { padding: 0 2px; font-size: 0.9375rem; border: 0; background: transparent; font-weight: 800; text-align: center; text-align-last: center; text-overflow: ellipsis; }
 .translated { font-size: 1.25rem; font-weight: 700; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Words missed in the quiz */
