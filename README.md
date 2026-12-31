@@ -4,7 +4,7 @@ Bepul inglizcha–ruscha–o‘zbekcha lug‘at: login, so‘z saqlash va yodlas
 
 - Ro‘yxatdan o‘tishda o‘rganadigan til tanlanadi. Uni kirishda ham, ichkarida ham almashtirsa bo‘ladi.
 - Bazada 83 ming inglizcha, 45 ming ruscha va 61 ming o‘zbekcha so‘z bor.
-- Lug‘atda yo‘q so‘z MyMemory orqali tarjima qilinadi yoki qo‘lda qo‘shiladi.
+- Tarjima bo‘limi matnni AI (Cloudflare Workers AI) yoki MyMemory orqali tarjima qiladi. Lug‘atda yo‘q so‘z ham shunday tarjima qilinadi yoki qo‘lda qo‘shiladi.
 - So‘zlar A1–C2 darajalarga bo‘lingan. Har daraja bo‘yicha ro‘yxat, yodlash va quiz (“Tarjimani top”, “Harfni top”) bor.
 - Telefonga ilova qilib o‘rnatiladi (PWA) va internetsiz ham ochiladi.
 - Ilova tili: o‘zbekcha, ruscha, inglizcha.
@@ -29,7 +29,9 @@ Keyin http://localhost:5173 ni oching.
 
 `/api/health` manzili `{"ok":true}` qaytarsa, baza ulangan. Vercel’ning bepul rejasi faqat notijorat loyihalar uchun.
 
-Onlayn tarjimani MyMemory’ga foydalanuvchining brauzeri o‘zi yuboradi. Bepul limit har bir IP manzilga kuniga taxminan 5000 belgi.
+AI tarjima uchun (bepul): dash.cloudflare.com’da **Workers AI → Use REST API** bo‘limidan token va Account ID oling, ularni Vercel’da **Settings → Environment Variables** ga `CLOUDFLARE_AI_TOKEN` va `CLOUDFLARE_ACCOUNT_ID` nomi bilan qo‘shib, **Redeploy** qiling. `/api/health` da `"ai":true` chiqadi. Kunlik bepul ulush tugasa yoki kalit bo‘lmasa, ilova MyMemory’ga o‘tadi.
+
+MyMemory’ga matnni foydalanuvchining brauzeri o‘zi yuboradi. Bepul limit har bir IP manzilga kuniga taxminan 5000 belgi.
 
 ## Tuzilishi
 

@@ -4,7 +4,7 @@ import { useApp } from '../app-context.jsx';
 import { forLearning, search } from '../dict.js';
 import { languageOf } from '../known.js';
 import { answerLang } from '../quiz.js';
-import { MAX_TEXT, translateText } from '../translate.js';
+import { MAX_TEXT, translateFrom } from '../translate.js';
 import { Entry, Save, Speak } from '../ui.jsx';
 
 /** Between the language being learned and the user's own one; the direction follows what is typed. */
@@ -52,9 +52,9 @@ export function TranslatePage() {
     try {
       const source = chosen ? from : await languageOf(q, pair).catch(() => from);
       const target = pair.find((l) => l !== source);
-      const done = await translateText(q, source, target);
+      const done = await translateFrom(q, source, target);
       setFrom(source);
-      setResult({ q, from: source, to: target, text: done });
+      setResult({ q, from: source, to: target, ...done });
     } catch (err) {
       setError(err);
     }
@@ -103,6 +103,7 @@ export function TranslatePage() {
         {answer && (
           <section className="panel reveal">
             <p className="translated" lang={answer.to}>{answer.text}</p>
+            {answer.by !== 'known' && <p className="hint">{t(answer.by === 'ai' ? 'byAi' : 'byOnline')}</p>}
             <div className="today-actions">
               <Speak text={answer.text} lang={answer.to} />
               <button type="button" className="icon-btn" aria-label={t('copy')} onClick={copy}><Copy size={20} aria-hidden /></button>

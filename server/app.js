@@ -1,5 +1,6 @@
 import express from 'express';
 import { z } from 'zod';
+import { createTranslator } from './ai.js';
 import { checkNothing, checkPassword, endSession, hashPassword, renewSession, sessionUser, startSession } from './auth.js';
 
 const lang = z.enum(['en', 'ru', 'uz']);
@@ -19,8 +20,10 @@ const wordInput = z.object({
   known: z.boolean().default(false),
 });
 const quizInput = z.object({ lang, level: z.enum(['a1', 'a2', 'b1', 'b2', 'c1', 'c2']), score: z.number().int().min(0).max(10) });
+const translateInput = z.object({ text: z.string().trim().min(1).max(1000), from: lang, to: lang }).refine((t) => t.from !== t.to);
 const id = z.string().regex(/^\d{1,18}$/);
 
+const MAX_AI = 100; // AI translations a day for one user: the free quota is shared by all
 const MAX_WORDS = 5000;
 const MAX_MISTAKES = 500; // the oldest go first
 // Days until a card returns, by how many times in a row it was known.
@@ -35,7 +38,7 @@ class HttpError extends Error {
   }
 }
 
-export function createApp({ db }) {
+export function createApp({ db, translator = createTranslator() }) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -72,7 +75,7 @@ export function createApp({ db }) {
 
   app.get('/api/health', async (_req, res) => {
     await db.query('SELECT 1');
-    res.json({ ok: true });
+    res.json({ ok: true, ai: Boolean(translator) });
   });
 
   app.post('/api/register', async (req, res) => {
@@ -175,6 +178,21 @@ export function createApp({ db }) {
     );
     if (!word) throw new HttpError(404, 'NOT_FOUND');
     res.json({ word });
+  });
+
+  // The app falls back to another service on any failure here.
+  app.post('/api/translate', auth, async (req, res) => {
+    if (!translator) throw new HttpError(503, 'AI_OFF');
+    const { text: source, from, to } = translateInput.parse(req.body);
+    const key = `ai:${req.user.id}`;
+    await limit(key, MAX_AI, 24 * 60);
+    await count(key);
+    try {
+      res.json({ text: await translator(source, from, to) });
+    } catch (err) {
+      console.error('[ai]', err.message);
+      throw new HttpError(502, 'AI_FAILED');
+    }
   });
 
   const quizResults = (userId) => db.query('SELECT lang, level, best FROM quiz_results WHERE user_id = $1', [userId]);
